@@ -29,7 +29,6 @@
 /abp/test/2022/10/13/testing-in-abp-framework.html
 /aop/aspect-oriented-programming/interceptors/code-weaving/il-weaving/.net/2023/01/29/aop-with-interceptors-and-il-code-weaving.html
 /app-ads.txt
-/assets/.DS_Store
 /assets/apple-touch-icon.png
 /assets/css/style.css
 /assets/favicon-16x16.png

@@ -3,7 +3,7 @@
 My personal site: plain HTML, CSS and a little JavaScript. No build step, GitHub Pages serves the files as they are (`.nojekyll`).
 
 - `index.html`, `about.html`, `404.html`: the site. Styles, script, fonts and images are in `assets/site/`.
-- `key-and-play/`, `startup-tycoon/`: privacy policies of my games. `app-ads.txt` is the AdMob verification file and has to stay at the root.
+- `key-and-play/`, `startup-tycoon/`: privacy policies of my games. They share the site styles in `assets/site/`. `app-ads.txt` is the AdMob verification file and has to stay at the root.
 - `zamanin-izinde-kisa-turk-tarihi/`: a separate static project.
 - Every other folder holds the posts of my old blog, frozen as HTML at their original addresses. New posts are on [Substack](https://engincanveske.substack.com).
 
