@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>What is Ngrok? Hosting An Application On The Internet With Ngrok</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>What is Ngrok? Hosting An Application On The Internet With Ngrok | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="What is Ngrok? Hosting An Application On The Internet With Ngrok" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Hello everyone, in this article I’ll show you how to host an application that runs on the localhost to the internet without deploying by using ngrok." />
+<meta property="og:description" content="Hello everyone, in this article I’ll show you how to host an application that runs on the localhost to the internet without deploying by using ngrok." />
+<link rel="canonical" href="https://engincanv.github.io/ngrok/http-tunnelling/2022/07/02/what-is-ngrok.html" />
+<meta property="og:url" content="https://engincanv.github.io/ngrok/http-tunnelling/2022/07/02/what-is-ngrok.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/ngrok/cover.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2022-07-02T11:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/ngrok/cover.png" />
+<meta property="twitter:title" content="What is Ngrok? Hosting An Application On The Internet With Ngrok" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2022-07-02T11:00:00+00:00","datePublished":"2022-07-02T11:00:00+00:00","description":"Hello everyone, in this article I’ll show you how to host an application that runs on the localhost to the internet without deploying by using ngrok.","headline":"What is Ngrok? Hosting An Application On The Internet With Ngrok","image":"https://engincanv.github.io/assets/images/ngrok/cover.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/ngrok/http-tunnelling/2022/07/02/what-is-ngrok.html"},"url":"https://engincanv.github.io/ngrok/http-tunnelling/2022/07/02/what-is-ngrok.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/ngrok/http-tunnelling/2022/07/02/what-is-ngrok.html">
+    <h2 class="post-title">What is Ngrok? Hosting An Application On The Internet With Ngrok</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Jul 2, 2022</div><ul class="post-categories"><li>Ngrok</li><li>HTTP-Tunnelling</li></ul></div>
+  <div class="post">
+    <p>Hello everyone, in this article I’ll show you how to host an application that runs on the localhost to the internet without deploying by using <a href="https://ngrok.com/">ngrok</a>.</p>
+
+<p><img src="/assets/images/ngrok/cover.png" alt="ngrok" /></p>
+
+<h2 id="what-is-ngrok">What is Ngrok?</h2>
+
+<p><strong>Ngrok</strong> is a software that allows us to open our applications that run on localhost on our own computer, over the cloud, under the <strong>xxx.ngrok.io</strong> sub-domain.</p>
+
+<p>Let’s say we have an application running on <strong>localhost:8080</strong>, we can use <strong>ngrok</strong> to access this application from any other machine (and location — without having to connect to the same network), without any network restrictions (firewall, etc.) like <a href="https://3892d8dd9002.ngrok.io/">https://3892d8dd9002.ngrok.io/</a> We can reach it via a url and perform our relevant test-cases.</p>
+
+<blockquote>
+  <p>Ngrok creates a “private connection tunnel” and by doing that it allows us to reliably provide the relevant communication between machines.</p>
+</blockquote>
+
+<p>Ngrok performs this process using a technique called <a href="https://en.wikipedia.org/wiki/HTTP_tunnel">HTTP Tunneling</a>.</p>
+
+<h2 id="what-is-http-tunnelling">What is HTTP Tunnelling?</h2>
+
+<p>HTTP Tunneling is a technique that allows us to establish a network connection between two computers according to certain restrictions. In other words, Firewall, Proxy etc. It allows us to establish a network connection directly between two machines without network restrictions in effect.</p>
+
+<blockquote>
+  <p>This technique is usually applied together with the HTTP Connect method. With the HTTP Connect method, a request is forwarded to the relevant reverse proxy, and a request to connect to the machine at the desired location is sent. If this request is approved, then a network connection is established over TCP streams and data transfer is provided.</p>
+</blockquote>
+
+<hr />
+
+<p>After briefly talking about the <strong>HTTP Tunneling</strong> technique and <strong>ngrok</strong>, we can now look at how we can use ngrok with a simple example.</p>
+
+<h2 id="hosting-an-application-on-the-internet-with-ngrok">Hosting An Application On The Internet With Ngrok</h2>
+
+<p>First, let’s create a simple .net-core application and run it locally. You can use the following CLI commands to build and run the application.</p>
+
+<ul>
+  <li>To create the application (webapi application):</li>
+</ul>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dotnet new webapi <span class="nt">--name</span> NgrokDemo
+</code></pre></div></div>
+
+<ul>
+  <li>To run the application:</li>
+</ul>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd </span>NgrokDemo <span class="o">&amp;&amp;</span> dotnet run
+</code></pre></div></div>
+
+<p><img src="/assets/images/ngrok/dotnet-run.png" alt="dotnet run" /></p>
+
+<p>Our application is currently standing at <a href="https://localhost:7051">https://localhost:7051</a> and we can see a simple list response by making a request to the <em>/WeatherForecast</em> endpoint.</p>
+
+<p><img src="/assets/images/ngrok/weather-forecast-1.png" alt="weather forecast" /></p>
+
+<p>Now that we have created and installed our application, we can now make the necessary configurations on the ngrok side and access our application via the ngrok.io subdomain.</p>
+
+<p>For Ngrok-related configurations, we can perform operations in the following order:</p>
+
+<p><strong>1-) Installing Ngrok:</strong></p>
+
+<p>I will perform the related installation via the command line using <strong>Chocolatey</strong> on Windows. You can find the installations for other operating systems <a href="https://ngrok.com/download">here</a>.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>choco <span class="nb">install </span>ngrok
+</code></pre></div></div>
+
+<p>With this command, <strong>ngrok</strong> should be installed on our computer. We can run <code class="language-plaintext highlighter-rouge">ngrok -v</code> to check.</p>
+
+<p><strong>2-)Register to Ngrok.com:</strong></p>
+
+<p>While defining Ngrok, I mentioned that it creates a “private connection tunnel”, in order to achieve this, we need to register on the ngrok.com site and get an access-token from the dashboard. We will use this access-token to open a private HTTP Tunnel for our application.</p>
+
+<p>Let’s register at <a href="https://dashboard.ngrok.com/signup">https://dashboard.ngrok.com/signup</a> and then navigate to <a href="https://dashboard.ngrok.com/get-started/your-authtoken">https://dashboard.ngrok.com/get-started/your-authtoken</a> to get the access-token.</p>
+
+<p><img src="/assets/images/ngrok/auth-token.png" alt="" /></p>
+
+<p>After obtaining the corresponding access-token,</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ngrok config add-authtoken ACCESS_TOKEN
+</code></pre></div></div>
+
+<p>With the command, we save our access-token in the configuration file at <strong>“AppData/Local/ngrok/ngrok.yml”</strong>.</p>
+
+<p>Now we can open our application to the outside. For this, we just need to run the following command:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ngrok http https://localhost:7051/
+</code></pre></div></div>
+
+<blockquote>
+  <p>I would like to mention an important point here. If your application is running on https, you need to give the full address as I mentioned in the above command. If it is running on http, you can only specify the port. (like ngrok http 7051)</p>
+</blockquote>
+
+<p>After running this command, you should get an output similar to the one below.</p>
+
+<p><img src="/assets/images/ngrok/output.png" alt="" /></p>
+
+<p>Here, together with the URL you have seen in the forwarding section, we can now access our running application from a location we want.</p>
+
+<p><img src="/assets/images/ngrok/weather-forecast-2.png" alt="" /></p>
+
+<p>As we can see from the screenshot above, we can now perform the necessary test operations by sending a request to this address while the application is running in my locale.</p>
+
+<hr />
+
+<p>Thanks for reading, see you in the next article.</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/ngrok/http-tunnelling/2022/07/02/what-is-ngrok.html';
+      this.page.identifier = 'https://engincanv.github.io/ngrok/http-tunnelling/2022/07/02/what-is-ngrok.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

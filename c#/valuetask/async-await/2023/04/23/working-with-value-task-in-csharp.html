@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>Working with ValueTask in C#</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Working with ValueTask in C# | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Working with ValueTask in C#" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this post, I will be mentioning about ValueTask and ValueTask&lt;TResult&gt; classes, which represent asynchronous operations like other task based classes such as Task and Task&lt;TResult&gt;." />
+<meta property="og:description" content="In this post, I will be mentioning about ValueTask and ValueTask&lt;TResult&gt; classes, which represent asynchronous operations like other task based classes such as Task and Task&lt;TResult&gt;." />
+<link rel="canonical" href="https://engincanv.github.io/c%23/valuetask/async-await/2023/04/23/working-with-value-task-in-csharp.html" />
+<meta property="og:url" content="https://engincanv.github.io/c%23/valuetask/async-await/2023/04/23/working-with-value-task-in-csharp.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/value-task/benchmark.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-04-23T00:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/value-task/benchmark.png" />
+<meta property="twitter:title" content="Working with ValueTask in C#" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2023-04-23T00:00:00+00:00","datePublished":"2023-04-23T00:00:00+00:00","description":"In this post, I will be mentioning about ValueTask and ValueTask&lt;TResult&gt; classes, which represent asynchronous operations like other task based classes such as Task and Task&lt;TResult&gt;.","headline":"Working with ValueTask in C#","image":"https://engincanv.github.io/assets/images/value-task/benchmark.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/c%23/valuetask/async-await/2023/04/23/working-with-value-task-in-csharp.html"},"url":"https://engincanv.github.io/c%23/valuetask/async-await/2023/04/23/working-with-value-task-in-csharp.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/c%23/valuetask/async-await/2023/04/23/working-with-value-task-in-csharp.html">
+    <h2 class="post-title">Working with ValueTask in C#</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Apr 23, 2023</div><ul class="post-categories"><li>C#</li><li>ValueTask</li><li>Async-Await</li></ul></div>
+  <div class="post">
+    <p>In this post, I will be mentioning about <code class="language-plaintext highlighter-rouge">ValueTask</code> and <code class="language-plaintext highlighter-rouge">ValueTask&lt;TResult&gt;</code> classes, which represent asynchronous operations like other task based classes such as <code class="language-plaintext highlighter-rouge">Task</code> and <code class="language-plaintext highlighter-rouge">Task&lt;TResult&gt;</code>.</p>
+
+<p>We will be seeing its uses and benefits in the next sections. We will first see an example asynchronous method, inspect it and talk about its possible problems. Then, we will be talking about what we can do to overcome those problems. After that, to see the effect of our changes we will compare the benchmark results of both approaches and assess the results.</p>
+
+<h2 id="task-a-simple-asynchronous-method">Task (A simple asynchronous method)</h2>
+
+<p><code class="language-plaintext highlighter-rouge">Task</code> class is a representation of an asynchronous operation. It’s a “promise” and represents the eventual completion of some operation. It basically provides a mechanism to manage the state (faulted, canceled, completed, etc.) of code execution that will complete in the future.</p>
+
+<p>With C# 5, <code class="language-plaintext highlighter-rouge">async</code> and <code class="language-plaintext highlighter-rouge">await</code> keywords came into our lives and make it easy to implement asynchronous methods by following the <a href="https://learn.microsoft.com/en-us/dotnet/standard/asynchronous-programming-patterns/task-based-asynchronous-pattern-tap">TAP (Task-based asynchronous pattern)</a>.</p>
+
+<p>An asynchronous method that is based on TAP, can be seen as follows:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">async</span> <span class="n">Task</span><span class="p">&lt;</span><span class="kt">int</span><span class="p">&gt;</span> <span class="nf">GetTotalCountAsync</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="k">if</span><span class="p">(</span><span class="n">_countCache</span> <span class="p">==</span> <span class="m">0</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">_countCache</span> <span class="p">=</span> <span class="k">await</span> <span class="n">_postRepository</span><span class="p">.</span><span class="nf">GetTotalCountAsync</span><span class="p">();</span>
+    <span class="p">}</span>
+
+    <span class="k">return</span> <span class="n">_countCache</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Calling the asynchronous method:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">var</span> <span class="n">count</span> <span class="p">=</span> <span class="k">await</span> <span class="nf">GetTotalCountAsync</span><span class="p">();</span>
+</code></pre></div></div>
+
+<p>When we create such a method, we can call it by using the <code class="language-plaintext highlighter-rouge">await</code> keyword as can be seen in the example, and prevent blocking the current thread. This makes our application responsive and prevents our app to be frozen. It allows users to perform other operations in our application while waiting for the asynchronous application has been completed. For example, in a todo application, while waiting to load todo list, you can still take notes, so the UI thread has not been blocked.</p>
+
+<p>This is how we can easily create and use an asynchronous method in C# without worrying about threads that created (doesn’t have to create new threads, it could use the current thread according to the current async operation state, or other aspects) and managed.</p>
+
+<p>However, let’s inspect our method flow again and see if the framework offers us a better solution that we can use:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">async</span> <span class="n">Task</span><span class="p">&lt;</span><span class="kt">int</span><span class="p">&gt;</span> <span class="nf">GetTotalCountAsync</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="k">if</span><span class="p">(</span><span class="n">_countCache</span> <span class="p">==</span> <span class="m">0</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">_countCache</span> <span class="p">=</span> <span class="k">await</span> <span class="n">_postRepository</span><span class="p">.</span><span class="nf">GetTotalCountAsync</span><span class="p">();</span>
+    <span class="p">}</span>
+
+    <span class="k">return</span> <span class="n">_countCache</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>When we inspect our code again, we can see that our method can be completed synchronously if the total count has been already cached and passed to the <code class="language-plaintext highlighter-rouge">_countCache</code> variable. In that case, it will not be executed asynchronously and will just return the value.</li>
+  <li>Actually, most of the time this method will be executed synchronously as you might guess. It’s the hot path of our code. (<strong>The hot path is a section of our code that executes frequently</strong>)</li>
+  <li>Nevertheless, a <code class="language-plaintext highlighter-rouge">Task&lt;TResult&gt;</code> object will be created on the <strong>heap memory</strong> even if it just needs to return a single value (because the <code class="language-plaintext highlighter-rouge">Task</code> object will be wrapped in the value) and this will be a burden on GC (Garbage Collector.)</li>
+  <li>This can become a problem when instances of <code class="language-plaintext highlighter-rouge">Task</code> objects are created a lot in methods where <strong>high-throughput</strong> and <strong>performance</strong> is a primary concerns.</li>
+  <li>As a result, we know there is no need to create an instance of a <code class="language-plaintext highlighter-rouge">Task</code> object (if a method can be run synchronously - if it has a hot path). This lead us to find a solution that don’t allocate in heap memory and if the method is just returning a value, directly returns it. In that point, <code class="language-plaintext highlighter-rouge">ValueTask&lt;TResult&gt;</code> comes into play.</li>
+</ul>
+
+<h2 id="valuetask">ValueTask<TResult></TResult></h2>
+
+<p><code class="language-plaintext highlighter-rouge">ValueTask</code> was introduced in .NET Core 2.0 as a <strong>struct</strong> capable of wrapping either a <code class="language-plaintext highlighter-rouge">TResult</code> or a <code class="language-plaintext highlighter-rouge">Task&lt;TResult&gt;</code>. It’s a <strong>value-type</strong>, which is stored in the <em>stack memory</em> instead of the <em>heap memory</em> and as you may know CPU is responsible for managing the stack memory and clearing it periodically. So, this means GC will not be working on it to dispose of it. Returning just the value will result in fewer allocations in memory which will improve not only the memory consumption of the method but the executing performance as well.</p>
+
+<p>Let’s update our method and make its return type as <code class="language-plaintext highlighter-rouge">ValueTask&lt;int&gt;</code>:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">async</span> <span class="n">ValueTask</span><span class="p">&lt;</span><span class="kt">int</span><span class="p">&gt;</span> <span class="nf">GetTotalCountAsValueTaskAsync</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="k">if</span><span class="p">(</span><span class="n">_countCache</span> <span class="p">==</span> <span class="m">0</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">_countCache</span> <span class="p">=</span> <span class="k">await</span> <span class="n">_postRepository</span><span class="p">.</span><span class="nf">GetTotalCountAsync</span><span class="p">();</span>
+    <span class="p">}</span>
+
+    <span class="k">return</span> <span class="n">_countCache</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>That’s it. We have just changed the method type <code class="language-plaintext highlighter-rouge">Task&lt;int&gt;</code> to <code class="language-plaintext highlighter-rouge">ValueTask&lt;int&gt;</code>. This gives us the following advantages:</p>
+
+<ul>
+  <li>Fewer allocations. (When the method is <code class="language-plaintext highlighter-rouge">ValueTask</code>, a <code class="language-plaintext highlighter-rouge">Task</code> object will be created when we do an asynchronous call and in the case of a synchronous call, it will directly return the result object without creating a <code class="language-plaintext highlighter-rouge">Task</code> object)</li>
+  <li>Better performance in most cases. (After the memory allocations are reduced, it will give us more space in memory to perform operations)</li>
+  <li>More awareness of the code. (By inspecting the hot paths in a method and concerning to use <code class="language-plaintext highlighter-rouge">ValueTask</code> class, will give us more awareness on code implementation and usage).</li>
+</ul>
+
+<blockquote>
+  <p><code class="language-plaintext highlighter-rouge">ValueTask</code> is suitable for an asynchronous operation that involves synchronous hot paths.</p>
+</blockquote>
+
+<p>Let’s list some of limitations of the <code class="language-plaintext highlighter-rouge">ValueTask</code>:</p>
+
+<ul>
+  <li>Should not use await keyword on the same <code class="language-plaintext highlighter-rouge">ValueTask</code> object. (The problem here, after the first call it might be disposed and can be deleted from the stack memory, therefore it might throw an exception. If you need to await the same <code class="language-plaintext highlighter-rouge">ValueTask</code> object multiple times, you should re-consider it or use the <code class="language-plaintext highlighter-rouge">AsTask</code> extension method to obtain a <code class="language-plaintext highlighter-rouge">Task</code> object)</li>
+  <li>It can’t be accessed from multiple threads concurrently. For such use cases, <code class="language-plaintext highlighter-rouge">Task</code> should be used.</li>
+  <li>Using <code class="language-plaintext highlighter-rouge">ValueTask</code> introduces additional overhead.</li>
+</ul>
+
+<p>In conclusion, we should use <code class="language-plaintext highlighter-rouge">ValueTask</code> only if it gives us significant performance gains and if performance and memory allocation is our primary concern. In general use, <code class="language-plaintext highlighter-rouge">Task</code> provides more flexibility.</p>
+
+<h2 id="benchmark-results">Benchmark Results</h2>
+
+<p>So far, we have seen the both <code class="language-plaintext highlighter-rouge">Task</code> and <code class="language-plaintext highlighter-rouge">ValueTask</code> types and their use cases. Now, let’s see the benchmark results of our methods and compare them.</p>
+
+<p>I created a console application and installed the <code class="language-plaintext highlighter-rouge">BenchmarkDotNet</code> package to the project and after that, I executed our methods 10000000 times in a loop to see the real effect when this methods called multiple times. The results of the benchmarks will be logged to the console, when we run the application. So, let’s run the application and compare the results:</p>
+
+<p><img src="/assets/images/value-task/benchmark.png" alt="" /></p>
+
+<p>As can be seen in the image, the method that returns <code class="language-plaintext highlighter-rouge">Task&lt;int&gt;</code> is allocated almost twice the memory as the <code class="language-plaintext highlighter-rouge">ValueTask&lt;int&gt;</code> method. This can be a problem if the related method is called a lot. As a result, using the <code class="language-plaintext highlighter-rouge">ValueTask&lt;int&gt;</code> as the return type of method is more performant and allocates fewer bytes.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>In this post, we have seen the <code class="language-plaintext highlighter-rouge">Task</code> and <code class="language-plaintext highlighter-rouge">ValueTask</code> types and their pros/cons to each other. As a summary:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Task</code> as a class is very flexible and has great benefits. For example, you can await it multiple times, from any number of consumers concurrently. You can use it without the need to worry about it. It only has a potential downside, where instances are created a lot and where high-throughput and performance are primary concerns. Because, it’s class and any operation which needs to create and allocate an object, and the more objects that are allocated, the more work the GC needs to do, and the more resources we spend on it that could be spent doing other things.</li>
+  <li><code class="language-plaintext highlighter-rouge">ValueTask</code> only should be used if there is a sync hot-path in methods and significant performance gains are needed.</li>
+</ul>
+
+<p>Most of the time, it’s better to go with <code class="language-plaintext highlighter-rouge">Task</code> class. If you had bottlenecks, then you can change the return type to <code class="language-plaintext highlighter-rouge">ValueTask</code>.</p>
+
+<hr />
+
+<p>Thanks for reading the post, see you in the next one.</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/c%23/valuetask/async-await/2023/04/23/working-with-value-task-in-csharp.html';
+      this.page.identifier = 'https://engincanv.github.io/c%23/valuetask/async-await/2023/04/23/working-with-value-task-in-csharp.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

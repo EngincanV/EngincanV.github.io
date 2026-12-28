@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>Asp.Net Core - Deferred Option Pattern</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Asp.Net Core - Deferred Option Pattern | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Asp.Net Core - Deferred Option Pattern" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this article, I will try to explain how we can define the settings in our applications in a deferred way by using the IConfigureOptions&lt;TOptions&gt; interface." />
+<meta property="og:description" content="In this article, I will try to explain how we can define the settings in our applications in a deferred way by using the IConfigureOptions&lt;TOptions&gt; interface." />
+<link rel="canonical" href="https://engincanv.github.io/options-pattern/dotnet/.net-core/2022/06/08/dotnet-core-deferred-option-pattern.html" />
+<meta property="og:url" content="https://engincanv.github.io/options-pattern/dotnet/.net-core/2022/06/08/dotnet-core-deferred-option-pattern.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/deferred-option-pattern-article/sitemap.jpeg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2022-06-08T21:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/deferred-option-pattern-article/sitemap.jpeg" />
+<meta property="twitter:title" content="Asp.Net Core - Deferred Option Pattern" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2022-06-08T21:00:00+00:00","datePublished":"2022-06-08T21:00:00+00:00","description":"In this article, I will try to explain how we can define the settings in our applications in a deferred way by using the IConfigureOptions&lt;TOptions&gt; interface.","headline":"Asp.Net Core - Deferred Option Pattern","image":"https://engincanv.github.io/assets/images/deferred-option-pattern-article/sitemap.jpeg","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/options-pattern/dotnet/.net-core/2022/06/08/dotnet-core-deferred-option-pattern.html"},"url":"https://engincanv.github.io/options-pattern/dotnet/.net-core/2022/06/08/dotnet-core-deferred-option-pattern.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/options-pattern/dotnet/.net-core/2022/06/08/dotnet-core-deferred-option-pattern.html">
+    <h2 class="post-title">Asp.Net Core - Deferred Option Pattern</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Jun 8, 2022</div><ul class="post-categories"><li>Options-Pattern</li><li>Dotnet</li><li>.NET-Core</li></ul></div>
+  <div class="post">
+    <p>In this article, I will try to explain how we can define the settings in our applications in a deferred way by using the <code class="language-plaintext highlighter-rouge">IConfigureOptions&lt;TOptions&gt;</code> interface.</p>
+
+<p>In an application I am developing, I decided to add the <strong>sitemap.xml</strong> file, thinking that adding the <strong>sitemap.xml</strong> file would give good results so that the links of the relevant website would be better indexed and produce more efficient SEO scores. Later on, while I was browsing whether there were packages that I could easily configure the <strong>sitemap.xml</strong> and <strong>robots.txt</strong> files to add to the application, I came across a package named <a href="https://github.com/wintoncode/Winton.AspNetCore.Seo">Winton.AspNetCore.Seo</a>. Thanks to this package, I was able to add the <strong>sitemap.xml</strong> file to my application simply by specifying the relevant urls.</p>
+
+<p>Then, by examining the documents of the relevant package, I could simply view the URLs of the relevant website statically on the <strong>/sitemap.xml</strong> route. While performing this operation,</p>
+
+<p>I created a simple web application and then I started to make the necessary settings by installing the <a href="https://github.com/wintoncode/Winton.AspNetCore.Seo">Winton.AspNetCore.Seo</a> package on the relevant web project. First, I defined the <strong>appsettings.json</strong> file with the links I wanted to appear on the /sitemap.xml route. Likewise, it is possible to make settings in the robots.txt file too.</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="err">//...</span><span class="w">
+  </span><span class="nl">"Seo"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"Sitemap"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"Urls"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"Priority"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"RelativeUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/article/what-is-new-in-csharp"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"Priority"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"RelativeUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/article/dotnet-5"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">]</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"RobotsTxt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"AddSitemapUrl"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="err">//...</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<ul>
+  <li>Then I updated the <code class="language-plaintext highlighter-rouge">ConfigureServices</code> method in the <strong>Startup.cs</strong> file as follows. In this way, I applied the process of defining the dependencies (dependency registration) required to be able to use the relevant package.</li>
+</ul>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">Startup</span> <span class="p">{</span>
+  <span class="c1">//...</span>
+  <span class="k">private</span> <span class="n">IConfiguration</span> <span class="n">Configuration</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="p">}</span>
+  
+  <span class="k">public</span> <span class="k">void</span> <span class="nf">ConfigureServices</span><span class="p">(</span><span class="n">IServiceCollection</span> <span class="n">services</span><span class="p">)</span>
+  <span class="p">{</span>
+    <span class="n">services</span><span class="p">.</span><span class="nf">AddSeo</span><span class="p">(</span><span class="n">Configuration</span><span class="p">);</span>
+             
+    <span class="n">services</span><span class="p">.</span><span class="nf">AddSeoWithDefaultRobots</span><span class="p">(</span><span class="n">options</span> <span class="p">=&gt;</span>
+    <span class="p">{</span>
+      <span class="n">options</span><span class="p">.</span><span class="n">Urls</span> <span class="p">=</span> <span class="k">new</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">SitemapUrlOptions</span><span class="p">&gt;</span>
+      <span class="p">{</span>
+        <span class="k">new</span> <span class="n">SitemapUrlOptions</span> <span class="p">{</span> <span class="n">Priority</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span> <span class="n">RelativeUrl</span> <span class="p">=</span> <span class="s">"/article/what-is-new-in-csharp"</span> <span class="p">},</span>
+        <span class="k">new</span> <span class="n">SitemapUrlOptions</span> <span class="p">{</span> <span class="n">Priority</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span> <span class="n">RelativeUrl</span> <span class="p">=</span> <span class="s">"/article/dotnet-5"</span> <span class="p">}</span>
+      <span class="p">};</span>
+    <span class="p">});</span>
+  <span class="p">}</span>
+  
+  <span class="c1">//...</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Later, when I ran the application and navigates to the <strong>/sitemap.xml</strong> and <strong>/robots.txt</strong> routes, I saw that the relevant links were listed as defined in <strong>appsettings.json</strong>.</li>
+</ul>
+
+<p><img src="/assets/images/deferred-option-pattern-article/sitemap.jpeg" alt="sitemap.xml" /></p>
+
+<p><img src="/assets/images/deferred-option-pattern-article/robots.jpeg" alt="robots.txt" /></p>
+
+<ul>
+  <li>
+    <p>After performing these operations with a simple configuration, I can address the scenario I want to realize.</p>
+  </li>
+  <li>
+    <p>What I want to achieve at this point is to get the relevant links by calling the service that returns the relevant links in my application, and to list the relevant links in the /sitemap.xml file thanks to the “Option Pattern” so that search engines can better index the relevant links.</p>
+  </li>
+  <li>
+    <p>The first thing that comes to my mind is: I need to call the relevant service in the <code class="language-plaintext highlighter-rouge">ConfigureServices</code> method, access the <code class="language-plaintext highlighter-rouge">IServiceProvider</code> somehow, and call the methods of that service by resolving the relevant service (to use the services), and finally (<code class="language-plaintext highlighter-rouge">services.AddSeoWithDefaultRobots(options =&gt; { … })</code>) I needed to specify these links as options where I defined the method.</p>
+  </li>
+</ul>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">Startup</span> <span class="p">{</span>
+  <span class="k">public</span> <span class="k">void</span> <span class="nf">ConfigureServices</span><span class="p">(</span><span class="n">IServiceCollection</span> <span class="n">services</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="c1">//...</span>
+
+        <span class="n">services</span><span class="p">.</span><span class="nf">AddSeoWithDefaultRobots</span><span class="p">(</span>  
+            <span class="n">options</span> <span class="p">=&gt;</span>
+            <span class="p">{</span>
+                <span class="kt">var</span> <span class="n">scopeFactory</span> <span class="p">=</span> <span class="n">services</span>
+                    <span class="p">.</span><span class="nf">BuildServiceProvider</span><span class="p">()</span>
+                    <span class="p">.</span><span class="n">GetRequiredService</span><span class="p">&lt;</span><span class="n">IServiceScopeFactory</span><span class="p">&gt;();</span>
+
+                <span class="k">using</span> <span class="p">(</span><span class="kt">var</span> <span class="n">scope</span> <span class="p">=</span> <span class="n">scopeFactory</span><span class="p">.</span><span class="nf">CreateScope</span><span class="p">())</span>
+                <span class="p">{</span>
+                    <span class="kt">var</span> <span class="n">provider</span> <span class="p">=</span> <span class="n">scope</span><span class="p">.</span><span class="n">ServiceProvider</span><span class="p">;</span>
+                    <span class="k">using</span> <span class="p">(</span><span class="kt">var</span> <span class="n">myService</span> <span class="p">=</span> <span class="n">provider</span><span class="p">.</span><span class="n">GetRequiredService</span><span class="p">&lt;</span><span class="n">MyArticleService</span><span class="p">&gt;())</span>
+                    <span class="p">{</span>
+                        <span class="n">options</span><span class="p">.</span><span class="n">Urls</span> <span class="p">=</span> <span class="n">myService</span><span class="p">.</span><span class="nf">GetBlogPostLinksAsync</span><span class="p">().</span><span class="n">Result</span><span class="p">;</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">});</span>
+
+        <span class="c1">//...</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>
+    <p>In this case, when we examine the related method, we can see that the <code class="language-plaintext highlighter-rouge">ConfigureServices</code> method, whose main purpose is to register the related dependencies to the container, is out of its definition, and also that unnecessary code crowds are formed. At this point, I came to the idea that I should find another solution and perform the relevant Options after Dependency Registration processes are finished (in other words, delayed configuration (referred configuration)).</p>
+  </li>
+  <li>
+    <p>Later, while researching on this subject, I came across an <a href="https://andrewlock.net/access-services-inside-options-and-startup-using-configureoptions/">article</a> from <strong>Andrew Lock</strong>. When I examined the article in detail, I saw that we encountered the same situation (we came to the same conclusion) even if the scenario we wanted to realize was different, and I encountered the <code class="language-plaintext highlighter-rouge">IConfigureOptions</code> interface. When I examined this interface, I saw that it provided the situation I wanted to realize, that is, by injecting the services I wanted, I could simply define the results I obtained for the Options I specified. And I started to the related refactoring business.</p>
+  </li>
+  <li>
+    <p>For this, I first defined a class called <strong>SeoConfiguration</strong> and implemented the <code class="language-plaintext highlighter-rouge">IConfigureOptions&lt;SeoOptions&gt;</code> interface as follows.</p>
+  </li>
+</ul>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+<span class="k">public</span> <span class="k">class</span> <span class="nc">SeoConfiguration</span> <span class="p">:</span> <span class="n">IConfigureOptions</span><span class="p">&lt;</span><span class="n">SeoOptions</span><span class="p">&gt;</span>
+<span class="p">{</span>
+  <span class="k">private</span> <span class="k">readonly</span> <span class="n">IArticleAppService</span> <span class="n">_articleAppService</span><span class="p">;</span>
+
+  <span class="k">public</span> <span class="nf">SeoConfiguration</span><span class="p">(</span><span class="n">IArticleAppService</span> <span class="n">articleAppService</span><span class="p">)</span>
+  <span class="p">{</span>
+    <span class="n">_articleAppService</span> <span class="p">=</span> <span class="n">articleAppService</span><span class="p">;</span>
+  <span class="p">}</span>
+        
+  <span class="k">public</span> <span class="k">void</span> <span class="nf">Configure</span><span class="p">(</span><span class="n">SeoOptions</span> <span class="n">options</span><span class="p">)</span>
+  <span class="p">{</span>
+    <span class="kt">var</span> <span class="n">articleUrls</span> <span class="p">=</span> <span class="n">_articleAppService</span><span class="p">.</span><span class="nf">GetArticleLinksAsync</span><span class="p">().</span><span class="n">Result</span><span class="p">;</span>
+    <span class="kt">var</span> <span class="n">urls</span> <span class="p">=</span> <span class="n">articleUrls</span><span class="p">.</span><span class="nf">Select</span><span class="p">(</span><span class="n">url</span> <span class="p">=&gt;</span> <span class="k">new</span> <span class="n">SitemapUrlOptions</span>
+    <span class="p">{</span>
+      <span class="n">Priority</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span> 
+      <span class="n">RelativeUrl</span> <span class="p">=</span> <span class="n">url</span>
+    <span class="p">}).</span><span class="nf">ToList</span><span class="p">();</span>
+
+    <span class="n">options</span><span class="p">.</span><span class="n">Sitemap</span><span class="p">.</span><span class="n">Urls</span> <span class="p">=</span> <span class="n">urls</span><span class="p">;</span>
+    <span class="n">options</span><span class="p">.</span><span class="n">RobotsTxt</span><span class="p">.</span><span class="n">AddSitemapUrl</span> <span class="p">=</span> <span class="k">true</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>
+    <p>If you pay attention here, we do not deal with the <code class="language-plaintext highlighter-rouge">IServiceProvider</code> interface and resolve the related dependencies. We simply do Constructor Injection and the framework takes care of the rest. When we examine the <strong>Configure</strong> method, we see that it takes the relevant option <strong>(SeoOptions)</strong> as a parameter. In this method, we received the relevant urls from our service and assign a value to this option. In this way, we configure the relevant settings.</p>
+  </li>
+  <li>
+    <p>The last thing we need to do is to inform our application that the value of an Options as deferred configuration of the <strong>SeoConfiguration</strong> class we have created should be done after the relevant dependency registration processes. For this, we can update our <strong>Startup.cs</strong> file as follows.</p>
+  </li>
+</ul>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">Startup</span> <span class="p">{</span>
+  <span class="c1">//...</span>
+  
+  <span class="k">public</span> <span class="k">void</span> <span class="nf">ConfigureServices</span><span class="p">(</span><span class="n">IServiceCollection</span> <span class="n">services</span><span class="p">)</span> <span class="p">{</span>
+    <span class="c1">//...</span>
+    
+    <span class="n">services</span><span class="p">.</span><span class="n">AddSingleton</span><span class="p">&lt;</span><span class="n">IConfigureOptions</span><span class="p">&lt;</span><span class="n">SeoOptions</span><span class="p">&gt;,</span> <span class="n">SeoConfiguration</span><span class="p">&gt;();</span>           
+    <span class="n">services</span><span class="p">.</span><span class="nf">AddSeoWithDefaultRobots</span><span class="p">();</span>
+  <span class="p">}</span>
+  
+  <span class="c1">//...</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Here, we are saying, <strong>“Defer the relevant configurations until the SeoOptions class needs to be used, and perform the relevant configurations according to the operations performed in the Configure method on the class I have defined (here SeoConfiguration) when it should be used”</strong>.
+Now we can run our application and see the result by navigating to the <strong>/sitemap.xml</strong> and <strong>/robots.txt</strong> routes.</li>
+</ul>
+
+<p><img src="/assets/images/deferred-option-pattern-article/generated-robots.jpeg" alt="Generated Robots.txt" /></p>
+
+<p><img src="/assets/images/deferred-option-pattern-article/generated-sitemap.jpeg" alt="Generated Sitemap.xml" /></p>
+
+<ul>
+  <li>As you can see, we are now freed from a great burden by dynamically defining the relevant urls. In addition, thanks to the <code class="language-plaintext highlighter-rouge">IConfigureOptions</code> interface, we get rid of the code snippets that we need to define in the <strong>ConfigureServices</strong> method (first solution).</li>
+</ul>
+
+<hr />
+
+<p>Thanks for reading this article, I hope you’ve enjoyed it. See you in the next article…</p>
+
+<h2 id="references">References</h2>
+
+<ul>
+  <li>https://andrewlock.net/access-services-inside-options-and-startup-using-configureoptions/</li>
+  <li>https://benjamincollins.com/blog/using-dependency-injection-while-configuring-services/</li>
+</ul>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/options-pattern/dotnet/.net-core/2022/06/08/dotnet-core-deferred-option-pattern.html';
+      this.page.identifier = 'https://engincanv.github.io/options-pattern/dotnet/.net-core/2022/06/08/dotnet-core-deferred-option-pattern.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

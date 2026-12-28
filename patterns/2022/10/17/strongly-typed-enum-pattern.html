@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>Strongly Typed Enum Pattern</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Strongly Typed Enum Pattern | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Strongly Typed Enum Pattern" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this post, we will take a look at the Enum type in C#. We should use the Enum type carefully and in this article I aim to show how we can make it more robust by using the strongly typed enum pattern." />
+<meta property="og:description" content="In this post, we will take a look at the Enum type in C#. We should use the Enum type carefully and in this article I aim to show how we can make it more robust by using the strongly typed enum pattern." />
+<link rel="canonical" href="https://engincanv.github.io/patterns/2022/10/17/strongly-typed-enum-pattern.html" />
+<meta property="og:url" content="https://engincanv.github.io/patterns/2022/10/17/strongly-typed-enum-pattern.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/strongly-typed-enums-article/book-type.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2022-10-17T21:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/strongly-typed-enums-article/book-type.png" />
+<meta property="twitter:title" content="Strongly Typed Enum Pattern" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2022-10-17T21:00:00+00:00","datePublished":"2022-10-17T21:00:00+00:00","description":"In this post, we will take a look at the Enum type in C#. We should use the Enum type carefully and in this article I aim to show how we can make it more robust by using the strongly typed enum pattern.","headline":"Strongly Typed Enum Pattern","image":"https://engincanv.github.io/assets/images/strongly-typed-enums-article/book-type.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/patterns/2022/10/17/strongly-typed-enum-pattern.html"},"url":"https://engincanv.github.io/patterns/2022/10/17/strongly-typed-enum-pattern.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/patterns/2022/10/17/strongly-typed-enum-pattern.html">
+    <h2 class="post-title">Strongly Typed Enum Pattern</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Oct 17, 2022</div><ul class="post-categories"><li>Patterns</li></ul></div>
+  <div class="post">
+    <p>In this post, we will take a look at the <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/enum">Enum type</a> in C#. We should use the Enum type carefully and in this article I aim to show how we can make it more robust by using the <strong>strongly typed enum pattern</strong>.</p>
+
+<p>Let’s started.</p>
+
+<p>According to the C# guide:</p>
+
+<blockquote>
+  <p>The Enum type is a <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/value-types">value type</a> defined by a set of named constants of the underlying <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/integral-numeric-types">integral numeric</a> type.</p>
+</blockquote>
+
+<p>As seen in the description, Enum type is kind of a <a href="https://en.wikipedia.org/wiki/Syntactic_sugar">syntactic sugar</a> that improve the readability of the application code. By default, the associated values of enum member are <code class="language-plaintext highlighter-rouge">integer</code>.</p>
+
+<p>But as with everything, also software development is full of trade-offs. It improves readability but also introduces a vulnerability. Because the Enum type is a numeric type as described above and can be manipulated by any numeric value.</p>
+
+<p>Let’s assume, we got an enum named <code class="language-plaintext highlighter-rouge">BookType</code> as below:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">enum</span> <span class="n">BookType</span>
+<span class="p">{</span>
+    <span class="n">Undefined</span> <span class="p">=</span> <span class="m">0</span><span class="p">,</span>
+    <span class="n">Adventure</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span>
+    <span class="n">History</span> <span class="p">=</span> <span class="m">2</span><span class="p">,</span>
+    <span class="n">Dystopia</span> <span class="p">=</span> <span class="m">3</span><span class="p">,</span>
+    <span class="n">Others</span> <span class="p">=</span> <span class="m">4</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>We can use this enum as a parameter and directly take that value and save it to the database:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">async</span> <span class="n">Task</span> <span class="nf">CreateBookAsync</span><span class="p">(</span><span class="kt">string</span> <span class="n">bookName</span><span class="p">,</span> <span class="n">BookType</span> <span class="n">bookType</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="kt">var</span> <span class="n">book</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">Book</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> <span class="n">bookName</span><span class="p">,</span> <span class="n">bookType</span><span class="p">);</span>
+
+    <span class="k">await</span> <span class="n">_bookRepository</span><span class="p">.</span><span class="nf">InsertAsync</span><span class="p">(</span><span class="n">book</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>There is a problem with this code. We used the <code class="language-plaintext highlighter-rouge">BookType</code> enum to ensure book types will be one of the values that we defined in the enum. So, we expect in our database, the <strong>BookType</strong> column has a value between 0 and 4.</p>
+
+<p>But, we can call the <code class="language-plaintext highlighter-rouge">CreateBookAsync</code> method and set the <code class="language-plaintext highlighter-rouge">bookType</code> parameter as 10 (or any other numeric value) as below:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">//create a book</span>
+<span class="k">await</span> <span class="n">_bookAppService</span><span class="p">.</span><span class="nf">CreateBookAsync</span><span class="p">(</span><span class="n">bookName</span><span class="p">:</span> <span class="s">"1984"</span><span class="p">,</span> <span class="n">bookType</span><span class="p">:</span> <span class="p">(</span><span class="n">BookType</span><span class="p">)</span><span class="m">10</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>When we call the method, there won’t be any build-time error and a record will be added to the database. However, this is not our intention and not what we expect.</p>
+
+<h3 id="how-we-can-improve-this-and-ensure-the-value-will-be-in-the-specified-range">How we can improve this and ensure the value will be in the specified range?</h3>
+
+<p>We can use the <strong>“Strongly Typed Enum”</strong> pattern to overcome this problem and make it more robust.</p>
+
+<blockquote>
+  <p>We can use data attributes, such as the Range attribute with Enums where we use it. But, then when we add a new member to the enum then we would also need to change the max value of the range etc..</p>
+</blockquote>
+
+<h2 id="strongly-typed-enum-pattern">Strongly Typed Enum Pattern</h2>
+
+<p>Instead of using an Enum type, we can create a class and implement <strong>type-safe enum pattern</strong>:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">BookType</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="n">BookType</span> <span class="n">Undefined</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="p">}</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">BookType</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="s">"Undefined"</span><span class="p">);</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="n">BookType</span> <span class="n">Adventure</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="p">}</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">BookType</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> <span class="s">"Adventure"</span><span class="p">);</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="n">BookType</span> <span class="n">History</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="p">}</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">BookType</span><span class="p">(</span><span class="m">2</span><span class="p">,</span> <span class="s">"History"</span><span class="p">);</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="n">BookType</span> <span class="n">Dystopia</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="p">}</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">BookType</span><span class="p">(</span><span class="m">3</span><span class="p">,</span> <span class="s">"Dystopia"</span><span class="p">);</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="n">BookType</span> <span class="n">Others</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="p">}</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">BookType</span><span class="p">(</span><span class="m">4</span><span class="p">,</span> <span class="s">"Others"</span><span class="p">);</span>
+
+    <span class="k">public</span> <span class="kt">int</span> <span class="n">Number</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="k">private</span> <span class="k">set</span><span class="p">;</span> <span class="p">}</span>
+
+    <span class="k">public</span> <span class="kt">string</span> <span class="n">Name</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="k">private</span> <span class="k">set</span><span class="p">;</span> <span class="p">}</span>
+
+    <span class="k">private</span> <span class="nf">BookType</span><span class="p">(</span><span class="kt">int</span> <span class="n">number</span><span class="p">,</span> <span class="kt">string</span> <span class="n">name</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">Number</span> <span class="p">=</span> <span class="n">number</span><span class="p">;</span>
+        <span class="n">Name</span> <span class="p">=</span> <span class="n">name</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Here, first we’ve defined a class with private constructor. By doing this we are ensuring an object can not be created with this class.</li>
+  <li>In addition to that, we are setting book type values as static, thus these values directly can be used.</li>
+  <li>Also, we are setting the setter of these class properties’ as private, so these properties can not be changed out of this class.</li>
+</ul>
+
+<p>After this implementation, if we call our <code class="language-plaintext highlighter-rouge">CreateBookAsync</code> method with a different value than what we defined in the <code class="language-plaintext highlighter-rouge">BookType</code> class, we will get errors.</p>
+
+<p><img src="/assets/images/strongly-typed-enums-article/book-type.png" alt="" /></p>
+
+<p>Now, we can ensure the value of the book type.</p>
+
+<hr />
+
+<p>Listing enum values are necessary for most of the applications (we might want to use it in a dropdown for instance) and it is an another challenge. This pattern also simplify that.</p>
+
+<p>We can create a list method in the <code class="language-plaintext highlighter-rouge">BookType</code> class and use it for listing enum values whenever needed:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">BookType</span>
+<span class="p">{</span>
+    <span class="c1">//...</span>
+
+    <span class="k">public</span> <span class="k">static</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">BookType</span><span class="p">&gt;</span> <span class="nf">ListBooks</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="k">typeof</span><span class="p">(</span><span class="n">BookType</span><span class="p">).</span><span class="nf">GetProperties</span><span class="p">(</span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Public</span> <span class="p">|</span> <span class="n">BindingFlags</span><span class="p">.</span><span class="n">Static</span><span class="p">)</span>
+            <span class="p">.</span><span class="nf">Where</span><span class="p">(</span><span class="n">bookType</span> <span class="p">=&gt;</span> <span class="n">bookType</span><span class="p">.</span><span class="n">PropertyType</span> <span class="p">==</span> <span class="k">typeof</span><span class="p">(</span><span class="n">BookType</span><span class="p">))</span>
+            <span class="p">.</span><span class="nf">Select</span><span class="p">(</span><span class="n">x</span> <span class="p">=&gt;</span> <span class="p">(</span><span class="n">Role</span><span class="p">)</span><span class="n">x</span><span class="p">.</span><span class="nf">GetValue</span><span class="p">(</span><span class="k">null</span><span class="p">,</span> <span class="k">null</span><span class="p">))</span>
+            <span class="p">.</span><span class="nf">OrderBy</span><span class="p">(</span><span class="n">x</span> <span class="p">=&gt;</span> <span class="n">x</span><span class="p">.</span><span class="n">Name</span><span class="p">)</span>
+            <span class="p">.</span><span class="nf">ToList</span><span class="p">();</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr />
+
+<p>So far, we’ve seen both approaches/usages. Let’s list the some of pros and cons of these usages:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Enum Type</th>
+      <th>Strongly Typed Enum Pattern</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>(+) Easy to use, can be used in entity classes and directly mapped with database tables.</td>
+      <td>(-) Can not be directly mapped with the database tables. (a numeric value can be used instead)</td>
+    </tr>
+    <tr>
+      <td>(+) Can be used as bit flags.</td>
+      <td>(-) Can not be used as bit flags.</td>
+    </tr>
+    <tr>
+      <td>(-) Can be easily manipulated.</td>
+      <td>(+) Hard to manipulate and more robust design.</td>
+    </tr>
+    <tr>
+      <td>(-) Harder to list enum values. (Usually needs to use Description attribute for display name)</td>
+      <td>(+) A List method can be implemented and values listed.</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h3 id="conclusion">Conclusion</h3>
+
+<p>In this post, I tried to talk about possible problems we might face, while using the Enum type and implemented the <strong>Strongly Typed Enum</strong> pattern to overcome possible problems.</p>
+
+<p>The Enum type is used very often in our daily codes, but we need to be aware of its edge cases and use it carefully. I wanted to highlight this and consider about it.</p>
+
+<p>Thanks for reading the post, see you in the next one.</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/patterns/2022/10/17/strongly-typed-enum-pattern.html';
+      this.page.identifier = 'https://engincanv.github.io/patterns/2022/10/17/strongly-typed-enum-pattern.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

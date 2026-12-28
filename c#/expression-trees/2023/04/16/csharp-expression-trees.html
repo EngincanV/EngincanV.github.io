@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>C# - Expression Trees</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>C# - Expression Trees | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="C# - Expression Trees" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Expression Trees is one of the most important and frequently used feature of C# language. Nevertheless, it’s overlooked by most developers. Most of us consume some codes that use Expression Trees from some popular libraries such as EntityFramework Core and AutoMapper without even knowing it. Therefore, I wanted to create an article to describe what it is and why we even need to know or use it." />
+<meta property="og:description" content="Expression Trees is one of the most important and frequently used feature of C# language. Nevertheless, it’s overlooked by most developers. Most of us consume some codes that use Expression Trees from some popular libraries such as EntityFramework Core and AutoMapper without even knowing it. Therefore, I wanted to create an article to describe what it is and why we even need to know or use it." />
+<link rel="canonical" href="https://engincanv.github.io/c%23/expression-trees/2023/04/16/csharp-expression-trees.html" />
+<meta property="og:url" content="https://engincanv.github.io/c%23/expression-trees/2023/04/16/csharp-expression-trees.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/expression-trees/expression-tree.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-04-16T00:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/expression-trees/expression-tree.png" />
+<meta property="twitter:title" content="C# - Expression Trees" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2023-04-16T00:00:00+00:00","datePublished":"2023-04-16T00:00:00+00:00","description":"Expression Trees is one of the most important and frequently used feature of C# language. Nevertheless, it’s overlooked by most developers. Most of us consume some codes that use Expression Trees from some popular libraries such as EntityFramework Core and AutoMapper without even knowing it. Therefore, I wanted to create an article to describe what it is and why we even need to know or use it.","headline":"C# - Expression Trees","image":"https://engincanv.github.io/assets/images/expression-trees/expression-tree.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/c%23/expression-trees/2023/04/16/csharp-expression-trees.html"},"url":"https://engincanv.github.io/c%23/expression-trees/2023/04/16/csharp-expression-trees.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/c%23/expression-trees/2023/04/16/csharp-expression-trees.html">
+    <h2 class="post-title">C# - Expression Trees</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Apr 16, 2023</div><ul class="post-categories"><li>C#</li><li>Expression-Trees</li></ul></div>
+  <div class="post">
+    <p><strong>Expression Trees</strong> is one of the most important and frequently used feature of C# language. Nevertheless, it’s overlooked by most developers. Most of us consume some codes that use Expression Trees from some popular libraries such as <em>EntityFramework Core</em> and <em>AutoMapper</em> without even knowing it. Therefore, I wanted to create an article to describe what it is and why we even need to know or use it.</p>
+
+<p>In this article, I will give you an overview of what expression trees are, what are their benefits, and so on… It’s a large topic and it can be hard to grasp at the first glance. Therefore, I will try to describe it briefly and then by showing some examples demonstrate what it is.</p>
+
+<h2 id="what-is-an-expression-tree">What is an expression tree?</h2>
+
+<p>An <strong>expression</strong> is a value, or anything that executes and produces a certain value. As an example, think of a simple multiplication operation, for example, <code class="language-plaintext highlighter-rouge">10 * 10</code>. It’s an expression and consists of some parts. It consists of a <em>constant number</em>, a <em>plus operator</em>, and another <em>constant number</em>. So, as you can see we can represent an expression, by determining what it consists of.</p>
+
+<p>Expression Trees work in the same mentality. It represents code in a tree like data structure, where each node is an <strong>expression</strong>, a <em>method call</em> or a <em>binary operation</em> (like multiplication, an operation that consists of three parts: left side, right side, and an operator).</p>
+
+<blockquote>
+  <p>Expression trees are based on the same structures that a compiler uses to analyze code and generate the compiled output.</p>
+</blockquote>
+
+<p>Let’s consider a simple method that sums two numbers as follows:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="kt">int</span> <span class="nf">Sum</span><span class="p">(</span><span class="kt">int</span> <span class="n">n1</span><span class="p">,</span> <span class="kt">int</span> <span class="n">n2</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="n">n1</span> <span class="p">*</span> <span class="n">n2</span><span class="p">;</span>
+
+<span class="nf">Sum</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>Expression tree for this method will be generated as follows:</p>
+
+<p><img src="/assets/images/expression-trees/expression-tree.png" alt="" /></p>
+
+<p>Here, as you can see, at the highest level we have a simple <em>Sum</em> method, which is itself made up of other expressions, which are also made up of other expressions, and so on… This shows us a hierarchical structure and can be interpreted by us programmatically. This is what we call an <em>expression tree</em> in general term: “<strong>a data-structure that defines the code</strong>”.</p>
+
+<p>We can do the same addition operation by using the Expression API. We can use the <code class="language-plaintext highlighter-rouge">Expression</code> class located under the <code class="language-plaintext highlighter-rouge">System.Linq.Expressions</code> namepace, and produces the same result:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">var</span> <span class="n">number1</span> <span class="p">=</span> <span class="n">Expression</span><span class="p">.</span><span class="nf">Constant</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> <span class="k">typeof</span><span class="p">(</span><span class="kt">int</span><span class="p">));</span>
+<span class="kt">var</span> <span class="n">number2</span> <span class="p">=</span> <span class="n">Expression</span><span class="p">.</span><span class="nf">Constant</span><span class="p">(</span><span class="m">2</span><span class="p">,</span> <span class="k">typeof</span><span class="p">(</span><span class="kt">int</span><span class="p">));</span>
+
+<span class="kt">var</span> <span class="n">total</span> <span class="p">=</span> <span class="n">Expression</span><span class="p">.</span><span class="nf">Add</span><span class="p">(</span><span class="n">number1</span><span class="p">,</span> <span class="n">number2</span><span class="p">);</span>
+<span class="kt">var</span> <span class="n">lambda</span> <span class="p">=</span> <span class="n">Expression</span><span class="p">.</span><span class="nf">Lambda</span><span class="p">(</span><span class="n">total</span><span class="p">);</span>
+
+<span class="kt">var</span> <span class="n">result</span> <span class="p">=</span> <span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">lambda</span><span class="p">.</span><span class="nf">Compile</span><span class="p">().</span><span class="nf">DynamicInvoke</span><span class="p">();</span> <span class="c1">//produce same result with Sum method above (Sum(1, 2))</span>
+</code></pre></div></div>
+
+<p>In the example above, we built an expression tree by using the Expression API, compiled it and evaluate it using a delegate.</p>
+
+<p><strong>Notice</strong>, we created a lambda expression first by using the <code class="language-plaintext highlighter-rouge">Expression.Lambda</code> method, this is equal to <code class="language-plaintext highlighter-rouge">Expression&lt;Func&lt;int&gt;&gt;</code> type, so at that point, the expression just holds the delegate, and waits for it to be compiled and invoked. Before, being compiled and invoked it was the representation of the code as <em>expression tree</em>. You can imagine it as a wrapper for our delegate (method).</p>
+
+<p>This expression is not useful right now, as I mentioned just before. Because we want to be able to evaluate it instead of just creating an expression tree and examining it. To evaluate the expression, we first need to compile it by using the <code class="language-plaintext highlighter-rouge">Expression&lt;TDelegate&gt;.Compile</code> method, converts the expression tree into an executable code and produces a delegate that represents the lambda expression. Then, we have the method and the only thing we need to do is, call it, we can use the <code class="language-plaintext highlighter-rouge">DynamicInvoke</code> method to execute the method.</p>
+
+<blockquote>
+  <p>Note: The <code class="language-plaintext highlighter-rouge">Compile</code> method produces a delegate of type <em>TDelegate</em> at runtime.</p>
+</blockquote>
+
+<h2 id="use-cases-of-expression-trees">Use Cases of Expression Trees</h2>
+
+<p>I think we have an overall knowledge of <em>Expression Trees</em> so far. Let’s list some use-cases of Expression Trees:</p>
+
+<ul>
+  <li>We can analyze and change the expression to our needs, re-create or manipulate them if its needed.</li>
+  <li>We can write transpilers, for example, we can define our code in C# and transpile it into SQL, as EntityFramework Core providers do.</li>
+  <li>We can use it for code generation.</li>
+  <li>We can optimize reflection calls in our code.</li>
+  <li>and more…</li>
+</ul>
+
+<p>There are more use-cases of expression trees. These are some of them that came to my mind.</p>
+
+<p>Let’s make an example with the <code class="language-plaintext highlighter-rouge">ExpressionVisitor</code> class, which is provided by the language itself and allow us to easily examine/re-create expressions.</p>
+
+<h2 id="expressionvisitor-class"><code class="language-plaintext highlighter-rouge">ExpressionVisitor</code> Class</h2>
+
+<p>This class is a base abstract class that can be used to create more specialized classes whose functionality requires <strong>traversing</strong>, <strong>examining</strong> or <strong>copying</strong> an expression tree. Expression trees are <strong>immutable</strong>, so they can’t be updated. Therefore, all of these classes’ methods return an <code class="language-plaintext highlighter-rouge">Expression</code> class, which can be a new expression as the modified version of the old expression.</p>
+
+<p>Let’s see it with a simple example. Assume, we have a method that gets an argument and prints it to our custom logger:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">Action</span><span class="p">&lt;</span><span class="kt">string</span><span class="p">&gt;</span> <span class="n">Print</span> <span class="p">=</span> <span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="n">MyCustomLogger</span><span class="p">.</span><span class="nf">LogInformation</span><span class="p">(</span><span class="n">text</span><span class="p">);</span>
+
+<span class="nf">Print</span><span class="p">(</span><span class="s">"Hello World!"</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>If we want to change this method and log to a file, we can achieve this easily by using the <code class="language-plaintext highlighter-rouge">ExpressionVisitor</code> class:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">MyExpressionVisitor</span> <span class="p">:</span> <span class="n">ExpressionVisitor</span>
+<span class="p">{</span>
+    <span class="k">protected</span> <span class="k">override</span> <span class="n">Expression</span> <span class="nf">VisitMethodCall</span><span class="p">(</span><span class="n">MethodCallExpression</span> <span class="n">node</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">node</span><span class="p">.</span><span class="n">Method</span> <span class="p">==</span> <span class="k">typeof</span><span class="p">(</span><span class="n">MyCustomLogger</span><span class="p">).</span><span class="nf">GetMethod</span><span class="p">(</span><span class="k">nameof</span><span class="p">(</span><span class="n">MyCustomLogger</span><span class="p">.</span><span class="n">LogInformation</span><span class="p">)))</span>
+        <span class="p">{</span>
+            <span class="kt">var</span> <span class="n">newMethod</span> <span class="p">=</span> <span class="k">typeof</span><span class="p">(</span><span class="n">MyFileLogger</span><span class="p">).</span><span class="nf">GetMethod</span><span class="p">(</span><span class="k">nameof</span><span class="p">(</span><span class="n">MyFileLogger</span><span class="p">.</span><span class="n">Log</span><span class="p">));</span>
+            
+            <span class="k">return</span> <span class="n">Expression</span><span class="p">.</span><span class="nf">Call</span><span class="p">(</span><span class="n">newMethod</span><span class="p">!,</span> <span class="n">node</span><span class="p">.</span><span class="n">Arguments</span><span class="p">);</span>
+        <span class="p">}</span>
+        
+        <span class="k">return</span> <span class="k">base</span><span class="p">.</span><span class="nf">VisitMethodCall</span><span class="p">(</span><span class="n">node</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Here, we have just changed the <code class="language-plaintext highlighter-rouge">MyCustomLogger.LogInformation</code> method with <code class="language-plaintext highlighter-rouge">MyFileLogger.Log</code> method, by visiting the method call nodes and re-writing the expression. As you may notice, this method takes a <code class="language-plaintext highlighter-rouge">MethodCallExpression</code>, which represents our <code class="language-plaintext highlighter-rouge">MyCustomLogger.LogInformation</code> method in the expression tree and also represents other methods in the expression tree.</p>
+
+<p>This method is being called everytime a method call is traversied in the expression tree for the related expression. Thus, we can check if the method is what we are expected, which is <code class="language-plaintext highlighter-rouge">MyCustomLogger.LogInformation</code> in our case and then change the expression with an another method expression.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">Expression</span><span class="p">&lt;</span><span class="n">Action</span><span class="p">&lt;</span><span class="kt">string</span><span class="p">&gt;&gt;</span> <span class="n">PrintExpr</span> <span class="p">=</span> <span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="n">MyCustomLogger</span><span class="p">.</span><span class="nf">LogInformation</span><span class="p">(</span><span class="n">text</span><span class="p">);</span>
+
+<span class="kt">var</span> <span class="n">changedExpr</span> <span class="p">=</span> <span class="p">((</span><span class="n">Expression</span><span class="p">&lt;</span><span class="n">Action</span><span class="p">&lt;</span><span class="kt">string</span><span class="p">&gt;&gt;)</span> <span class="k">new</span> <span class="nf">MyExpressionVisitor</span><span class="p">().</span><span class="nf">Visit</span><span class="p">(</span><span class="n">PrintExpr</span><span class="p">));</span>
+
+<span class="n">changedExpr</span><span class="p">.</span><span class="nf">Compile</span><span class="p">().</span><span class="nf">Invoke</span><span class="p">(</span><span class="s">"Hello World"</span><span class="p">);</span> <span class="c1">//compile into a delegate and invoke it</span>
+</code></pre></div></div>
+
+<p>When we compile the expression, it will be a delegate that we can invoke. Then, when we invoked the delegate we should see the output as follows for our example:</p>
+
+<pre><code class="language-txt">MyFileLogger [Information] -&gt; Hello World
+</code></pre>
+
+<p>We can inherit from <code class="language-plaintext highlighter-rouge">ExpressionVisitor</code> class, whenever we want to visit nodes and change them. In the example above, we just simply changed a method call, but the expression visitor is not limited to such simple expression modifications, you can do so many things by overriding its methods such as <code class="language-plaintext highlighter-rouge">Visit</code>, <code class="language-plaintext highlighter-rouge">VisitConditional</code>, <code class="language-plaintext highlighter-rouge">VisitParameter</code> and more. After this simple example and understanding the <code class="language-plaintext highlighter-rouge">ExpressionVisitor</code> class, now we can see some real world examples of <strong>Expression Trees</strong> in the next section.</p>
+
+<h2 id="expression-trees-in-entity-framework-core">Expression Trees in Entity Framework Core</h2>
+
+<p>Entity Framework’s LINQ APIs accept Expression trees as the arguments for the LINQ Query Expression Pattern. You can see the following method signature from EF core repository:</p>
+
+<p><strong><em>Example:</em></strong></p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">static</span> <span class="n">IQueryable</span><span class="p">&lt;</span><span class="n">TSource</span><span class="p">&gt;</span> <span class="n">Where</span><span class="p">&lt;</span><span class="n">TSource</span><span class="p">&gt;(</span><span class="k">this</span> <span class="n">IQueryable</span><span class="p">&lt;</span><span class="n">TSource</span><span class="p">&gt;</span> <span class="n">source</span><span class="p">,</span> <span class="n">Expression</span><span class="p">&lt;</span><span class="n">Func</span><span class="p">&lt;</span><span class="n">TSource</span><span class="p">,</span> <span class="kt">bool</span><span class="p">&gt;&gt;</span> <span class="n">predicate</span><span class="p">)</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p>This is an extension method for <code class="language-plaintext highlighter-rouge">IQueryable&lt;Source&gt;</code> and as you can see it accepts an expression as its argument. When you specify a predicate, in this method, it will not be executed until it’s needed. Actually, this is one of the main differences between <code class="language-plaintext highlighter-rouge">IQueryable</code> and <code class="language-plaintext highlighter-rouge">IEnumerable</code> interfaces. Here, <code class="language-plaintext highlighter-rouge">Expression&lt;Func&lt;TSource, bool&gt;&gt;</code> is just holding the delegate and waiting to be compiled and invoked. On other hand, extension methods of <code class="language-plaintext highlighter-rouge">IEnumerable</code> accept delegates directly and execute them. This is a good point, to be aware of.</p>
+</blockquote>
+
+<p>EF Core uses the <code class="language-plaintext highlighter-rouge">ExpressionVisitor</code> class frequently in its code-base. It’s needed to examine nodes, optimize the method calls and manipulate them. It also gets the benefit of Expression Trees by transpiring C# code into SQL.</p>
+
+<p>I will share some classes with their links, that inherit from <code class="language-plaintext highlighter-rouge">ExpressionVisitor</code> class, you can also check the <a href="https://github.com/dotnet/efcore">dotnet/efcore</a> repository for other examples:</p>
+
+<p><a href="https://github.com/dotnet/efcore/blob/65bb6b03555837ee77a5ac552c019b8ab6cc9105/src/EFCore.Cosmos/Query/Internal/SqlExpressionVisitor.cs#L12">1-) SqlExpressionVisitor.cs</a></p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">abstract</span> <span class="k">class</span> <span class="nc">SqlExpressionVisitor</span> <span class="p">:</span> <span class="n">ExpressionVisitor</span>
+<span class="p">{</span>
+    <span class="k">protected</span> <span class="k">override</span> <span class="n">Expression</span> <span class="nf">VisitExtension</span><span class="p">(</span><span class="n">Expression</span> <span class="n">extensionExpression</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">switch</span> <span class="p">(</span><span class="n">extensionExpression</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="c1">//...</span>
+
+            <span class="k">case</span> <span class="n">SqlBinaryExpression</span> <span class="n">sqlBinaryExpression</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nf">VisitSqlBinary</span><span class="p">(</span><span class="n">sqlBinaryExpression</span><span class="p">);</span>
+
+            <span class="k">case</span> <span class="n">SqlConstantExpression</span> <span class="n">sqlConstantExpression</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nf">VisitSqlConstant</span><span class="p">(</span><span class="n">sqlConstantExpression</span><span class="p">);</span>
+
+            <span class="k">case</span> <span class="n">SqlUnaryExpression</span> <span class="n">sqlUnaryExpression</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nf">VisitSqlUnary</span><span class="p">(</span><span class="n">sqlUnaryExpression</span><span class="p">);</span>
+
+            <span class="k">case</span> <span class="n">SqlConditionalExpression</span> <span class="n">sqlConditionalExpression</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nf">VisitSqlConditional</span><span class="p">(</span><span class="n">sqlConditionalExpression</span><span class="p">);</span>
+
+            <span class="k">case</span> <span class="n">SqlParameterExpression</span> <span class="n">sqlParameterExpression</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nf">VisitSqlParameter</span><span class="p">(</span><span class="n">sqlParameterExpression</span><span class="p">);</span>
+
+            <span class="k">case</span> <span class="n">InExpression</span> <span class="n">inExpression</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nf">VisitIn</span><span class="p">(</span><span class="n">inExpression</span><span class="p">);</span>
+
+            <span class="k">case</span> <span class="n">SqlFunctionExpression</span> <span class="n">sqlFunctionExpression</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nf">VisitSqlFunction</span><span class="p">(</span><span class="n">sqlFunctionExpression</span><span class="p">);</span>
+
+            <span class="k">case</span> <span class="n">OrderingExpression</span> <span class="n">orderingExpression</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nf">VisitOrdering</span><span class="p">(</span><span class="n">orderingExpression</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="k">base</span><span class="p">.</span><span class="nf">VisitExtension</span><span class="p">(</span><span class="n">extensionExpression</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="c1">//other methods...</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p><a href="https://github.com/dotnet/efcore/blob/main/src/EFCore/Query/QueryableMethodTranslatingExpressionVisitor.cs">2-) QueryableMethodTranslatingExpressionVisitor.cs</a></p>
+
+<p><a href="https://github.com/dotnet/efcore/blob/65bb6b03555837ee77a5ac552c019b8ab6cc9105/src/EFCore/Query/QueryableMethodTranslatingExpressionVisitor.cs#L21">3-) QueryableMethodTranslatingExpressionVisitor.cs</a></p>
+
+<h3 id="conclusion">Conclusion</h3>
+
+<p>In this article, I tried to describe what expression trees are, why we might need them, and show you some code. I think Expression trees are a very interesting feature and can be helpful if you want to analyze a certain expression (it can be anything), and change it accordingly. It can be used for analyzing, code generation, reflection, meta-programming and so on.</p>
+
+<hr />
+
+<p>Thanks for reading the post, see you in the next one.</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/c%23/expression-trees/2023/04/16/csharp-expression-trees.html';
+      this.page.identifier = 'https://engincanv.github.io/c%23/expression-trees/2023/04/16/csharp-expression-trees.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

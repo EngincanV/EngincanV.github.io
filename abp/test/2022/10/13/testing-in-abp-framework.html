@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>Testing in ABP Framework</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Testing in ABP Framework | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Testing in ABP Framework" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this post, we will take a brief look at the testing infrastructure of ABP Framework and cover some common requirements (such as mocking the CurrentUser). I intend to give brief instructions and show codes for common test requirements." />
+<meta property="og:description" content="In this post, we will take a brief look at the testing infrastructure of ABP Framework and cover some common requirements (such as mocking the CurrentUser). I intend to give brief instructions and show codes for common test requirements." />
+<link rel="canonical" href="https://engincanv.github.io/abp/test/2022/10/13/testing-in-abp-framework.html" />
+<meta property="og:url" content="https://engincanv.github.io/abp/test/2022/10/13/testing-in-abp-framework.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/testing-in-abp/test-projects.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2022-10-13T21:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/testing-in-abp/test-projects.png" />
+<meta property="twitter:title" content="Testing in ABP Framework" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2022-10-13T21:00:00+00:00","datePublished":"2022-10-13T21:00:00+00:00","description":"In this post, we will take a brief look at the testing infrastructure of ABP Framework and cover some common requirements (such as mocking the CurrentUser). I intend to give brief instructions and show codes for common test requirements.","headline":"Testing in ABP Framework","image":"https://engincanv.github.io/assets/images/testing-in-abp/test-projects.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/abp/test/2022/10/13/testing-in-abp-framework.html"},"url":"https://engincanv.github.io/abp/test/2022/10/13/testing-in-abp-framework.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/abp/test/2022/10/13/testing-in-abp-framework.html">
+    <h2 class="post-title">Testing in ABP Framework</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Oct 13, 2022</div><ul class="post-categories"><li>ABP</li><li>Test</li></ul></div>
+  <div class="post">
+    <p>In this post, we will take a brief look at the testing infrastructure of ABP Framework and cover some common requirements (such as mocking the <a href="https://docs.abp.io/en/abp/latest/CurrentUser">CurrentUser</a>). I intend to give brief instructions and show codes for common test requirements.</p>
+
+<h2 id="testing-infrastructure-of-abp-framework">Testing Infrastructure of ABP Framework</h2>
+
+<p>ABP Framework uses <a href="https://xunit.net/">xUnit</a> as the testing framework, <a href="https://nsubstitute.github.io/">NSubstitute</a> as the mocking library and <a href="https://github.com/shouldly/shouldly">Shouldly</a> as the assertion library. These libraries are pre-installed and pre-configured in the test projects. So, you don’t need to make any configurations most of the time.</p>
+
+<h3 id="test-projects">Test Projects</h3>
+
+<p>ABP Framework contains test projects for each layers. If you create an application startup template, you’ll be having these test projects:</p>
+
+<p><img src="/assets/images/testing-in-abp/test-projects.png" alt="" /></p>
+
+<blockquote>
+  <p>I’ve created an application template with v6.0.0 (default: MVC as UI and EF Core as database provider). So, if you create an application template with different options or in a different version, your test projects might be slightly different. For example, <code class="language-plaintext highlighter-rouge">.Web.Tests</code> project only exists for MVC / Razor Page applications and if you choose another UI you’ll not be seeing the project.</p>
+</blockquote>
+
+<p>All of these test projects correspond to the related layer of your project. So, you can test your domain layer in <code class="language-plaintext highlighter-rouge">.Domain.Tests</code> project (for example Domain Services and Entities), test your application services in <code class="language-plaintext highlighter-rouge">.Application.Tests</code> project and so on…</p>
+
+<p><strong>TL;DR:</strong> We can perform Unit Tests, Application Tests and UI Tests (in <code class="language-plaintext highlighter-rouge">.Web.Tests</code> project) in these pre-configured test projects.</p>
+
+<h3 id="data-seeding-for-testing">Data Seeding for Testing</h3>
+
+<p>If you take a quick look back at the test projects, you would notice the <code class="language-plaintext highlighter-rouge">.TestBase</code> project. Let’s take a close at this project and see what it offers us.</p>
+
+<p><img src="/assets/images/testing-in-abp/test-base.png" alt="" /></p>
+
+<p>The <code class="language-plaintext highlighter-rouge">.TestBase</code> project contains some classes that are shared by the other test projects. If you want to add a class that you need to use in multiple test projects, it’s the right place to go.</p>
+
+<p>Wile writing tests, we usually need some initial data to query and proceed on. For example, if we want to test a method that returns a list of books, we need some initial data to check.</p>
+
+<p><code class="language-plaintext highlighter-rouge">BookStoreTestDataSeedContributor</code> class can be used to seed initial data for testing purposes:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">BookStoreTestDataSeedContributor</span> <span class="p">:</span> <span class="n">IDataSeedContributor</span><span class="p">,</span> <span class="n">ITransientDependency</span>
+    <span class="p">{</span>
+        <span class="k">private</span> <span class="k">readonly</span> <span class="n">IIdentityUserRepository</span> <span class="n">_identityUserRepository</span><span class="p">;</span>
+
+        <span class="k">public</span> <span class="nf">BookStoreTestDataSeedContributor</span><span class="p">(</span><span class="n">IIdentityUserRepository</span> <span class="n">identityUserRepository</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="n">_identityUserRepository</span> <span class="p">=</span> <span class="n">identityUserRepository</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="k">public</span> <span class="k">async</span> <span class="n">Task</span> <span class="nf">SeedAsync</span><span class="p">(</span><span class="n">DataSeedContext</span> <span class="n">context</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="k">await</span> <span class="n">_identityUserRepository</span><span class="p">.</span><span class="nf">InsertAsync</span><span class="p">(</span>
+                <span class="k">new</span> <span class="nf">IdentityUser</span><span class="p">(</span>
+                    <span class="n">Guid</span><span class="p">.</span><span class="nf">NewGuid</span><span class="p">(),</span>
+                    <span class="s">"User 1"</span><span class="p">,</span>
+                    <span class="s">"user1@mail.com"</span><span class="p">)</span>
+            <span class="p">);</span>
+
+            <span class="k">await</span> <span class="n">_identityUserRepository</span><span class="p">.</span><span class="nf">InsertAsync</span><span class="p">(</span>
+                <span class="k">new</span> <span class="nf">IdentityUser</span><span class="p">(</span>
+                    <span class="n">Guid</span><span class="p">.</span><span class="nf">NewGuid</span><span class="p">(),</span>
+                    <span class="s">"User 2"</span><span class="p">,</span>
+                    <span class="s">"user2@mail.com"</span><span class="p">)</span>
+            <span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>You can inject any repository you want and seed initial data for your tests in this class.</li>
+  <li>In the example, I’ve just injected the <code class="language-plaintext highlighter-rouge">IIdentityUserRepository</code> interface and created two users.</li>
+</ul>
+
+<p>If we examine the <code class="language-plaintext highlighter-rouge">BookStoreTestBaseModule</code> class below, we’ll see the seeding test data code.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="p">[</span><span class="nf">DependsOn</span><span class="p">(</span>
+        <span class="k">typeof</span><span class="p">(</span><span class="n">AbpAutofacModule</span><span class="p">),</span>
+        <span class="k">typeof</span><span class="p">(</span><span class="n">AbpTestBaseModule</span><span class="p">),</span>
+        <span class="k">typeof</span><span class="p">(</span><span class="n">AbpAuthorizationModule</span><span class="p">),</span>
+        <span class="k">typeof</span><span class="p">(</span><span class="n">BookStoreDomainModule</span><span class="p">)</span>
+        <span class="p">)]</span>
+    <span class="k">public</span> <span class="k">class</span> <span class="nc">BookStoreTestBaseModule</span> <span class="p">:</span> <span class="n">AbpModule</span>
+    <span class="p">{</span>
+        <span class="c1">//...</span>
+
+        <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="nf">OnApplicationInitialization</span><span class="p">(</span><span class="n">ApplicationInitializationContext</span> <span class="n">context</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="nf">SeedTestData</span><span class="p">(</span><span class="n">context</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">private</span> <span class="k">static</span> <span class="k">void</span> <span class="nf">SeedTestData</span><span class="p">(</span><span class="n">ApplicationInitializationContext</span> <span class="n">context</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="n">AsyncHelper</span><span class="p">.</span><span class="nf">RunSync</span><span class="p">(</span><span class="k">async</span> <span class="p">()</span> <span class="p">=&gt;</span>
+            <span class="p">{</span>
+                <span class="k">using</span> <span class="p">(</span><span class="kt">var</span> <span class="n">scope</span> <span class="p">=</span> <span class="n">context</span><span class="p">.</span><span class="n">ServiceProvider</span><span class="p">.</span><span class="nf">CreateScope</span><span class="p">())</span>
+                <span class="p">{</span>
+                    <span class="k">await</span> <span class="n">scope</span><span class="p">.</span><span class="n">ServiceProvider</span>
+                        <span class="p">.</span><span class="n">GetRequiredService</span><span class="p">&lt;</span><span class="n">IDataSeeder</span><span class="p">&gt;()</span>
+                        <span class="p">.</span><span class="nf">SeedAsync</span><span class="p">();</span>
+                <span class="p">}</span>
+            <span class="p">});</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>The <code class="language-plaintext highlighter-rouge">.TestBase</code> project is used by the <code class="language-plaintext highlighter-rouge">.EntityFrameworkCore.Tests</code> project. And this project is configured to use an <strong>in-memory SQLite</strong> database. So, all of your queries will be performed against a real database.</p>
+
+<p>A new fresh database is created for each test case by keeping the <strong>Testing in Isolation</strong> principle in mind.</p>
+
+<blockquote>
+  <p>Other words, all of your tests are independent from each other as it’s supposed to be.</p>
+</blockquote>
+
+<h2 id="covering-common-requirements-with-examples">Covering Common Requirements with Examples</h2>
+
+<p>So far, we have taken a brief look at the testing infrastructure of the ABP Framework. Now, we can cover common requirements with examples.</p>
+
+<h3 id="mocking-the-current-user">Mocking the Current User</h3>
+
+<p>Let’s assume a scenario and say a book can only be deleted by its creator. We can write code for this use case as below:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">async</span> <span class="n">Task</span> <span class="nf">DeleteAsync</span><span class="p">(</span><span class="n">Guid</span> <span class="n">bookId</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="kt">var</span> <span class="n">book</span> <span class="p">=</span> <span class="k">await</span> <span class="n">_bookRepository</span><span class="p">.</span><span class="nf">GetAsync</span><span class="p">(</span><span class="n">bookId</span><span class="p">);</span>
+
+    <span class="k">if</span><span class="p">(</span><span class="n">book</span><span class="p">.</span><span class="n">CreatorId</span> <span class="p">!=</span> <span class="n">CurrentUser</span><span class="p">.</span><span class="n">Id</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">throw</span> <span class="k">new</span> <span class="nf">UserFriendlyException</span><span class="p">(</span><span class="s">"Only the creator of this book, can delete the book from BookStore"</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">await</span> <span class="n">_bookRepository</span><span class="p">.</span><span class="nf">DeleteAsync</span><span class="p">(</span><span class="n">bookId</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>For this application service method, we would probably write two tests:</p>
+
+<p><strong>1-)</strong> Delete by the creator of the book (should successfully delete the book)</p>
+
+<p><strong>2-)</strong> Try to delete the book by another user (should throw <code class="language-plaintext highlighter-rouge">UserFriendlyException</code>)</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">BookStoreAppService_Tests</span> <span class="p">:</span> <span class="n">BookStoreApplicationTestBase</span>
+<span class="p">{</span>
+    <span class="k">protected</span> <span class="n">IBookAppService</span> <span class="n">_bookAppService</span><span class="p">;</span>
+    <span class="k">protected</span> <span class="n">ICurrentUser</span> <span class="n">_currentUser</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="nf">BookStoreAppService_Tests</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="n">_bookAppService</span> <span class="p">=</span> <span class="n">GetRequiredService</span><span class="p">&lt;</span><span class="n">IBookAppService</span><span class="p">&gt;();</span>
+    <span class="p">}</span>
+
+    <span class="k">protected</span> <span class="k">override</span> <span class="k">void</span> <span class="nf">AfterAddApplication</span><span class="p">(</span><span class="n">IServiceCollection</span> <span class="n">services</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="c1">//Mock the current user</span>
+        <span class="n">_currentUser</span> <span class="p">=</span> <span class="n">Substitute</span><span class="p">.</span><span class="n">For</span><span class="p">&lt;</span><span class="n">ICurrentUser</span><span class="p">&gt;();</span>
+        <span class="n">services</span><span class="p">.</span><span class="nf">AddSingleton</span><span class="p">(</span><span class="n">_currentUser</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="p">[</span><span class="n">Fact</span><span class="p">]</span>
+    <span class="k">public</span> <span class="k">async</span> <span class="n">Task</span> <span class="nf">DeleteAsync</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="nf">Login</span><span class="p">(</span><span class="n">userId</span><span class="p">:</span> <span class="n">BookCreatorId</span><span class="p">);</span> <span class="c1">//mocking the logged in as book creator</span>
+
+        <span class="k">await</span> <span class="n">_bookAppService</span><span class="p">.</span><span class="nf">DeleteAsync</span><span class="p">(</span><span class="n">bookId</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="p">[</span><span class="n">Fact</span><span class="p">]</span>
+    <span class="k">public</span> <span class="k">async</span> <span class="n">Task</span> <span class="nf">DeleteAsync_Should_Throw_UserFriendlyException</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="n">Should</span><span class="p">.</span><span class="n">Throw</span><span class="p">&lt;</span><span class="n">UserFriendlyException</span><span class="p">&gt;(</span><span class="k">async</span> <span class="p">()</span> <span class="p">=&gt;</span> 
+        <span class="p">{</span>
+            <span class="nf">Login</span><span class="p">(</span><span class="n">userId</span><span class="p">:</span> <span class="n">Guid</span><span class="p">.</span><span class="nf">NewGuid</span><span class="p">());</span> <span class="c1">//random user id</span>
+
+            <span class="k">await</span> <span class="n">_bookAppService</span><span class="p">.</span><span class="nf">DeleteAsync</span><span class="p">(</span><span class="n">bookId</span><span class="p">);</span>
+        <span class="p">});</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">void</span> <span class="nf">Login</span><span class="p">(</span><span class="n">Guid</span> <span class="n">userId</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">_currentUser</span><span class="p">.</span><span class="n">Id</span><span class="p">.</span><span class="nf">Returns</span><span class="p">(</span><span class="n">userId</span><span class="p">);</span>
+        <span class="n">_currentUser</span><span class="p">.</span><span class="n">IsAuthenticated</span><span class="p">.</span><span class="nf">Returns</span><span class="p">(</span><span class="k">true</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Here, we have overridden the <code class="language-plaintext highlighter-rouge">AfterAddApplication</code> method, mock the <code class="language-plaintext highlighter-rouge">ICurrentUser</code> and set its lifetime as <strong>singleton</strong>.</li>
+  <li>Now, we can change the current user’s id and set it as authenticated. (<code class="language-plaintext highlighter-rouge">Login</code> method).</li>
+  <li>Let’s take a look at the first test method. Here, we need to log in as the user who created the book to be able to delete the book. So, we set the current user’s id as the <em>BookCreatorId</em> and we expect our test to succeed since our scenario was that only the creator can delete the book.</li>
+  <li>On another side, if we log in with another account than the creator of the book, the book must not be deleted and the method should throw an exception. You can check the <code class="language-plaintext highlighter-rouge">DeleteAsync_Should_Throw_UserFriendlyException</code> method for this test scenario.</li>
+</ul>
+
+<h3 id="changing-the-tenant-id">Changing the Tenant Id</h3>
+
+<p>In our tests, we might need to change the current tenant id. In that case, we can use the <a href="https://docs.abp.io/en/abp/latest/Multi-Tenancy#change-the-current-tenant"><code class="language-plaintext highlighter-rouge">ICurrentTenant.Change</code></a> method:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="n">Fact</span><span class="p">]</span>
+<span class="k">public</span> <span class="k">async</span> <span class="n">Task</span> <span class="nf">GetListAsync</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="k">using</span><span class="p">(</span><span class="n">_currentTenant</span><span class="p">.</span><span class="nf">Change</span><span class="p">(</span><span class="n">TenantId1</span><span class="p">))</span> <span class="c1">//change the tenant id</span>
+    <span class="p">{</span>
+        <span class="kt">var</span> <span class="n">list</span> <span class="p">=</span> <span class="k">await</span> <span class="n">_bookAppService</span><span class="p">.</span><span class="nf">GetListAsync</span><span class="p">(</span><span class="k">new</span> <span class="nf">GetBookInput</span><span class="p">());</span>
+
+        <span class="n">list</span><span class="p">.</span><span class="n">TotalCount</span><span class="p">.</span><span class="nf">ShouldBeGreaterThan</span><span class="p">(</span><span class="m">0</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<blockquote>
+
+  <p>See a sample test from ABP Framework that use the <code class="language-plaintext highlighter-rouge">ICurrentTenant.Change</code> method: <a href="https://github.com/abpframework/abp/blob/dev/framework/test/Volo.Abp.Features.Tests/Volo/Abp/Features/FeatureChecker_Tests.cs#L25-L28">FeatureChecker_Tests</a></p>
+</blockquote>
+
+<h3 id="creating-a-test-data-class">Creating a Test Data Class</h3>
+
+<p>Creating a test data class might be helpful. We can use its properties in both while seeding test data and querying over in the test methods.</p>
+
+<p><strong>1-)</strong> We can create a test data class as static and use it:</p>
+
+<p><em><code class="language-plaintext highlighter-rouge">TestData.cs</code></em> (in <code class="language-plaintext highlighter-rouge">*.TestBase</code> project)</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <span class="nc">TestData</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="n">Guid</span> <span class="n">UserId1</span> <span class="p">=</span> <span class="n">Guid</span><span class="p">.</span><span class="nf">Parse</span><span class="p">(</span><span class="s">"f6819bee-281a-4b82-b8ec-86ebc0cd7499"</span><span class="p">);</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="kt">string</span> <span class="n">UserName1</span> <span class="p">=</span> <span class="s">"User 1"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>while seeding data,</li>
+</ul>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">BookStoreTestDataSeedContributor</span> <span class="p">:</span> <span class="n">IDataSeedContributor</span><span class="p">,</span> <span class="n">ITransientDependency</span>
+<span class="p">{</span>
+    <span class="k">private</span> <span class="k">readonly</span> <span class="n">IIdentityUserRepository</span> <span class="n">_identityUserRepository</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="nf">BookStoreTestDataSeedContributor</span><span class="p">(</span><span class="n">IIdentityUserRepository</span> <span class="n">identityUserRepository</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">_identityUserRepository</span> <span class="p">=</span> <span class="n">identityUserRepository</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">async</span> <span class="n">Task</span> <span class="nf">SeedAsync</span><span class="p">(</span><span class="n">DataSeedContext</span> <span class="n">context</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">await</span> <span class="n">_identityUserRepository</span><span class="p">.</span><span class="nf">InsertAsync</span><span class="p">(</span>
+            <span class="k">new</span> <span class="nf">IdentityUser</span><span class="p">(</span>
+                <span class="n">TestData</span><span class="p">.</span><span class="n">UserId1</span><span class="p">,</span> <span class="c1">//set the id over TestData class</span>
+                <span class="n">TestData</span><span class="p">.</span><span class="n">UserName1</span><span class="p">,</span> <span class="c1">//set the name over TestData class</span>
+                <span class="s">"user1@mail.com"</span><span class="p">)</span>
+        <span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>and in our test code:</li>
+</ul>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="n">Fact</span><span class="p">]</span>
+<span class="k">public</span> <span class="k">async</span> <span class="n">Task</span> <span class="nf">GetAsync</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="c1">//Act</span>
+    <span class="kt">var</span> <span class="n">user1</span> <span class="p">=</span> <span class="k">await</span> <span class="n">_userAppService</span><span class="p">.</span><span class="nf">GetAsync</span><span class="p">(</span><span class="n">TestData</span><span class="p">.</span><span class="n">UserId1</span><span class="p">);</span>
+            
+    <span class="c1">//Assert</span>
+    <span class="n">user1</span><span class="p">.</span><span class="n">UserName</span><span class="p">.</span><span class="nf">ShouldBe</span><span class="p">(</span><span class="n">TestData</span><span class="p">.</span><span class="n">UserName1</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p><strong>2-)</strong> Alternatively, we can create a test data class as <strong>singleton</strong>:</p>
+
+<p><em><code class="language-plaintext highlighter-rouge">TestData.cs</code></em> (in <code class="language-plaintext highlighter-rouge">*.TestBase</code> project)</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">TestData</span> <span class="p">:</span> <span class="n">ISingletonDependency</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="n">Guid</span> <span class="n">UserId1</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="p">}</span> <span class="p">=</span> <span class="n">Guid</span><span class="p">.</span><span class="nf">NewGuid</span><span class="p">();</span>
+    <span class="k">public</span> <span class="kt">string</span> <span class="n">UserName1</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="p">}</span> <span class="p">=</span> <span class="s">"User 1"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>and use it in our test code:</li>
+</ul>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">private</span> <span class="n">TestData</span> <span class="n">_testData</span><span class="p">;</span>
+
+<span class="k">public</span> <span class="nf">BookAppServiceTests</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="n">_testData</span> <span class="p">=</span> <span class="n">GetRequiredService</span><span class="p">&lt;</span><span class="n">TestData</span><span class="p">&gt;();</span>
+<span class="p">}</span>
+
+<span class="p">[</span><span class="n">Fact</span><span class="p">]</span>
+<span class="k">public</span> <span class="k">async</span> <span class="n">Task</span> <span class="nf">GetAsync</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="c1">//Act</span>
+    <span class="kt">var</span> <span class="n">user1</span> <span class="p">=</span> <span class="k">await</span> <span class="n">_userAppService</span><span class="p">.</span><span class="nf">GetAsync</span><span class="p">(</span><span class="n">_testData</span><span class="p">.</span><span class="n">UserId1</span><span class="p">);</span>
+            
+    <span class="c1">//Assert</span>
+    <span class="n">user1</span><span class="p">.</span><span class="n">UserName</span><span class="p">.</span><span class="nf">ShouldBe</span><span class="p">(</span><span class="n">_testData</span><span class="p">.</span><span class="n">UserName1</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h2 id="see-more">See More</h2>
+
+<p>To learn more about Testing in ABP Framework, you can check the following documentation:</p>
+
+<ul>
+  <li><a href="https://docs.abp.io/en/abp/latest/Testing">https://docs.abp.io/en/abp/latest/Testing</a></li>
+  <li><a href="https://docs.abp.io/en/abp/latest/UI/AspNetCore/Testing">https://docs.abp.io/en/abp/latest/UI/AspNetCore/Testing</a></li>
+  <li><a href="https://docs.abp.io/en/abp/latest/UI/Angular/Testing">https://docs.abp.io/en/abp/latest/UI/Angular/Testing</a></li>
+  <li><a href="https://docs.abp.io/en/abp/latest/UI/Blazor/Testing">https://docs.abp.io/en/abp/latest/UI/Blazor/Testing</a></li>
+</ul>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>In this post, I’ve talked about the testing infrastructure of ABP and tried to give brief instructions about it.</p>
+
+<p>I hope you find the post helpful and gave a thumbs-up already :), see you in the next one.</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/abp/test/2022/10/13/testing-in-abp-framework.html';
+      this.page.identifier = 'https://engincanv.github.io/abp/test/2022/10/13/testing-in-abp-framework.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

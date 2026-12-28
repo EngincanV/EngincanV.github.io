@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>Mutation Testing in C# with Stryker</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Mutation Testing in C# with Stryker | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Mutation Testing in C# with Stryker" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this article, I describe what mutation testing is, which tools we have for mutation testing in C# and finally I will show you an example of mutation testing, evaluating a mutation testing score and improving it." />
+<meta property="og:description" content="In this article, I describe what mutation testing is, which tools we have for mutation testing in C# and finally I will show you an example of mutation testing, evaluating a mutation testing score and improving it." />
+<link rel="canonical" href="https://engincanv.github.io/c%23/.net/stryker/2024/02/10/mutation-testing-in-c-sharp-with-stryker.html" />
+<meta property="og:url" content="https://engincanv.github.io/c%23/.net/stryker/2024/02/10/mutation-testing-in-c-sharp-with-stryker.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/stryker/cover-image.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2024-02-10T21:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/stryker/cover-image.png" />
+<meta property="twitter:title" content="Mutation Testing in C# with Stryker" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2024-02-10T21:00:00+00:00","datePublished":"2024-02-10T21:00:00+00:00","description":"In this article, I describe what mutation testing is, which tools we have for mutation testing in C# and finally I will show you an example of mutation testing, evaluating a mutation testing score and improving it.","headline":"Mutation Testing in C# with Stryker","image":"https://engincanv.github.io/assets/images/stryker/cover-image.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/c%23/.net/stryker/2024/02/10/mutation-testing-in-c-sharp-with-stryker.html"},"url":"https://engincanv.github.io/c%23/.net/stryker/2024/02/10/mutation-testing-in-c-sharp-with-stryker.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/c%23/.net/stryker/2024/02/10/mutation-testing-in-c-sharp-with-stryker.html">
+    <h2 class="post-title">Mutation Testing in C# with Stryker</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Feb 10, 2024</div><ul class="post-categories"><li>C#</li><li>.NET</li><li>Stryker</li></ul></div>
+  <div class="post">
+    <p>In this article, I describe what mutation testing is, which tools we have for mutation testing in C# and finally I will show you an example of mutation testing, evaluating a mutation testing score and improving it.</p>
+
+<h2 id="what-is-mutation-testing">What is mutation testing?</h2>
+
+<p>Mutation testing is a software testing technique that changes some logical operators into their opposite and runs the tests against them, evaluates the test results, and sees if our code can detect the mutation or not.</p>
+
+<p>Let’s break that down and see it in an example. Assume that, you have an add operation, and simply summing two numbers. If we call these numbers as <em>number1</em> and <em>number2</em>, then the operation can be expressed as:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">var</span> <span class="n">result</span> <span class="p">=</span> <span class="n">number1</span> <span class="p">+</span> <span class="n">number2</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>If we apply mutation testing to this case, then we need to test it against the opposite, which is the <strong>extraction</strong> operation:</p>
+
+<div class="language-diff highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  var result = number1 + number2;
+<span class="gi">+ var result = number1 - number2;
+</span></code></pre></div></div>
+
+<p>This is what basically mutation testing does, it typically involves introducing small, deliberate errors (mutations) into the source code, such as changing operators, variables, or modifying conditional statements, and then running the test suite to see if the tests can detect and fail due to these mutations (survived ❌ or killed ✅).</p>
+
+<p>For example, if you sum 1 and 0 as numbers, you would have 1 as the result, but as you can notice, it’s the same if you extract these two numbers, the result would be 1 again. So, for this example, it means that you can’t use numbers as 1 and 0 alone, and you need to add additional test values to fully test it and I will show you that in the next section!</p>
+
+<h2 id="mutation-testing-with-stryker">Mutation Testing with Stryker</h2>
+
+<p><a href="https://github.com/stryker-mutator/stryker-net">Stryker.NET</a> is a mutation testing tool for .NET that helps you detect weaknesses in your test suites and improve your tests’ quality.</p>
+
+<p>Stryker provides a .NET global tool to easily use it, you can install it globally by using the following command:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dotnet tool <span class="nb">install</span> <span class="nt">-g</span> dotnet-stryker
+</code></pre></div></div>
+
+<p>After you have installed the global tool, you can write your code and tests, and use the <code class="language-plaintext highlighter-rouge">dotnet-stryker</code> command for mutation testing for a certain test, or the whole system in the test.</p>
+
+<p>Let’s write code for adding two numbers. For that purpose, we can create a class as below:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">namespace</span> <span class="nn">MyProject</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">class</span> <span class="nc">Calculator</span>
+    <span class="p">{</span>
+        <span class="k">public</span> <span class="k">static</span> <span class="kt">int</span> <span class="nf">Sum</span><span class="p">(</span><span class="kt">int</span> <span class="n">number1</span><span class="p">,</span> <span class="kt">int</span> <span class="n">number2</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="n">number1</span> <span class="p">+</span> <span class="n">number2</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Then, we can create a test project, for example, a xunit project (<code class="language-plaintext highlighter-rouge">dotnet new xunit -o MyProjectTests</code>), and write tests for this method:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">MyProject</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">Shouldly</span><span class="p">;</span>
+
+<span class="k">namespace</span> <span class="nn">MyProjectTests</span><span class="p">;</span>
+
+<span class="k">public</span> <span class="k">class</span> <span class="nc">MyProjectTests</span>
+<span class="p">{</span>
+    <span class="p">[</span><span class="n">Theory</span><span class="p">]</span>
+    <span class="p">[</span><span class="nf">InlineData</span><span class="p">(</span><span class="m">1</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">1</span><span class="p">)]</span>
+    <span class="k">public</span> <span class="k">void</span> <span class="nf">Sum</span><span class="p">(</span><span class="kt">int</span> <span class="n">number1</span><span class="p">,</span> <span class="kt">int</span> <span class="n">number2</span><span class="p">,</span> <span class="kt">int</span> <span class="n">expected</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">Calculator</span><span class="p">.</span><span class="nf">Sum</span><span class="p">(</span><span class="n">number1</span><span class="p">,</span> <span class="n">number2</span><span class="p">).</span><span class="nf">ShouldBe</span><span class="p">(</span><span class="n">expected</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p>Note: In this test, I used the <a href="https://docs.shouldly.org/">Shouldly</a> for the assertion framework, which allows me to use the <code class="language-plaintext highlighter-rouge">ShouldBe</code> extension method. Also, I created a class library and created the <code class="language-plaintext highlighter-rouge">Calculator</code> class in that project and added the class library reference to the test project.</p>
+</blockquote>
+
+<p>In this simple test, I provided two numbers as parameters, 1 and 0, and also checked if the sum operation was successful and correct by asserting the result with the expected value.</p>
+
+<p>If I execute the <code class="language-plaintext highlighter-rouge">dotnet test</code> command, the test will be successfully run:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Starting <span class="nb">test </span>execution, please wait...
+A total of 1 <span class="nb">test </span>files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: &lt; 1 ms - MyProjectTests.dll <span class="o">(</span>net8.0<span class="o">)</span>
+</code></pre></div></div>
+
+<p>Our code and its test are working correctly, but let’s also apply mutation testing for further evaluation. For that purpose, we can run the following command under the test project directory:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dotnet-stryker
+</code></pre></div></div>
+
+<p>After we run the command, Stryker will create mutators for our test and check how many of them are survived and how many of them killed and then evaluate a mutation testing score for us:</p>
+
+<p><img src="/assets/images/stryker/stryker-test-1.png" alt="" /></p>
+
+<p>As you can see from the output, it created a mutator for our test and it survived, which means our test is not strong enough!</p>
+
+<p>Also, it generated a report for us, so let’s check the <strong>mutation-report.html</strong> page:</p>
+
+<p><img src="/assets/images/stryker/mutation-test-result-1.png" alt="" /></p>
+
+<p>As you can see, it took the ‘+’ operator and converted it to the ‘-‘ operator and runned the test again, and checked if it’s survived or killed.</p>
+
+<p>Unfortunately, in our case, because of the testing parameters, it’s survived. To fix this weakness, let’s go back to our test and add additional testing values.</p>
+
+<div class="language-diff highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">public class MyProjectTests
+</span><span class="err">{</span>
+    [Theory]
+    [InlineData(1, 0, 1)]
+<span class="gi">+   [InlineData(2, 3, 5)]
+</span>    public void Sum(int number1, int number2, int expected)
+    {
+        Calculator.Sum(number1, number2).ShouldBe(expected);
+    }
+<span class="err">}</span>
+</code></pre></div></div>
+
+<p>We have added additional test values, and thanks to that, if we apply mutation testing again to our test, we will see everything now works as expected.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dotnet-stryker
+</code></pre></div></div>
+
+<p><img src="/assets/images/stryker/stryker-test-2.png" alt="" /></p>
+
+<p>As you can see from the output, now our <strong>mutation score is 100.00%</strong>. Let’s also check it from the mutation-report:</p>
+
+<p><img src="/assets/images/stryker/mutation-test-result-2.png" alt="" /></p>
+
+<blockquote>
+  <p>Stryker.NET is not just limited to providing simple mutators for only arithmetic operators, it also supports a variety of other mutators. You can find the full list at <a href="https://stryker-mutator.io/docs/stryker-net/mutations/">https://stryker-mutator.io/docs/stryker-net/mutations/</a>.</p>
+</blockquote>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>In this post, I discussed what mutation testing is and showed you a very basic example. Mutation testing can especially be useful for methods that do complex math operations and can improve the strength of the test suites.</p>
+
+<p>It’s a great testing strategy and applying it to your test cases can prevent unexpected errors that might occur later on.</p>
+
+<p>Also, mutation testing provides a more thorough evaluation of a test suite compared to code coverage metrics alone. It helps identify areas where tests may be weak or missing, allowing developers to enhance their test suite and increase the overall reliability of the software.</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/c%23/.net/stryker/2024/02/10/mutation-testing-in-c-sharp-with-stryker.html';
+      this.page.identifier = 'https://engincanv.github.io/c%23/.net/stryker/2024/02/10/mutation-testing-in-c-sharp-with-stryker.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>AOP with Interceptors and IL Code Weaving in .NET Applications</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>AOP with Interceptors and IL Code Weaving in .NET Applications | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="AOP with Interceptors and IL Code Weaving in .NET Applications" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this article, I will briefly mention about what Aspect Oriented Programming (AOP) is, how it can improve our applications’ modularity, and how we can achieve it." />
+<meta property="og:description" content="In this article, I will briefly mention about what Aspect Oriented Programming (AOP) is, how it can improve our applications’ modularity, and how we can achieve it." />
+<link rel="canonical" href="https://engincanv.github.io/aop/aspect-oriented-programming/interceptors/code-weaving/il-weaving/.net/2023/01/29/aop-with-interceptors-and-il-code-weaving.html" />
+<meta property="og:url" content="https://engincanv.github.io/aop/aspect-oriented-programming/interceptors/code-weaving/il-weaving/.net/2023/01/29/aop-with-interceptors-and-il-code-weaving.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/aop/interceptors.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-01-29T00:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/aop/interceptors.png" />
+<meta property="twitter:title" content="AOP with Interceptors and IL Code Weaving in .NET Applications" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2023-01-29T00:00:00+00:00","datePublished":"2023-01-29T00:00:00+00:00","description":"In this article, I will briefly mention about what Aspect Oriented Programming (AOP) is, how it can improve our applications’ modularity, and how we can achieve it.","headline":"AOP with Interceptors and IL Code Weaving in .NET Applications","image":"https://engincanv.github.io/assets/images/aop/interceptors.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/aop/aspect-oriented-programming/interceptors/code-weaving/il-weaving/.net/2023/01/29/aop-with-interceptors-and-il-code-weaving.html"},"url":"https://engincanv.github.io/aop/aspect-oriented-programming/interceptors/code-weaving/il-weaving/.net/2023/01/29/aop-with-interceptors-and-il-code-weaving.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/aop/aspect-oriented-programming/interceptors/code-weaving/il-weaving/.net/2023/01/29/aop-with-interceptors-and-il-code-weaving.html">
+    <h2 class="post-title">AOP with Interceptors and IL Code Weaving in .NET Applications</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Jan 29, 2023</div><ul class="post-categories"><li>AOP</li><li>Aspect-Oriented-Programming</li><li>Interceptors</li><li>Code-Weaving</li><li>IL-Weaving</li><li>.NET</li></ul></div>
+  <div class="post">
+    <p>In this article, I will briefly mention about what Aspect Oriented Programming (AOP) is, how it can improve our applications’ modularity, and how we can achieve it.</p>
+
+<p>I aim to create this article as a practical guide. Therefore, instead of talking about Aspect Oriented Programming in depth, I will briefly describe it in a few sentences and then show you the common approaches (<strong>Interceptors</strong> and <strong>IL/Code Weaving</strong>) while applying this programming paradigm.</p>
+
+<h2 id="aspect-oriented-programming-aop">Aspect Oriented Programming (AOP)</h2>
+
+<p>Wikipedia defines <a href="https://en.wikipedia.org/wiki/Aspect-oriented_programming">Aspect-oriented programming</a> as:</p>
+
+<blockquote>
+  <p>In computing, aspect-oriented programming (AOP) is a programming paradigm that aims to increase modularity by allowing the separation of cross-cutting concerns.</p>
+</blockquote>
+
+<p>This description pretty much describes itself, but let’s describe it in a more practical way for real-world use.</p>
+
+<p>We usually structure our applications as layered applications. This helps us to separate concerns into projects and thus we can build better and more maintainable applications. Also, we know which project our code should be in.</p>
+
+<p>After we go with layered architectures, we can notice there are some <strong>concerns</strong> that we need to use in our multiple projects. For example, <strong>Validation</strong>, <strong>Exception Handling</strong>, <strong>Logging</strong>, and more… These common application requirements are called as <em>Cross-Cutting Concerns</em>. They can be used in any project (independently).</p>
+
+<p>At that point, <strong>Aspect Oriented Programming</strong> comes into play and helps us to achieve this kind of requirement in a central place and use it conventionally. Thus, we can say the main purpose of the AOP is <em>to separate cross-cutting concerns</em>, <em>improve modularity</em>, and <em>don’t repeat ourselves</em>.</p>
+
+<blockquote>
+  <p>With Aspect Oriented Programming, we use the <a href="https://en.wikipedia.org/wiki/Decorator_pattern">Decorator Pattern</a> in a way. <em>“This pattern is a structural design pattern that lets you attach new behaviors to objects by placing these objects inside special wrapper objects.”</em></p>
+</blockquote>
+
+<p><strong>Intercepting</strong> and <strong>IL/Code Weaving</strong> are common approaches for this purpose and we’ll see them in action, in the next sections.</p>
+
+<h2 id="interceptors">Interceptors</h2>
+
+<p><em>Intercepting</em> is a technic that helps us to intercept method calls and take additional actions to our needs. By using this technic, we can take additional actions for class methods/properties. We can log before even the method is executed, handle if an error is raised while executing the method, and many more…</p>
+
+<p>This approach usually involves an IoC container. In the .NET word, we have integrations for Castle Windsor, Ninject, and Autofac for example.</p>
+
+<p><strong>No post-compilation changes to assemblies</strong> are required with this approach.</p>
+
+<p>You can see the main logic of this approach, in the following image:</p>
+
+<p><img src="/assets/images/aop/interceptors.png" alt="" /></p>
+
+<ul>
+  <li>First, let’s assume we inject <code class="language-plaintext highlighter-rouge">IMyInterface</code> and use one of its methods in our code.</li>
+  <li>In a default case, IoC Containers are responsible to give us an implementation of the <code class="language-plaintext highlighter-rouge">IMyInterface</code> which is <code class="language-plaintext highlighter-rouge">MyClass</code> in our example.</li>
+  <li>When <strong>Interceptors</strong> and <strong>Dynamic Proxy</strong> terms come into play, this behaviour inverted and new class which is <code class="language-plaintext highlighter-rouge">ProxyInterceptor</code> returned by IoC Containers.</li>
+  <li>In other words, when we inject <code class="language-plaintext highlighter-rouge">IMyInterface</code> the <code class="language-plaintext highlighter-rouge">ProxyInterceptor</code> class returns to us as a implementation, instead of <code class="language-plaintext highlighter-rouge">MyClass</code>.</li>
+</ul>
+
+<h3 id="interceptors-in-action">Interceptors in action</h3>
+
+<p>For this article, we will use <a href="https://github.com/autofac/Autofac">Autofac</a> as Ioc Container and <a href="https://github.com/autofac/Autofac.Extras.DynamicProxy">it’s dynamic proxy package</a> for interception (uses <strong>Castle.Windsor</strong> under the hook).</p>
+
+<p>Create a web-api project and install the following packages into the project with the CLI command below:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dotnet add package Autofac.Extras.DynamicProxy <span class="nt">--version</span> 6.0.1
+dotnet add package Autofac.Extensions.DependencyInjection <span class="nt">--version</span> 8.0.0
+</code></pre></div></div>
+
+<h3 id="1-creating-the-interceptor">1. Creating the Interceptor</h3>
+
+<p>Let’s create an interceptor class that logs before on our method execution, after the method executed and an exception occured.</p>
+
+<p>Create a class named <code class="language-plaintext highlighter-rouge">LoggingInterceptor</code> and implement the <code class="language-plaintext highlighter-rouge">IInterceptor.Intercept</code> method as below:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">LoggingInterceptor</span> <span class="p">:</span> <span class="n">IInterceptor</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">void</span> <span class="nf">Intercept</span><span class="p">(</span><span class="n">IInvocation</span> <span class="n">invocation</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">try</span>
+        <span class="p">{</span>
+            <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"OrdersController.Get executing..."</span><span class="p">);</span>
+
+            <span class="n">invocation</span><span class="p">.</span><span class="nf">Proceed</span><span class="p">();</span>
+            
+            <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"OrdersController.Get executed..."</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">catch</span> <span class="p">(</span><span class="n">Exception</span> <span class="n">e</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"An error occured"</span><span class="p">);</span>
+            <span class="k">throw</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>This method has an <code class="language-plaintext highlighter-rouge">IInvocation</code> interface as its parameter. We use the <code class="language-plaintext highlighter-rouge">Proceed</code> method of this parameter, which represents the method call of the attached class methods. As you noticed, we added some logs before and after our method calls. Also, if an error occurs, we catch it in the <code class="language-plaintext highlighter-rouge">catch</code> block, log “An error occurred” and re-throw the exception (not losing the stack trace).</p>
+
+<h3 id="2-attaching-the-interceptor">2. Attaching the Interceptor</h3>
+
+<p>After we created our interceptor, now we can configure our IoC container and set in which classes this interceptor should work on.</p>
+
+<p>Open your <code class="language-plaintext highlighter-rouge">Program.cs</code> file and update it with the below content:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">var</span> <span class="n">builder</span> <span class="p">=</span> <span class="n">WebApplication</span><span class="p">.</span><span class="nf">CreateBuilder</span><span class="p">(</span><span class="n">args</span><span class="p">);</span>
+
+<span class="n">builder</span><span class="p">.</span><span class="n">Host</span><span class="p">.</span><span class="nf">UseServiceProviderFactory</span><span class="p">(</span><span class="k">new</span> <span class="nf">AutofacServiceProviderFactory</span><span class="p">())</span>
+    <span class="p">.</span><span class="n">ConfigureContainer</span><span class="p">&lt;</span><span class="n">ContainerBuilder</span><span class="p">&gt;(</span><span class="n">builder</span> <span class="p">=&gt;</span>
+    <span class="p">{</span>
+        <span class="n">builder</span><span class="p">.</span><span class="nf">RegisterModule</span><span class="p">(</span><span class="k">new</span> <span class="nf">AutofacModule</span><span class="p">());</span>
+    <span class="p">});</span>
+</code></pre></div></div>
+
+<p>Here, we configured our IoC Container and said, to use the <code class="language-plaintext highlighter-rouge">AutofacModule</code> class for service registrations. But, we haven’t created this class yet. So, let’s create it and register our services.</p>
+
+<blockquote>
+  <p>To keep the article as short as possible, assume we have the <code class="language-plaintext highlighter-rouge">IOrderRepository</code> interface and <code class="language-plaintext highlighter-rouge">OrderRepository</code> as its implementation class.</p>
+</blockquote>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">AutofacModule</span> <span class="p">:</span> <span class="n">Module</span>
+<span class="p">{</span>
+    <span class="k">protected</span> <span class="k">override</span> <span class="k">void</span> <span class="nf">Load</span><span class="p">(</span><span class="n">ContainerBuilder</span> <span class="n">builder</span><span class="p">)</span>
+    <span class="p">{</span>
+        
+        <span class="n">builder</span><span class="p">.</span><span class="n">RegisterType</span><span class="p">&lt;</span><span class="n">OrderRepository</span><span class="p">&gt;()</span>
+            <span class="p">.</span><span class="n">As</span><span class="p">&lt;</span><span class="n">IOrderRepository</span><span class="p">&gt;()</span>
+            <span class="p">.</span><span class="nf">InstancePerDependency</span><span class="p">()</span>
+            <span class="p">.</span><span class="nf">EnableInterfaceInterceptors</span><span class="p">()</span>
+            <span class="p">.</span><span class="nf">InterceptedBy</span><span class="p">(</span><span class="k">typeof</span><span class="p">(</span><span class="n">LoggingInterceptor</span><span class="p">));</span> <span class="c1">//intercept methods of OrderRepository</span>
+
+        <span class="n">builder</span><span class="p">.</span><span class="nf">Register</span><span class="p">(</span><span class="n">c</span> <span class="p">=&gt;</span> <span class="k">new</span> <span class="nf">LoggingInterceptor</span><span class="p">());</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>If we examine the <code class="language-plaintext highlighter-rouge">AutofacModule</code> class, two lines are important for interception configuration:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">EnableInterfaceInterceptors</code>: Enables interceptors for injected interface types.</li>
+  <li><code class="language-plaintext highlighter-rouge">InterceptedBy</code>: Attach an interceptor with the registered types.</li>
+</ul>
+
+<p>After these configurations, now we can inject the <code class="language-plaintext highlighter-rouge">IOrderRepository</code> service and use its methods. When we do that, we should be able to see the related log records.</p>
+
+<h3 id="3-calling-in-a-method">3. Calling in a method</h3>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="n">ApiController</span><span class="p">]</span>
+<span class="p">[</span><span class="nf">Route</span><span class="p">(</span><span class="s">"[controller]"</span><span class="p">)]</span>
+<span class="k">public</span> <span class="k">class</span> <span class="nc">OrdersController</span> <span class="p">:</span> <span class="n">ControllerBase</span>
+<span class="p">{</span>
+    <span class="k">private</span> <span class="k">readonly</span> <span class="n">IOrderRepository</span> <span class="n">_orderRepository</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="nf">OrdersController</span><span class="p">(</span><span class="n">IOrderRepository</span> <span class="n">orderRepository</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">_orderRepository</span> <span class="p">=</span> <span class="n">orderRepository</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="p">[</span><span class="nf">HttpGet</span><span class="p">(</span><span class="n">Name</span> <span class="p">=</span> <span class="s">""</span><span class="p">)]</span>
+    <span class="k">public</span> <span class="kt">string</span> <span class="nf">Get</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="n">_orderRepository</span><span class="p">.</span><span class="nf">Get</span><span class="p">();</span>
+
+        <span class="k">return</span> <span class="s">""</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>When we debug our code, we will see the <code class="language-plaintext highlighter-rouge">IOrderRepositoryProxy</code> is being in use, instead of our original <code class="language-plaintext highlighter-rouge">IOrderRepository</code> service. The <code class="language-plaintext highlighter-rouge">IOrderRepositoryProxy</code> service includes our interceptor so it’s a modified version of our original <code class="language-plaintext highlighter-rouge">IOrderRepository</code> service.</p>
+
+<p><img src="/assets/images/aop/dynamic-proxy.png" alt="" /></p>
+
+<p>When we run the application, we should see the logs coming from our interceptor:</p>
+
+<p><img src="/assets/images/aop/interceptors-output.png" alt="" /></p>
+
+<p>Instead of repeating this logging logic (logs before, after, and on exception), interceptors do this on our behalf of us, whenever we inject the <code class="language-plaintext highlighter-rouge">IOrderRepository</code> interface and use one of its methods (for this example).</p>
+
+<blockquote>
+  <p>We can use <strong>reflection</strong> and create a more generic convention. So we can make it applied for all of our services. For example, we can create an interface like <code class="language-plaintext highlighter-rouge">IInterceptService</code>, make our services implement this interface, find all services that implement this interface via <em>reflection</em>, and attach our interceptors to these services.</p>
+</blockquote>
+
+<h2 id="ilcode-weaving">IL/Code Weaving</h2>
+
+<p>Let me quote the definition from my <a href="https://engincanv.github.io/code-weaving/il-weaving/compile-time/run-time/2022/06/12/what-is-code-il-weaving.html">“What is Code/IL Weaving?”</a> article:</p>
+
+<blockquote>
+  <p>After our application code is compiled and converted to IL code, injecting (changing the code or adding a new piece of code) any code block (it can be a frequently repeated code block in each class) to this created IL is called Assembly/Code/IL Weaving.</p>
+</blockquote>
+
+<p>So, there is <strong>post compilation</strong> and it <strong>modifies the code execution</strong>.</p>
+
+<h3 id="ilcode-weaving-in-action">IL/Code Weaving in action</h3>
+
+<p>First of all, we need to install the <a href="https://www.postsharp.net/">PostSharp</a> package into our project. You can use the following CLI command to install it:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dotnet add package PostSharp <span class="nt">--version</span> 2023.0.3
+</code></pre></div></div>
+
+<h3 id="1-creating-an-aspect">1. Creating an aspect</h3>
+
+<p>First, we need to create a base class for our aspect. Logging is our aspect for this example. So, let’s create a class named <code class="language-plaintext highlighter-rouge">LoggingAspect.cs</code>:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">PostSharp.Aspects</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">PostSharp.Serialization</span><span class="p">;</span>
+
+<span class="p">[</span><span class="n">PSerializable</span><span class="p">]</span>
+<span class="k">public</span> <span class="k">class</span> <span class="nc">LoggingAspect</span> <span class="p">:</span> <span class="n">OnMethodBoundaryAspect</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="nf">OnEntry</span><span class="p">(</span><span class="n">MethodExecutionArgs</span> <span class="n">args</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"On Entry"</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="nf">OnExit</span><span class="p">(</span><span class="n">MethodExecutionArgs</span> <span class="n">args</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"On Exit"</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="nf">OnSuccess</span><span class="p">(</span><span class="n">MethodExecutionArgs</span> <span class="n">args</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"On Success"</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="nf">OnException</span><span class="p">(</span><span class="n">MethodExecutionArgs</span> <span class="n">args</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"On Success"</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>We created a class that inherits from the <code class="language-plaintext highlighter-rouge">OnMethodBoundaryAspect</code>. This class is a base class for aspects and inserts some code before/after our methods (post-compilation). Also, this base class is an attribute, so we can use our <code class="language-plaintext highlighter-rouge">LoggingAspect</code> class as an attribute as well.</li>
+  <li>This allows us to use this aspect explicitly. If we want to use this aspect, we can simply define it above of our service methods (we will do this in the next section).</li>
+  <li>Also, notice we used the <code class="language-plaintext highlighter-rouge">PSerializable</code> attribute on our aspect class.</li>
+</ul>
+
+<h3 id="2-attaching-the-aspect">2. Attaching the aspect</h3>
+
+<p>To attach an aspect to any service we want, we just need to use it as an attribute.</p>
+
+<blockquote>
+  <p>Also, it’s possible to make it convenient and use it for all services but for simplicity, we use it as an attribute for this example.</p>
+</blockquote>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">interface</span> <span class="nc">IOrderRepository</span>
+<span class="p">{</span>
+    <span class="k">void</span> <span class="nf">Get</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="p">[</span><span class="n">LoggingAspect</span><span class="p">]</span>
+<span class="k">public</span> <span class="k">class</span> <span class="nc">OrderRepository</span> <span class="p">:</span> <span class="n">IOrderRepository</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">void</span> <span class="nf">Get</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"GET"</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="3-calling-in-a-method-1">3. Calling in a method</h3>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="n">ApiController</span><span class="p">]</span>
+<span class="p">[</span><span class="nf">Route</span><span class="p">(</span><span class="s">"[controller]"</span><span class="p">)]</span>
+<span class="k">public</span> <span class="k">class</span> <span class="nc">OrdersController</span> <span class="p">:</span> <span class="n">ControllerBase</span>
+<span class="p">{</span>
+    <span class="k">private</span> <span class="k">readonly</span> <span class="n">IOrderRepository</span> <span class="n">_orderRepository</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="nf">OrdersController</span><span class="p">(</span><span class="n">IOrderRepository</span> <span class="n">orderRepository</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">_orderRepository</span> <span class="p">=</span> <span class="n">orderRepository</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="p">[</span><span class="nf">HttpGet</span><span class="p">(</span><span class="n">Name</span> <span class="p">=</span> <span class="s">""</span><span class="p">)]</span>
+    <span class="k">public</span> <span class="kt">string</span> <span class="nf">Get</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="n">_orderRepository</span><span class="p">.</span><span class="nf">Get</span><span class="p">();</span>
+
+        <span class="k">return</span> <span class="s">""</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>We injected the <code class="language-plaintext highlighter-rouge">IOrderRepository</code> interface, so when we make a request to this endpoint we should see our logging aspect is working:</p>
+
+<p><img src="/assets/images/aop/weaving-output.png" alt="" /></p>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>In this article, I tried describing what AOP is and how it can help us to improve our application modularity. We saw common approaches such as <strong>Intercepting</strong> and <strong>IL/Code Weaving</strong>.</p>
+
+<p><em>Interceptors</em> don’t make post-compilation changes to assemblies, on other hand, <em>IL/Code Weaving</em> does. These approaches have so many pros and cons to each others, so it depends on the context.</p>
+
+<hr />
+
+<p>Thanks for reading this article. I hope you found the article helpful and give a thumb-up :)</p>
+
+<p>See you in the next one.</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/aop/aspect-oriented-programming/interceptors/code-weaving/il-weaving/.net/2023/01/29/aop-with-interceptors-and-il-code-weaving.html';
+      this.page.identifier = 'https://engincanv.github.io/aop/aspect-oriented-programming/interceptors/code-weaving/il-weaving/.net/2023/01/29/aop-with-interceptors-and-il-code-weaving.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>Deconstructing Tuples in C#</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Deconstructing Tuples in C# | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Deconstructing Tuples in C#" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this article, I want to talk about deconstructing Tuples and provide you with a tip. Let’s do a quick recap and start by defining the Tuple type." />
+<meta property="og:description" content="In this article, I want to talk about deconstructing Tuples and provide you with a tip. Let’s do a quick recap and start by defining the Tuple type." />
+<link rel="canonical" href="https://engincanv.github.io/c%23/tuple/2023/05/15/deconstructing.html" />
+<meta property="og:url" content="https://engincanv.github.io/c%23/tuple/2023/05/15/deconstructing.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/tuples/deconstruction.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-05-15T00:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/tuples/deconstruction.png" />
+<meta property="twitter:title" content="Deconstructing Tuples in C#" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2023-05-15T00:00:00+00:00","datePublished":"2023-05-15T00:00:00+00:00","description":"In this article, I want to talk about deconstructing Tuples and provide you with a tip. Let’s do a quick recap and start by defining the Tuple type.","headline":"Deconstructing Tuples in C#","image":"https://engincanv.github.io/assets/images/tuples/deconstruction.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/c%23/tuple/2023/05/15/deconstructing.html"},"url":"https://engincanv.github.io/c%23/tuple/2023/05/15/deconstructing.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/c%23/tuple/2023/05/15/deconstructing.html">
+    <h2 class="post-title">Deconstructing Tuples in C#</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>May 15, 2023</div><ul class="post-categories"><li>C#</li><li>Tuple</li></ul></div>
+  <div class="post">
+    <p>In this article, I want to talk about deconstructing Tuples and provide you with a tip. Let’s do a quick recap and start by defining the <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/value-tuples">Tuple type</a>.</p>
+
+<h2 id="tuple-type">Tuple Type</h2>
+
+<p>Tuple can be thought of as a bag of variables that help us to return more than one value in a single method. The following example shows how you can declare a tuple variable, initialize it, and access its data members:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">//creating a tuple</span>
+<span class="p">(</span><span class="kt">string</span> <span class="n">firstname</span><span class="p">,</span> <span class="kt">string</span> <span class="n">lastname</span><span class="p">)</span> <span class="p">=</span> <span class="p">(</span><span class="s">"Engincan"</span><span class="p">,</span> <span class="s">"Veske"</span><span class="p">);</span>
+
+<span class="c1">//accessing its data members</span>
+<span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"Full name: "</span> <span class="p">+</span> <span class="n">firstname</span> <span class="p">+</span> <span class="s">" "</span> <span class="p">+</span> <span class="n">lastname</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>The default names of tuple fields are <strong>Item1, Item2, Item3</strong> and so on. So, we don’t have to use tuples as named fields. See the following example for a demonstration:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">var</span> <span class="n">user</span> <span class="p">=</span> <span class="p">(</span><span class="s">"Engincan"</span><span class="p">,</span> <span class="s">"Veske"</span><span class="p">);</span>
+<span class="kt">var</span> <span class="n">firstname</span> <span class="p">=</span> <span class="n">user</span><span class="p">.</span><span class="n">Item1</span><span class="p">;</span> <span class="c1">//"Engincan"</span>
+<span class="kt">var</span> <span class="n">lastname</span> <span class="p">=</span> <span class="n">user</span><span class="p">.</span><span class="n">Item2</span><span class="p">;</span> <span class="c1">//"Veske"</span>
+</code></pre></div></div>
+
+<h2 id="deconstruction">Deconstruction</h2>
+
+<p>In the examples above, we declared a tuple and access its members. Unpackaging all the items in a tuple is called as <strong>deconstruction</strong>:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">//Decontruction</span>
+<span class="kt">var</span> <span class="p">(</span><span class="n">city</span><span class="p">,</span> <span class="n">population</span><span class="p">,</span> <span class="n">area</span><span class="p">)</span> <span class="p">=</span> <span class="nf">QueryCityData</span><span class="p">(</span><span class="s">"New York City"</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h2 id="manipulating-decontruction-of-tuples">Manipulating Decontruction of Tuples</h2>
+
+<p>C# allows us to manipulate the deconstruction process by implementing one or more <code class="language-plaintext highlighter-rouge">Deconstruct</code> methods in a class, a struct, or an interface.</p>
+
+<p>Assume we have a class named <strong>Coordinate</strong>, which expresses an object’s location by X and Y axes:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">Coordinate</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="kt">double</span> <span class="n">X</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="k">set</span><span class="p">;</span> <span class="p">}</span>
+    
+    <span class="k">public</span> <span class="kt">double</span> <span class="n">Y</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="k">set</span><span class="p">;</span> <span class="p">}</span>
+
+    <span class="c1">//constructing a coordinate</span>
+    <span class="k">public</span> <span class="nf">Coordinate</span><span class="p">(</span><span class="kt">double</span> <span class="n">x</span><span class="p">,</span> <span class="kt">double</span> <span class="n">y</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span> <span class="p">=</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Whenever we need to learn the X or Y axis of an object, we need to create a Coordinate object and access its X or Y property as follows:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">var</span> <span class="n">coordinate</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">Coordinate</span><span class="p">(</span><span class="m">10</span><span class="p">,</span> <span class="m">10</span><span class="p">);</span>
+
+<span class="kt">var</span> <span class="n">xAxis</span> <span class="p">=</span> <span class="n">coordinate</span><span class="p">.</span><span class="n">X</span><span class="p">;</span>
+<span class="kt">var</span> <span class="n">yAxis</span> <span class="p">=</span> <span class="n">coordinate</span><span class="p">.</span><span class="n">Y</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>As you can see, we declared two variables to hold X and Y axes. We can use the Tuple type to hold these two values in a single line, to do that we need to define a void <code class="language-plaintext highlighter-rouge">Deconstruct</code> method:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">void</span> <span class="nf">Deconstruct</span><span class="p">(</span><span class="k">out</span> <span class="kt">double</span> <span class="n">x</span><span class="p">,</span> <span class="k">out</span> <span class="kt">double</span> <span class="n">y</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="p">=</span> <span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>The method returns void, and each value to be deconstructed is indicated by an <strong>out</strong> parameter in the method signature.</p>
+
+<p>After adding this method to the Coordinate class, our class should be as follows:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">Coordinate</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="kt">double</span> <span class="n">X</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="k">set</span><span class="p">;</span> <span class="p">}</span>
+    
+    <span class="k">public</span> <span class="kt">double</span> <span class="n">Y</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="k">set</span><span class="p">;</span> <span class="p">}</span>
+
+    <span class="c1">//construction</span>
+    <span class="k">public</span> <span class="nf">Coordinate</span><span class="p">(</span><span class="kt">double</span> <span class="n">x</span><span class="p">,</span> <span class="kt">double</span> <span class="n">y</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span> <span class="p">=</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">);</span>
+
+    <span class="c1">//deconstruction</span>
+    <span class="k">public</span> <span class="k">void</span> <span class="nf">Deconstruct</span><span class="p">(</span><span class="k">out</span> <span class="kt">double</span> <span class="n">x</span><span class="p">,</span> <span class="k">out</span> <span class="kt">double</span> <span class="n">y</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="p">=</span> <span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p>Notice, the Deconstruct method does kind of the opposite operation of the constructor method of the class as its name suggest.</p>
+</blockquote>
+
+<p>Then, we can get the X and Y axes in a single line by using the power of the Tuple type:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">var</span> <span class="n">coordinate</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">Coordinate</span><span class="p">(</span><span class="m">10</span><span class="p">,</span> <span class="m">10</span><span class="p">);</span>
+
+<span class="c1">//This is possible, thanks to Deconstruct method</span>
+<span class="kt">var</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="p">=</span> <span class="n">coordinate</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>This might not be important, or necessary (and it’s not for our example) but it’s good to have. You can define a <code class="language-plaintext highlighter-rouge">Deconstruct</code> method for a user-defined class and take advantage of the Tuple type.</p>
+
+<p>Let’s take a look at a concrete example that can be used in our daily code. It’s a common task to get the current date time and its members, such as <code class="language-plaintext highlighter-rouge">Year</code>, <code class="language-plaintext highlighter-rouge">Month</code>, and <code class="language-plaintext highlighter-rouge">Day</code>. For such cases, we can create an extension method called <code class="language-plaintext highlighter-rouge">Deconstruct</code> with <strong>void</strong> as the return type as follows:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <span class="nc">DateTimeExtensions</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="nf">Deconstruct</span><span class="p">(</span><span class="k">this</span> <span class="n">DateTime</span> <span class="n">dateTime</span><span class="p">,</span> <span class="k">out</span> <span class="kt">int</span> <span class="n">year</span><span class="p">,</span> <span class="k">out</span> <span class="kt">int</span> <span class="n">month</span><span class="p">,</span> <span class="k">out</span> <span class="kt">int</span> <span class="n">day</span><span class="p">)</span> <span class="p">=&gt;</span>
+        <span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span><span class="p">)</span> <span class="p">=</span> <span class="p">(</span><span class="n">dateTime</span><span class="p">.</span><span class="n">Year</span><span class="p">,</span> <span class="n">dateTime</span><span class="p">.</span><span class="n">Month</span><span class="p">,</span> <span class="n">dateTime</span><span class="p">.</span><span class="n">Day</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>When we create such an extension method, the compiler will do the rest and see this method as a declaration of the deconstruction as tuples. So, we can deconstruct this method as follows:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">var</span> <span class="n">dateTime</span> <span class="p">=</span> <span class="n">DateTime</span><span class="p">.</span><span class="n">UtcNow</span><span class="p">;</span>
+
+<span class="c1">//get year, month and day from the current date time</span>
+<span class="kt">var</span> <span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span><span class="p">)</span> <span class="p">=</span> <span class="n">dateTime</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>This kind of use can be pretty helpful, instead of creating variables and assigning values to them one by one.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>In this article, I wanted to provide you with a tip to deconstruct tuples for user-defined classes. It’s a good feature and can make your code more readable for certain cases.</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/c%23/tuple/2023/05/15/deconstructing.html';
+      this.page.identifier = 'https://engincanv.github.io/c%23/tuple/2023/05/15/deconstructing.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

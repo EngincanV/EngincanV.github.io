@@ -1,25 +1,47 @@
----
-layout: null
----
-{%-if site.plainwhite.sitemap -%}
-    <?xml version="1.0" encoding="UTF-8"?>
-    <urlset
-        xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-                http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-        <url>
-            <loc>{{ site.url }}</loc>
-	    <lastmod>{{ 'now' | date_to_xmlschema }}</lastmod>
-            <priority>1.00</priority>
-        </url>
-        {%- for post in site.posts -%}
-            <url>
-                <loc>{{ site.url }}{{ post.url }}</loc>
-                <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
-                <changefreq>weekly</changefreq>
-                <priority>0.80</priority>
-            </url>
-        {%- endfor -%}
-    </urlset>    
-{%- endif -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://engincanv.github.io/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://engincanv.github.io/about</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://engincanv.github.io/blog/substack/2025/02/09/blog-migration-alert.html</loc><lastmod>2025-02-09T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/.net/.net9/abp/ef9/2025/01/30/mysql-ef9-in-abp.html</loc><lastmod>2025-01-30T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/.net/.net9/caching/abp/2024/11/12/hybrid-cache-in-dotnet9.html</loc><lastmod>2024-11-12T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/blob-storing/google-cloud-storage/2024/08/22/introducing-the-google-cloud-storage-blob-provider.html</loc><lastmod>2024-08-22T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/machine-learning/sentiment-analysis/best-practises/2024/05/16/reusing-and-optimizing-machine-learning-models-in-dotnet.html</loc><lastmod>2024-05-16T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/machine-learning/sentiment-analysis/2024/05/11/sentiment-analysis-within-an-abp-based-application.html</loc><lastmod>2024-05-11T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/postgresql/ef-core/2024/04/21/case-insensitive-search-in-postgresql.html</loc><lastmod>2024-04-21T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/c%23/.net/stryker/2024/02/10/mutation-testing-in-c-sharp-with-stryker.html</loc><lastmod>2024-02-10T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/ndc/ndc-london/abp/2024/02/07/my-takeaways-from-ndc-london-2024.html</loc><lastmod>2024-02-07T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/gdpr-module/abp-commercial/2023/08/13/abp-commercial-gdpr-module-overview.html</loc><lastmod>2023-08-13T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/ddd/domain-events/integration-events/event-driven-architecture/2023/08/05/domain-events-vs-integration-events.html</loc><lastmod>2023-08-05T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/image/compression/resize/2023/07/06/image-compression-and-resize-with-abp-framework.html</loc><lastmod>2023-07-06T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/book-review/microservices/2023/06/28/building-microservices-part-1.html</loc><lastmod>2023-06-28T00:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/2023/06/10/abp-helper-methods.html</loc><lastmod>2023-06-10T00:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/c%23/tuple/2023/05/15/deconstructing.html</loc><lastmod>2023-05-15T00:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/book-review/c%23/c%23-in-depth/2023/05/06/book-review-csharp-in-depth.html</loc><lastmod>2023-05-06T00:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/c%23/valuetask/async-await/2023/04/23/working-with-value-task-in-csharp.html</loc><lastmod>2023-04-23T00:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/c%23/expression-trees/2023/04/16/csharp-expression-trees.html</loc><lastmod>2023-04-16T00:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/postgresql/sql/sequence/2023/02/25/postgresql-resetting-auto-increment-columns.html</loc><lastmod>2023-02-25T00:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/.net/.net-core/2023/02/05/how-to-create-custom-route-constraints-in-dotnet-core.html</loc><lastmod>2023-02-05T00:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/aop/aspect-oriented-programming/interceptors/code-weaving/il-weaving/.net/2023/01/29/aop-with-interceptors-and-il-code-weaving.html</loc><lastmod>2023-01-29T00:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/technical-writing/2023/01/02/my-notes-from-google-technical-writing-course-2.html</loc><lastmod>2023-01-02T00:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/hosts/tcp/ip/dns/2022/12/16/what-is-the-hosts-file.html</loc><lastmod>2022-12-16T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/technical-writing/2022/12/10/my-notes-from-google-technical-writing-course.html</loc><lastmod>2022-12-10T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/.net/.net-7/abp/2022/11/23/grpc-json-transcoding.html</loc><lastmod>2022-11-23T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/.net/.net-7/2022/11/20/whats-new-with-dotnet7.html</loc><lastmod>2022-11-20T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/patterns/2022/10/17/strongly-typed-enum-pattern.html</loc><lastmod>2022-10-17T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/test/2022/10/13/testing-in-abp-framework.html</loc><lastmod>2022-10-13T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/2022/08/02/extending-the-application-configuration-endpoint.html</loc><lastmod>2022-08-02T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/ngrok/http-tunnelling/2022/07/02/what-is-ngrok.html</loc><lastmod>2022-07-02T11:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/code-weaving/il-weaving/compile-time/run-time/2022/06/12/what-is-code-il-weaving.html</loc><lastmod>2022-06-12T11:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/oauth2/authorization/authentication/identity/2022/06/10/what-are-oauth-and-oidc-step-by-step-authorization-code-flow-with-examples.html</loc><lastmod>2022-06-10T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/configuration/consul/dotnet/.net-core/2022/06/09/usage-of-consul-in-dotnet-core-configuration-management.html</loc><lastmod>2022-06-09T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/options-pattern/dotnet/.net-core/2022/06/08/dotnet-core-deferred-option-pattern.html</loc><lastmod>2022-06-08T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/entity-framework-core/ddd/best-practises/2022/04/10/handle-concurrency-with-ef-core-in-an-abp-framework-project-with-asp-net-core-mvc.html</loc><lastmod>2022-04-10T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/swagger/swagger-ui/2022/02/06/how-to-hide-abp-related-endpoints-on-swagger-ui.html</loc><lastmod>2022-02-06T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/syncfusion/components/mvc/razor-pages/2021/12/25/integrating-the-syncfusion-mvc-components-to-the-abp-mvc-ui.html</loc><lastmod>2021-12-25T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/entity-framework-core/ddd/best-practises/2021/11/14/many-to-many-relationship-with-abp-and-ef-core.html</loc><lastmod>2021-11-14T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/elsa/workflow/2021/06/19/using-elsa-workflow-with-abp-framework.html</loc><lastmod>2021-06-19T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/nuget/github/package-management/seohelper/2021/05/29/publishing-a-package-on-Github-Packages-and-NuGet.html</loc><lastmod>2021-05-29T00:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/telerik/blazor/components/2020/12/15/how-to-integrate-the-telerik-blazor-components-to-the-abp-blazor-ui.html</loc><lastmod>2020-12-15T21:00:00+00:00</lastmod></url>
+  <url><loc>https://engincanv.github.io/abp/2020/10/12/replacing-email-templates-and-sending-emails-in-abp-framework.html</loc><lastmod>2020-10-12T11:00:00+00:00</lastmod></url>
+</urlset>
