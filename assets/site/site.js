@@ -1,4 +1,4 @@
-// Light and dark switch. Without this file the page follows the system setting.
+// Light and dark switch, and closing the phone menu. The pages work without this file.
 (() => {
   const root = document.documentElement;
   const button = document.querySelector('.theme');
@@ -17,4 +17,14 @@
     label();
   });
   system.addEventListener('change', label);
+
+  // Phone menu: close it after a choice, on Escape and on a tap outside.
+  const menu = document.querySelector('.menu');
+  menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  });
 })();
