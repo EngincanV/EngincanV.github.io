@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>ABP Helper Methods</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>ABP Helper Methods | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="ABP Helper Methods" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="While coding we use extension methods and helper methods frequently. They help us to achieve common operations in a declarative way. We use them to split a text into lines, query a collection by conditions, cast from one type to another, and for many other purposes…" />
+<meta property="og:description" content="While coding we use extension methods and helper methods frequently. They help us to achieve common operations in a declarative way. We use them to split a text into lines, query a collection by conditions, cast from one type to another, and for many other purposes…" />
+<link rel="canonical" href="https://engincanv.github.io/abp/2023/06/10/abp-helper-methods.html" />
+<meta property="og:url" content="https://engincanv.github.io/abp/2023/06/10/abp-helper-methods.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/abp-logo.svg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-06-10T00:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/abp-logo.svg" />
+<meta property="twitter:title" content="ABP Helper Methods" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2023-06-10T00:00:00+00:00","datePublished":"2023-06-10T00:00:00+00:00","description":"While coding we use extension methods and helper methods frequently. They help us to achieve common operations in a declarative way. We use them to split a text into lines, query a collection by conditions, cast from one type to another, and for many other purposes…","headline":"ABP Helper Methods","image":"https://engincanv.github.io/assets/images/abp-logo.svg","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/abp/2023/06/10/abp-helper-methods.html"},"url":"https://engincanv.github.io/abp/2023/06/10/abp-helper-methods.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/abp/2023/06/10/abp-helper-methods.html">
+    <h2 class="post-title">ABP Helper Methods</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Jun 10, 2023</div><ul class="post-categories"><li>ABP</li></ul></div>
+  <div class="post">
+    <p>While coding we use extension methods and helper methods frequently. They help us to achieve common operations in a declarative way. We use them to split a text into lines, query a collection by conditions, cast from one type to another, and for many other purposes…</p>
+
+<p>In this article, I want to show some helpful extension methods that are defined and used by ABP Framework. I personally use them frequently in my daily code, and they can be life-saving for many cases and prevent duplication.</p>
+
+<p>Here is the list of extension methods and helper methods that we will be taking a look at in this article:</p>
+
+<ul>
+  <li><a href="https://github.com/abpframework/abp/blob/dev/framework/src/Volo.Abp.Core/Volo/Abp/Check.cs"><code class="language-plaintext highlighter-rouge">Check</code></a> class (and its methods, such as <code class="language-plaintext highlighter-rouge">NotNullOrWhiteSpace</code> and <code class="language-plaintext highlighter-rouge">Length</code>)</li>
+  <li><a href="https://github.com/abpframework/abp/blob/dev/framework/src/Volo.Abp.Core/Volo/Abp/Threading/OneTimeRunner.cs"><code class="language-plaintext highlighter-rouge">OneTimeRunner</code></a> class</li>
+  <li>Some extension methods of the <a href="https://github.com/abpframework/abp/blob/dev/framework/src/Volo.Abp.Core/System/Collections/Generic/AbpDictionaryExtensions.cs"><code class="language-plaintext highlighter-rouge">AbpDictionaryExtensions</code></a> class (<code class="language-plaintext highlighter-rouge">TryGetValue</code>,  <code class="language-plaintext highlighter-rouge">GetOrDefault</code>, and <code class="language-plaintext highlighter-rouge">GetOrAdd</code>)</li>
+  <li>Some extension methods of the <a href="https://github.com/abpframework/abp/blob/dev/framework/src/Volo.Abp.Core/System/Collections/Generic/AbpEnumerableExtensions.cs"><code class="language-plaintext highlighter-rouge">AbpEnumerableExtensions</code></a> class (<code class="language-plaintext highlighter-rouge">JoinAsString</code> and WhereIf`)</li>
+  <li>Some extension methods of the <a href="https://github.com/abpframework/abp/blob/dev/framework/src/Volo.Abp.Core/System/AbpStringExtensions.cs"><code class="language-plaintext highlighter-rouge">AbpStringExtensions</code></a> class (<code class="language-plaintext highlighter-rouge">EnsureEndsWith</code>, <code class="language-plaintext highlighter-rouge">EnsureStartsWith</code>, <code class="language-plaintext highlighter-rouge">NormalizeLineEndings</code>, <code class="language-plaintext highlighter-rouge">RemovePostFix</code>, <code class="language-plaintext highlighter-rouge">SplitToLines</code>, and <code class="language-plaintext highlighter-rouge">TruncateWithPostfix</code>)</li>
+  <li>Some extension methods of the <a href="https://github.com/abpframework/abp/blob/dev/framework/src/Volo.Abp.Core/System/AbpTypeExtensions.cs"><code class="language-plaintext highlighter-rouge">AbpTypeExtensions</code></a> class (<code class="language-plaintext highlighter-rouge">IsAssignableTo</code> and <code class="language-plaintext highlighter-rouge">GetBaseClasses</code>)</li>
+  <li>Some extension methods of the <a href="https://github.com/abpframework/abp/blob/dev/framework/src/Volo.Abp.Security/Volo/Abp/Users/CurrentUserExtensions.cs"><code class="language-plaintext highlighter-rouge">CurrentUserExtensions</code></a> class (<code class="language-plaintext highlighter-rouge">GetId</code> and <code class="language-plaintext highlighter-rouge">FindClaimValue</code>)</li>
+</ul>
+
+<p>I aim to make this article a practical guide so there will be no long descriptions of the methods, instead, I will describe them within a sentence and then shows an example of usage. Also, I aim to keep this article updated, whenever I start using an extension method or helper classes, I will try to add it to this article. You can also comment below on the extension/helper methods that you use in your daily code, so I can add them to the article.</p>
+
+<h2 id="check-class">Check Class</h2>
+
+<p><code class="language-plaintext highlighter-rouge">Check.NotNull</code> and <code class="language-plaintext highlighter-rouge">Check.NotNullOrWhiteSpace</code> methods can be used in a constructor of an entity to ensure the integrity of the entity as follows:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">Book</span> <span class="p">:</span> <span class="n">AggregateRoot</span><span class="p">&lt;</span><span class="n">Guid</span><span class="p">&gt;</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="kt">string</span> <span class="n">Name</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="k">set</span><span class="p">;</span> <span class="p">}</span>
+
+    <span class="k">public</span> <span class="kt">string</span> <span class="n">Description</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="k">set</span><span class="p">;</span> <span class="p">}</span>
+
+    <span class="c1">//...</span>
+
+    <span class="k">public</span> <span class="nf">Book</span><span class="p">(</span><span class="n">Guid</span> <span class="n">id</span><span class="p">,</span> <span class="kt">string</span> <span class="n">name</span><span class="p">,</span> <span class="kt">string</span> <span class="n">description</span><span class="p">)</span> <span class="p">:</span> <span class="k">base</span><span class="p">(</span><span class="n">id</span><span class="p">)</span> 
+    <span class="p">{</span>
+        <span class="n">Name</span> <span class="p">=</span> <span class="n">Check</span><span class="p">.</span><span class="nf">NotNullOrWhiteSpace</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="k">nameof</span><span class="p">(</span><span class="n">name</span><span class="p">));</span> <span class="c1">//checks if the string is null or white space and throws an exception if it is</span>
+
+        <span class="n">Description</span> <span class="p">=</span> <span class="n">Check</span><span class="p">.</span><span class="nf">Length</span><span class="p">(</span><span class="n">description</span><span class="p">,</span> <span class="k">nameof</span><span class="p">(</span><span class="n">description</span><span class="p">),</span> <span class="n">BookConsts</span><span class="p">.</span><span class="n">MaxDescriptionLength</span><span class="p">);</span> <span class="c1">//checks the max length of the given description and throws an exception if it exceeds the length</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>In addition to these two methods, the <code class="language-plaintext highlighter-rouge">Check</code> class provides many other useful methods, such as <code class="language-plaintext highlighter-rouge">Check.NotNull&lt;&gt;</code>, <code class="language-plaintext highlighter-rouge">Check.NotNullOrEmpty</code>, <code class="language-plaintext highlighter-rouge">AssignableTo&lt;&gt;</code>, <code class="language-plaintext highlighter-rouge">Range</code> and <code class="language-plaintext highlighter-rouge">Positive</code>. You can see the <a href="https://github.com/abpframework/abp/blob/dev/framework/src/Volo.Abp.Core/Volo/Abp/Check.cs">Check</a> class for other methods.</p>
+
+<h2 id="onetimerunner-class">OneTimeRunner Class</h2>
+
+<p><code class="language-plaintext highlighter-rouge">OneTimeRunner</code> is a utility class that guarantees to execute a code block only one time per application even if it is called multiple times.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">private</span> <span class="k">readonly</span> <span class="k">static</span> <span class="n">OneTimeRunner</span> <span class="n">OneTimeRunner</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">OneTimeRunner</span><span class="p">();</span>
+
+<span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span> <span class="p">=</span> <span class="m">1</span><span class="p">;</span> <span class="n">i</span> <span class="p">&lt;</span> <span class="m">10</span><span class="p">;</span> <span class="n">i</span><span class="p">++)</span> 
+<span class="p">{</span>
+    <span class="n">OneTimeRunner</span><span class="p">.</span><span class="nf">Run</span><span class="p">(()</span> <span class="p">=&gt;</span> 
+    <span class="p">{</span>
+        <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"it's called: "</span> <span class="p">+</span> <span class="n">i</span> <span class="p">+</span> <span class="s">" time(s)"</span><span class="p">);</span>
+    <span class="p">});</span>
+<span class="p">}</span>
+
+<span class="c1">//Prints: "it's called 1 time(s)"</span>
+</code></pre></div></div>
+
+<p>ABP Framework uses this class in many places. For example, ABP Framework uses this class in the module classes to configure <a href="https://docs.abp.io/en/abp/latest/Global-Features">Global Features</a> as follows:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">private</span> <span class="k">static</span> <span class="k">readonly</span> <span class="n">OneTimeRunner</span> <span class="n">OneTimeRunner</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">OneTimeRunner</span><span class="p">();</span>
+<span class="k">public</span> <span class="k">override</span> <span class="k">void</span> <span class="nf">PreConfigureServices</span><span class="p">(</span><span class="n">ServiceConfigurationContext</span> <span class="n">context</span><span class="p">)</span>
+<span class="p">{</span>
+  <span class="n">OneTimeRunner</span><span class="p">.</span><span class="nf">Run</span><span class="p">(()</span> <span class="p">=&gt;</span>
+  <span class="p">{</span>
+  	<span class="n">GlobalFeatureManager</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Enable</span><span class="p">&lt;</span><span class="n">PaymentFeature</span><span class="p">&gt;();</span>
+  <span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>You can use this class whenever you need to ensure a code-block to only run once (it might be useful to use this class on application startup for instance).</p>
+
+<h2 id="dictionary-extensions">Dictionary Extensions</h2>
+
+<p><code class="language-plaintext highlighter-rouge">AbpDictionaryExtensions</code> class provides helpful methods such as <code class="language-plaintext highlighter-rouge">TryGetValue</code>, <code class="language-plaintext highlighter-rouge">GetOrDefault</code>, and <code class="language-plaintext highlighter-rouge">GetOrAdd</code>.</p>
+
+<p><strong>Example:</strong></p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">//check if the item exists in the dictionary</span>
+<span class="k">if</span><span class="p">(</span><span class="n">JobQueues</span><span class="p">.</span><span class="nf">TryGetValue</span><span class="p">(</span><span class="n">jobName</span><span class="p">,</span> <span class="n">our</span> <span class="kt">var</span> <span class="n">jobQueue</span><span class="p">))</span> 
+<span class="p">{</span>
+    <span class="c1">//perform operations on the job queue</span>
+<span class="p">}</span>
+
+<span class="n">JobQueues</span><span class="p">.</span><span class="nf">GetOrDefault</span><span class="p">(</span><span class="n">jobName</span><span class="p">):</span> <span class="c1">//return the jobQueue if exists otherwise returns null</span>
+
+<span class="c1">//tries to get the job queue, if it can not find adds a new item to the dictionary and returns it.</span>
+<span class="n">JobQueues</span><span class="p">.</span><span class="nf">GetOrAdd</span><span class="p">(</span>
+    <span class="n">jobName</span><span class="p">,</span> 
+    <span class="p">()</span> <span class="p">=&gt;</span> <span class="k">new</span> <span class="nf">JobQueue</span><span class="p">(</span><span class="n">jobName</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">TryGetValue</code>: Used to try to get a value in a dictionary if it exists. If the value exists, it returns <code class="language-plaintext highlighter-rouge">true</code> with the value of the dictionary item. Otherwise, returns <code class="language-plaintext highlighter-rouge">false</code> with the default value for the dictionary items (null for reference types, 0 for numeral values etc.).</li>
+  <li><code class="language-plaintext highlighter-rouge">GetOrDefault</code>: Gets a value from the dictionary with the given key. Returns default value if can not find.</li>
+  <li><code class="language-plaintext highlighter-rouge">GetOrAdd</code>: Get a value from the dictionary with the given key. If it can not find a value, it creates a new one according to the factory method that provided it as an argument.</li>
+</ul>
+
+<h2 id="enumerable-extensions">Enumerable Extensions</h2>
+
+<p><code class="language-plaintext highlighter-rouge">AbpEnumerableExtensions</code> class provides helpful methods such as <code class="language-plaintext highlighter-rouge">JoinAsString</code> and <code class="language-plaintext highlighter-rouge">WhereIf</code>. Also, there are other extension methods defined in this class. They are especially helpful to use in queries.</p>
+
+<p><strong>Examples:</strong></p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">//Concatenates the book names separated with comma</span>
+<span class="kt">var</span> <span class="n">bookNamesSeperatedWithComma</span> <span class="p">=</span> <span class="n">bookNames</span><span class="p">.</span><span class="nf">JoinAsString</span><span class="p">(</span><span class="s">","</span><span class="p">);</span>
+
+<span class="c1">//if startTime is not null, then apply the filter </span>
+<span class="kt">var</span> <span class="n">identitySecurityLog</span> <span class="p">=</span> <span class="n">securityLogs</span><span class="p">.</span><span class="nf">WhereIf</span><span class="p">(</span>
+            <span class="n">startTime</span><span class="p">.</span><span class="n">HasValue</span><span class="p">,</span> <span class="c1">//condition</span>
+            <span class="n">securityLog</span> <span class="p">=&gt;</span> <span class="n">securityLog</span><span class="p">.</span><span class="n">CreationTime</span> <span class="p">&gt;=</span> <span class="n">startTime</span><span class="p">.</span><span class="n">Value</span> <span class="c1">//filter</span>
+        <span class="p">)</span>
+        <span class="p">.</span><span class="nf">First</span><span class="p">();</span>
+</code></pre></div></div>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">JoinAsString</code>: Concatenates the members of a collection, using the specified separator between each member. In the example above, we have used it to store all bookNames in a <code class="language-plaintext highlighter-rouge">string</code> field, separated with a comma (“bookName1,bookName,…”).</li>
+  <li><code class="language-plaintext highlighter-rouge">WhereIf</code>: Filters the list by given predicate if the given condition is true.</li>
+</ul>
+
+<h2 id="string-extensions">String Extensions</h2>
+
+<p>I frequently use the extension methods of the <code class="language-plaintext highlighter-rouge">AbpStringExtension</code> class. Here are some of them:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">EnsureEndsWith</code>: Adds a char to the end of a given string if it does not end with the char.</li>
+  <li><code class="language-plaintext highlighter-rouge">EnsureStartsWith</code>: Adds a char to the beginning of a given string if it does not start with the char.</li>
+  <li><code class="language-plaintext highlighter-rouge">NormalizeLineEndings</code>: Converts line endings in the string to <code class="language-plaintext highlighter-rouge">Environment.NewLine</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">RemovePostFix</code>: Removes the first occurrence of the given postfixes from the end of the given string.</li>
+  <li><code class="language-plaintext highlighter-rouge">SplitToLines</code>: Uses string.Split method to split given string by <code class="language-plaintext highlighter-rouge">Environment.NewLine</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">TruncateWithPostfix</code>: Gets a substring of a string from the beginning of the string if it exceeds the maximum length. It adds a “…” postfix to the end of the string if it’s truncated.</li>
+</ul>
+
+<p><strong>Examples:</strong></p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">var</span> <span class="n">detailPage</span> <span class="p">=</span> <span class="n">url</span><span class="p">.</span><span class="nf">EnsureEndsWith</span><span class="p">(</span><span class="s">"/"</span><span class="p">)</span> <span class="p">+</span> <span class="s">"Detail"</span><span class="p">;</span> <span class="c1">//add the /detail to the end of the URL</span>
+
+<span class="kt">var</span> <span class="n">urlWithHttps</span> <span class="p">=</span> <span class="n">url</span><span class="p">.</span><span class="nf">EnsureStartsWith</span><span class="p">(</span><span class="s">"https://"</span><span class="p">);</span> <span class="c1">//ensure the given URL starts with "https://"</span>
+
+<span class="c1">//uses the Environment.NewLine for line endings, replaces \n with Environment.NewLine (makes it environment agnostic)</span>
+<span class="kt">var</span> <span class="n">normalizedContent</span> <span class="p">=</span> <span class="n">fileContent</span><span class="p">.</span><span class="nf">NormalizeLineEndings</span><span class="p">();</span> 
+
+<span class="c1">//removes post fix according to the given string</span>
+<span class="kt">var</span> <span class="n">classNameWithoutManagerPostfix</span> <span class="p">=</span> <span class="k">nameof</span><span class="p">(</span><span class="n">MyDomainManager</span><span class="p">).</span><span class="nf">RemovePostFix</span><span class="p">(</span><span class="s">"Manager"</span><span class="p">);</span>
+
+<span class="c1">//splits a string content to lines, to a string array</span>
+<span class="kt">string</span><span class="p">[]</span> <span class="n">lines</span> <span class="p">=</span> <span class="n">fileContent</span><span class="p">.</span><span class="nf">SplitToLines</span><span class="p">();</span>
+
+<span class="c1">//if the description's length exceeds 247, it truncates the string and adds postfix (...)</span>
+<span class="kt">var</span> <span class="n">truncatedDescription</span> <span class="p">=</span> <span class="n">post</span><span class="p">.</span><span class="n">Description</span><span class="p">.</span><span class="nf">TruncateWithPostfix</span><span class="p">(</span><span class="m">247</span><span class="p">,</span> <span class="s">"..."</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h2 id="type-extensions">Type Extensions</h2>
+
+<p><code class="language-plaintext highlighter-rouge">AbpTypeExtensions</code> class provides helpful type extensions such as <code class="language-plaintext highlighter-rouge">GetFullNameWithAssemblyName</code> and <code class="language-plaintext highlighter-rouge">IsAssignableTo</code> methods.</p>
+
+<p>For example, we can use the <code class="language-plaintext highlighter-rouge">GetFullNameWithAssemblyName</code> method to output a type’s assembly full name in an exception message to make it easy to diagnose errors:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">throw</span> <span class="k">new</span> <span class="nf">ArgumentException</span><span class="p">(</span><span class="s">$"should be assignable to </span><span class="p">{</span><span class="k">typeof</span><span class="p">(</span><span class="n">MyBaseClass</span><span class="p">).</span><span class="nf">GetFullNameWithAssemblyName</span><span class="p">()}</span><span class="s">"</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>On the other hand, the <code class="language-plaintext highlighter-rouge">IsAssignableTo</code> extension method can be used to check if a class inherits from a base class or implements an interface:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">if</span><span class="p">(</span><span class="k">typeof</span><span class="p">(</span><span class="n">TEntity</span><span class="p">).</span><span class="n">IsAssignableTo</span><span class="p">&lt;</span><span class="n">IHasCreationTime</span><span class="p">&gt;())</span>
+<span class="p">{</span>
+    <span class="c1">//TEntity should implement IHasCreationTime</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p>It uses <code class="language-plaintext highlighter-rouge">Type.IsAssignableFrom</code> method internally.</p>
+</blockquote>
+
+<h2 id="current-user-extensions">Current User Extensions</h2>
+
+<p>As you might know, we can get the information about the current user, from the <code class="language-plaintext highlighter-rouge">ICurrentUser</code> or <code class="language-plaintext highlighter-rouge">CurrentUser</code> classes. We can get the <code class="language-plaintext highlighter-rouge">Id</code> of the current user, check if the current user is authenticated (<code class="language-plaintext highlighter-rouge">IsAuthenticated</code>) etc.</p>
+
+<p><code class="language-plaintext highlighter-rouge">CurrentUser.Id</code> is a nullable property. Because the user might be not authenticated yet. However, sometimes you might expect that the current user should be authenticated to see a page and perform some operations according to the current user. For such cases, we know that the <code class="language-plaintext highlighter-rouge">CurrentUser.Id</code> can’t be null. So, we can get the <code class="language-plaintext highlighter-rouge">Id</code> of the current user as a not-nullable <code class="language-plaintext highlighter-rouge">Guid</code> type by using the <code class="language-plaintext highlighter-rouge">GetId</code> extension method:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">Guid</span><span class="p">?</span> <span class="n">currentUserId</span> <span class="p">=</span> <span class="n">CurrentUser</span><span class="p">.</span><span class="n">Id</span><span class="p">;</span> <span class="c1">//we need to check if it's null or not to use it</span>
+
+<span class="n">Guid</span> <span class="n">currentUserId</span> <span class="p">=</span> <span class="n">CurrentUser</span><span class="p">.</span><span class="nf">GetId</span><span class="p">();</span>
+</code></pre></div></div>
+
+<p>Also, there are some other extension methods such as the <code class="language-plaintext highlighter-rouge">FindClaimValue</code> method that might be useful. For example, we can obtain the current user’s phone number by using this extension method as follows:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">string</span> <span class="n">phoneNumber</span> <span class="p">=</span> <span class="n">CurrentUser</span><span class="p">.</span><span class="nf">FindClaimValue</span><span class="p">(</span><span class="n">AbpClaimTypes</span><span class="p">.</span><span class="n">PhoneNumber</span><span class="p">);</span>
+</code></pre></div></div>
+
+<hr />
+
+<p>Thanks for reading this post, see you in the next one.</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/abp/2023/06/10/abp-helper-methods.html';
+      this.page.identifier = 'https://engincanv.github.io/abp/2023/06/10/abp-helper-methods.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

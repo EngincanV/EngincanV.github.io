@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>Handle Concurrency with EF Core in an ABP Framework Project with ASP.NET Core MVC</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Handle Concurrency with EF Core in an ABP Framework Project with ASP.NET Core MVC | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Handle Concurrency with EF Core in an ABP Framework Project with ASP.NET Core MVC" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="You can read the article from here." />
+<meta property="og:description" content="You can read the article from here." />
+<link rel="canonical" href="https://engincanv.github.io/abp/entity-framework-core/ddd/best-practises/2022/04/10/handle-concurrency-with-ef-core-in-an-abp-framework-project-with-asp-net-core-mvc.html" />
+<meta property="og:url" content="https://engincanv.github.io/abp/entity-framework-core/ddd/best-practises/2022/04/10/handle-concurrency-with-ef-core-in-an-abp-framework-project-with-asp-net-core-mvc.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/concurrency/cover-image.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2022-04-10T21:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/concurrency/cover-image.png" />
+<meta property="twitter:title" content="Handle Concurrency with EF Core in an ABP Framework Project with ASP.NET Core MVC" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2022-04-10T21:00:00+00:00","datePublished":"2022-04-10T21:00:00+00:00","description":"You can read the article from here.","headline":"Handle Concurrency with EF Core in an ABP Framework Project with ASP.NET Core MVC","image":"https://engincanv.github.io/assets/images/concurrency/cover-image.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/abp/entity-framework-core/ddd/best-practises/2022/04/10/handle-concurrency-with-ef-core-in-an-abp-framework-project-with-asp-net-core-mvc.html"},"url":"https://engincanv.github.io/abp/entity-framework-core/ddd/best-practises/2022/04/10/handle-concurrency-with-ef-core-in-an-abp-framework-project-with-asp-net-core-mvc.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/abp/entity-framework-core/ddd/best-practises/2022/04/10/handle-concurrency-with-ef-core-in-an-abp-framework-project-with-asp-net-core-mvc.html">
+    <h2 class="post-title">Handle Concurrency with EF Core in an ABP Framework Project with ASP.NET Core MVC</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Apr 10, 2022</div><ul class="post-categories"><li>ABP</li><li>Entity-Framework-Core</li><li>DDD</li><li>Best-Practises</li></ul></div>
+  <div class="post">
+    <p>You can read the article from <a href="https://community.abp.io/posts/handle-concurrency-with-ef-core-in-an-abp-framework-project-with-asp.net-core-mvc-jlkc3w8f">here</a>.</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/abp/entity-framework-core/ddd/best-practises/2022/04/10/handle-concurrency-with-ef-core-in-an-abp-framework-project-with-asp-net-core-mvc.html';
+      this.page.identifier = 'https://engincanv.github.io/abp/entity-framework-core/ddd/best-practises/2022/04/10/handle-concurrency-with-ef-core-in-an-abp-framework-project-with-asp-net-core-mvc.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

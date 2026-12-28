@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>What are OAuth 2.0 and OIDC (OpenID Connect)? Step By Step Authorization Code Flow With Endpoints</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>What are OAuth 2.0 and OIDC (OpenID Connect)? Step By Step Authorization Code Flow With Endpoints | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="What are OAuth 2.0 and OIDC (OpenID Connect)? Step By Step Authorization Code Flow With Endpoints" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this article, I would like to talk about OAuth 2.0, which is used as a protocol (industry standard) for Authorization and OIDC (OpenID Connect) which is a top layer of the OAuth 2.0 and used for Authentication." />
+<meta property="og:description" content="In this article, I would like to talk about OAuth 2.0, which is used as a protocol (industry standard) for Authorization and OIDC (OpenID Connect) which is a top layer of the OAuth 2.0 and used for Authentication." />
+<link rel="canonical" href="https://engincanv.github.io/oauth2/authorization/authentication/identity/2022/06/10/what-are-oauth-and-oidc-step-by-step-authorization-code-flow-with-examples.html" />
+<meta property="og:url" content="https://engincanv.github.io/oauth2/authorization/authentication/identity/2022/06/10/what-are-oauth-and-oidc-step-by-step-authorization-code-flow-with-examples.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/oauth-oidc-article/oauth-structure.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2022-06-10T21:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/oauth-oidc-article/oauth-structure.png" />
+<meta property="twitter:title" content="What are OAuth 2.0 and OIDC (OpenID Connect)? Step By Step Authorization Code Flow With Endpoints" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2022-06-10T21:00:00+00:00","datePublished":"2022-06-10T21:00:00+00:00","description":"In this article, I would like to talk about OAuth 2.0, which is used as a protocol (industry standard) for Authorization and OIDC (OpenID Connect) which is a top layer of the OAuth 2.0 and used for Authentication.","headline":"What are OAuth 2.0 and OIDC (OpenID Connect)? Step By Step Authorization Code Flow With Endpoints","image":"https://engincanv.github.io/assets/images/oauth-oidc-article/oauth-structure.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/oauth2/authorization/authentication/identity/2022/06/10/what-are-oauth-and-oidc-step-by-step-authorization-code-flow-with-examples.html"},"url":"https://engincanv.github.io/oauth2/authorization/authentication/identity/2022/06/10/what-are-oauth-and-oidc-step-by-step-authorization-code-flow-with-examples.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/oauth2/authorization/authentication/identity/2022/06/10/what-are-oauth-and-oidc-step-by-step-authorization-code-flow-with-examples.html">
+    <h2 class="post-title">What are OAuth 2.0 and OIDC (OpenID Connect)? Step By Step Authorization Code Flow With Endpoints</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Jun 10, 2022</div><ul class="post-categories"><li>Oauth2</li><li>Authorization</li><li>Authentication</li><li>Identity</li></ul></div>
+  <div class="post">
+    <p>In this article, I would like to talk about OAuth 2.0, which is used as a protocol (industry standard) for <strong>Authorization</strong> and OIDC (OpenID Connect) which is a top layer of the OAuth 2.0 and used for <strong>Authentication</strong>.</p>
+
+<h2 id="what-are-oauth-20-and-oidc-what-are-they-used-for">What are OAuth 2.0 and OIDC? What are they used for?</h2>
+
+<blockquote>
+  <p>OAuth 2.0 and OIDC are industry standards used for <strong>Authorization</strong> and <strong>Authentication</strong>.</p>
+</blockquote>
+
+<p>Every day we use mobile or web applications for our works. Defining username and password for each application, getting harder at some point. Some “password management” applications come into place etc.</p>
+
+<h3 id="history">History</h3>
+
+<p>In 2005 Brad Fitzpatrick developed an authentication protocol to remove these difficulties.</p>
+
+<p>The main purpose of this protocol was to enable users to define user credentials to a central system/application (for example, Google) and to enable other applications using this protocol to perform relevant transactions using only the necessary information of the users. And this was done through certificates.</p>
+
+<p>This developed protocol was not an open protocol, and at the same time, it was making the related transactions through certificates. <strong>OAuth Discussion Group</strong> which was created in 2007, started to create an open authorization protocol. In December 2007, the OAuth protocol was openly made available as v1.0 and in October 2012 it was finalized as <strong>OAuth 2.0</strong>.</p>
+
+<p>In this way, OAuth 2.0 was filled the missing <strong>Authorization</strong> part of the OpenID protocol with a <strong>token based</strong> structure. Instead of certificates, identity-related transactions started to do with tokens.</p>
+
+<p>Then, in 2004 an identity layer called OIDC (OpenID Connect) developed on the OAuth 2.0 Framework was added and thus Authentication processes were defined within a standard.</p>
+
+<h2 id="oauth-20-structure">OAuth 2.0 Structure</h2>
+
+<p><img src="/assets/images/oauth-oidc-article/oauth-structure.png" alt="OAuth 2.0 Structure" /></p>
+
+<p>In the above picture, you can see the base structure of OAuth 2.0.</p>
+
+<ul>
+  <li>In the most basic sense, when we as a user (<strong>Resource Owner</strong>) want to access our own data, we enter the relevant website (<strong>Client</strong>) and send a request to the relevant URL. The relevant website communicates with the <strong>Authorization Server</strong> to query whether we have access to that resource. As a result, the relevant server indicates that we have authorization. We reach the information we want to access as a result that returned by the <strong>Resource Server</strong>.</li>
+</ul>
+
+<blockquote>
+  <p>The <strong>Resource Owner</strong>, <strong>Client</strong>, <strong>Authorization Server</strong>, and <strong>Resource Server</strong> are defined as Roles in OAuth 2.0 protocol.</p>
+</blockquote>
+
+<ul>
+  <li>OAuth 2.0 offers different types of <strong>Authorization Flows</strong> according to different usage conditions and these flows are named as follows.
+    <ul>
+      <li><strong>Authorization Code Flow</strong></li>
+      <li><strong>Implicit Flow</strong></li>
+      <li><strong>Resource Owner Password Credential Flow</strong></li>
+      <li><strong>Client Credential Flow</strong></li>
+    </ul>
+  </li>
+</ul>
+
+<blockquote>
+  <p>Authorization Code Flow is used in <strong>Server Side</strong> applications and Implicit Flow is used in <strong>Browser Based (SPA’s)</strong> applications.</p>
+</blockquote>
+
+<p>In these flows, although the basic logic is the same (authorization, token exchange, etc.), the number of steps and methods applied are different. As an example, let’s examine the frequently used <strong>Authorization Code Flow</strong> together with the related endpoints.</p>
+
+<h3 id="example-oauth-20---authorization-code-flow">Example: OAuth 2.0 - Authorization Code Flow</h3>
+
+<p>We can examine this flow in 4 steps:</p>
+
+<p><strong>1-) Authorization Request</strong></p>
+
+<p><img src="/assets/images/oauth-oidc-article/authorization-request.png" alt="Authorization Request" /></p>
+
+<ul>
+  <li>
+    <p>If we examine the related request, we can see that we passed a query parameter named <strong>“client_id”</strong>. This “client_id” represents our application defined within the OAuth 2.0 protocol. In other word, it’s a value that identifies the relevant application. The <strong>“scope”</strong> parameter specifies the scope of the relevant authorization. In other words, the user is only allowed to see the relevant information in the <code class="language-plaintext highlighter-rouge">resource</code> and <code class="language-plaintext highlighter-rouge">profile</code> scope above. User can’t access any other part of the application (e.g. delete contact) by using the generated token.</p>
+  </li>
+  <li>
+    <p>“Redirect_uri” represents the URL where the application we are using will get and use the relevant token.</p>
+  </li>
+  <li>
+    <p>The most important parameter here, the <strong>“response_type”</strong> parameter, shows which flow the request will be made with. (<strong>“code”</strong> for Authorization Code Flow)</p>
+  </li>
+</ul>
+
+<p><strong>2-) Authorization Response</strong></p>
+
+<p>After the <strong>Authorization Server</strong> ensure that the relevant request is valid and in the correct format as well, it sends a GET request with the <strong>Authorization Code</strong> to the relevant callback url (redirect_uri) specified in the request.</p>
+
+<p><img src="/assets/images/oauth-oidc-article/authorization-response.jpg" alt="Authorization Response" /></p>
+
+<p><strong>3-) Token Request</strong></p>
+
+<p>After obtaining the <strong>Authorization Code</strong>, a token request is made by using the relevant Authorization Code to obtain a <strong>Access Token</strong>. (Token exchange =&gt; Authorization Code ↔ Access Token)</p>
+
+<p><img src="/assets/images/oauth-oidc-article/token-request.png" alt="Token Request" /></p>
+
+<ul>
+  <li>As can be seen in this request, <strong>Authorization Code</strong> is specified as the <code class="language-plaintext highlighter-rouge">grant_type</code> and if this request is successful Authorization Server redirects us to the route specified in the “redirect_uri” parameter.</li>
+</ul>
+
+<p><strong>4-) Token Response</strong></p>
+
+<p>If the “Token Request” we made in the third step is successful, a similar response returns as below and can be used by the <strong>Client</strong> (the application we want to use).</p>
+
+<p><img src="/assets/images/oauth-oidc-article/token-response.png" alt="Token Response" /></p>
+
+<ul>
+  <li>
+    <p>Now, with this “access_token” the user can access its own data from <strong>Resource Server</strong> through the <strong>Client</strong>.</p>
+  </li>
+  <li>
+    <p>Here, if the “refresh_token” is also returned as a result of the request, when the “access_token” expires, a request can be made to renew the related “access_token” with this token.</p>
+  </li>
+</ul>
+
+<h2 id="oidc-openid-connect-structure">OIDC (OpenID Connect) Structure</h2>
+
+<p><img src="/assets/images/oauth-oidc-article/oidc.png" alt="OIDC" /></p>
+
+<blockquote>
+  <p>Simple <strong>identity layer</strong> on top of the OAuth 2.0 protocol.</p>
+</blockquote>
+
+<p>OpenID Connect can be thought of as an <strong>identity layer</strong> added on top of the OAuth 2.0 protocol to enable the OAuth 2.0 protocol to be used for <strong>Authentication</strong>.</p>
+
+<p>OpenID Connect contains a meta-data document (<strong>.well-known/openid-configuration</strong>) that defines the information required to login through an application. (Which urls should be used, which scopes it contains, etc.)</p>
+
+<blockquote>
+  <p>If you want to view the relevant metadata document as an example, you can access the Microsoft’s OIDC metadata document by navigating to <a href="https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration">https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration</a>.</p>
+</blockquote>
+
+<p>As in OAuth 2.0, transactions are performed using flows in OIDC. As an example, let’s examine the endpoints of <strong>Authorization Code Flow</strong> for OIDC as in OAuth 2.0.</p>
+
+<h3 id="example-oauth-20---authorization-code-flow-1">Example: OAuth 2.0 - Authorization Code Flow</h3>
+
+<p>We can examine this flow in 6 steps:</p>
+
+<p><strong>1-) Authentication Request</strong></p>
+
+<p><img src="/assets/images/oauth-oidc-article/authentication-request.png" alt="Authentication Request" /></p>
+
+<ul>
+  <li>If we examine the related endpoint, we can see that a value called <strong>openid</strong> is passed in the scope section. We can actually think of this as the equivalent of the identity layer concept we used when defining OIDC. With this scope added to the OAuth 2.0 protocol, Authorization Server now handles the relevant request within the scope of OIDC.</li>
+</ul>
+
+<p><strong>2-) Authentication Response</strong></p>
+
+<p><img src="/assets/images/oauth-oidc-article/authentication-response.jpg" alt="Authentication Response" /></p>
+
+<ul>
+  <li>Here, as in OAuth 2.0, a <strong>GET</strong> request is sent to the callback-url (redirect-uri) with the <code class="language-plaintext highlighter-rouge">Authorization Code</code>. In this way, the Client becomes aware of the relevant authorization code.</li>
+</ul>
+
+<p><strong>3-) Token Request</strong></p>
+
+<p><img src="/assets/images/oauth-oidc-article/token-request-2.png" alt="Token Request" /></p>
+
+<ul>
+  <li>Then, the relevant Client requests a token from the Authorization Server with the “authorization_code” it has obtained. (Token exchange =&gt; Authorization Code ↔ Access Token)</li>
+</ul>
+
+<p><strong>4-) Token Response</strong></p>
+
+<p><img src="/assets/images/oauth-oidc-article/token-response-2.png" alt="Token Response" /></p>
+
+<p>If we examine the response we can see the “id_token” section.</p>
+
+<ul>
+  <li><strong>ID_Token</strong>: It can be thought of as an identity card. Contains information about the end user. It is in JWT format. It can be thought of as the add-on that OIDC brings to OAuth 2.0. In this way, the Authentication process can happen.</li>
+</ul>
+
+<p><img src="/assets/images/oauth-oidc-article/id-token.jpg" alt="ID_Token" /></p>
+
+<p><strong>5-) UserInfo Request - Obtaining End User’s Information</strong></p>
+
+<p><img src="/assets/images/oauth-oidc-article/user-info.jpg" alt="UserInfo Request" /></p>
+
+<ul>
+  <li>The UserInfo endpoint returns information about the logged in user (name, surname, etc.). When the client needs the information of the relevant user, he can obtain the necessary information by using this endpoint. (Note that the relevant user is now authenticated and a request is made to the endpoint using the Bearer Authorization.)</li>
+</ul>
+
+<p><strong>6-) UserInfo Response</strong></p>
+
+<p><img src="/assets/images/oauth-oidc-article/user-info-response.png" alt="UserInfo Response" /></p>
+
+<ul>
+  <li>
+    <p>If the request that we made in the previous step is successful, the user’s information receives.</p>
+  </li>
+  <li>
+    <p>As another method, the user’s relevant information can be accessed by decoding the previously generated “Id_Token” value.</p>
+  </li>
+</ul>
+
+<hr />
+
+<p>Thanks for reading this article, I hope you’ve enjoyed it. See you in the next article…</p>
+
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/oauth2/authorization/authentication/identity/2022/06/10/what-are-oauth-and-oidc-step-by-step-authorization-code-flow-with-examples.html';
+      this.page.identifier = 'https://engincanv.github.io/oauth2/authorization/authentication/identity/2022/06/10/what-are-oauth-and-oidc-step-by-step-authorization-code-flow-with-examples.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

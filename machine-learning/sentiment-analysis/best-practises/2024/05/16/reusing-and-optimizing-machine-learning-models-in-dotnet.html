@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>Reusing and Optimizing Machine Learning Models in .NET</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Reusing and Optimizing Machine Learning Models in .NET | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Reusing and Optimizing Machine Learning Models in .NET" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In my previous article, I showed you how to apply sentiment analysis in a .NET Application (an ABP-based application) within a practical and simple example. In the example, we created a spam detection service and tried to detect spam content whenever a new comment has been added or an existing comment has been updated." />
+<meta property="og:description" content="In my previous article, I showed you how to apply sentiment analysis in a .NET Application (an ABP-based application) within a practical and simple example. In the example, we created a spam detection service and tried to detect spam content whenever a new comment has been added or an existing comment has been updated." />
+<link rel="canonical" href="https://engincanv.github.io/machine-learning/sentiment-analysis/best-practises/2024/05/16/reusing-and-optimizing-machine-learning-models-in-dotnet.html" />
+<meta property="og:url" content="https://engincanv.github.io/machine-learning/sentiment-analysis/best-practises/2024/05/16/reusing-and-optimizing-machine-learning-models-in-dotnet.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/ml/sentiment-analysis.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2024-05-16T21:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/ml/sentiment-analysis.png" />
+<meta property="twitter:title" content="Reusing and Optimizing Machine Learning Models in .NET" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2024-05-16T21:00:00+00:00","datePublished":"2024-05-16T21:00:00+00:00","description":"In my previous article, I showed you how to apply sentiment analysis in a .NET Application (an ABP-based application) within a practical and simple example. In the example, we created a spam detection service and tried to detect spam content whenever a new comment has been added or an existing comment has been updated.","headline":"Reusing and Optimizing Machine Learning Models in .NET","image":"https://engincanv.github.io/assets/images/ml/sentiment-analysis.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/machine-learning/sentiment-analysis/best-practises/2024/05/16/reusing-and-optimizing-machine-learning-models-in-dotnet.html"},"url":"https://engincanv.github.io/machine-learning/sentiment-analysis/best-practises/2024/05/16/reusing-and-optimizing-machine-learning-models-in-dotnet.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/machine-learning/sentiment-analysis/best-practises/2024/05/16/reusing-and-optimizing-machine-learning-models-in-dotnet.html">
+    <h2 class="post-title">Reusing and Optimizing Machine Learning Models in .NET</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>May 16, 2024</div><ul class="post-categories"><li>Machine-Learning</li><li>Sentiment-Analysis</li><li>Best-Practises</li></ul></div>
+  <div class="post">
+    <p>In my <a href="https://community.abp.io/posts/sentiment-analysis-within-abpbased-application-lbsfkoxq">previous article</a>, I showed you how to apply sentiment analysis in a .NET Application (an ABP-based application) within a practical and simple example. In the example, we created a <strong>spam detection service</strong> and tried to detect spam content whenever a new comment has been added or an existing comment has been updated.</p>
+
+<p>Here is the full code of the <code class="language-plaintext highlighter-rouge">SpamDetector</code> service for a quick recap:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">async</span> <span class="n">Task</span> <span class="nf">CheckAsync</span><span class="p">(</span><span class="kt">string</span> <span class="n">text</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="kt">var</span> <span class="n">dataPath</span> <span class="p">=</span> <span class="n">Path</span><span class="p">.</span><span class="nf">Combine</span><span class="p">(</span><span class="n">Environment</span><span class="p">.</span><span class="n">CurrentDirectory</span><span class="p">,</span> <span class="s">"ML"</span><span class="p">,</span> <span class="s">"Data"</span><span class="p">,</span> <span class="s">"spam_data.csv"</span><span class="p">);</span>
+
+    <span class="kt">var</span> <span class="n">mlContext</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">MLContext</span><span class="p">();</span>
+
+    <span class="c1">//Step 1: Load Data 👇</span>
+    <span class="n">IDataView</span> <span class="n">dataView</span> <span class="p">=</span> <span class="n">mlContext</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">LoadFromTextFile</span><span class="p">&lt;</span><span class="n">SentimentAnalyzeInput</span><span class="p">&gt;(</span><span class="n">dataPath</span><span class="p">,</span> <span class="n">hasHeader</span><span class="p">:</span> <span class="k">true</span><span class="p">,</span> <span class="n">separatorChar</span><span class="p">:</span> <span class="sc">','</span><span class="p">);</span>
+
+    <span class="c1">//Step 2: Split data to train-test data 👇</span>
+    <span class="n">DataOperationsCatalog</span><span class="p">.</span><span class="n">TrainTestData</span> <span class="n">trainTestSplit</span> <span class="p">=</span> <span class="n">mlContext</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="nf">TrainTestSplit</span><span class="p">(</span><span class="n">dataView</span><span class="p">,</span> <span class="n">testFraction</span><span class="p">:</span> <span class="m">0.2</span><span class="p">);</span>
+    <span class="n">IDataView</span> <span class="n">trainingData</span> <span class="p">=</span> <span class="n">trainTestSplit</span><span class="p">.</span><span class="n">TrainSet</span><span class="p">;</span> <span class="c1">//80% of the data.</span>
+    <span class="n">IDataView</span> <span class="n">testData</span> <span class="p">=</span> <span class="n">trainTestSplit</span><span class="p">.</span><span class="n">TestSet</span><span class="p">;</span> <span class="c1">//20% of the data.</span>
+
+    <span class="c1">//Step 3: Common data process configuration with pipeline data transformations + choose and set the training algorithm 👇</span>
+    <span class="kt">var</span> <span class="n">estimator</span> <span class="p">=</span> <span class="n">mlContext</span><span class="p">.</span><span class="n">Transforms</span><span class="p">.</span><span class="n">Text</span><span class="p">.</span><span class="nf">FeaturizeText</span><span class="p">(</span><span class="n">outputColumnName</span><span class="p">:</span> <span class="s">"Features"</span><span class="p">,</span> <span class="n">inputColumnName</span><span class="p">:</span> <span class="k">nameof</span><span class="p">(</span><span class="n">SentimentAnalyzeInput</span><span class="p">.</span><span class="n">Message</span><span class="p">))</span>
+        <span class="p">.</span><span class="nf">Append</span><span class="p">(</span><span class="n">mlContext</span><span class="p">.</span><span class="n">BinaryClassification</span><span class="p">.</span><span class="n">Trainers</span><span class="p">.</span><span class="nf">SdcaLogisticRegression</span><span class="p">(</span><span class="n">labelColumnName</span><span class="p">:</span> <span class="s">"Label"</span><span class="p">,</span> <span class="n">featureColumnName</span><span class="p">:</span> <span class="s">"Features"</span><span class="p">));</span>
+
+    <span class="c1">//Step 4: Train the model 👇</span>
+    <span class="n">ITransformer</span> <span class="n">model</span> <span class="p">=</span> <span class="n">estimator</span><span class="p">.</span><span class="nf">Fit</span><span class="p">(</span><span class="n">trainingData</span><span class="p">);</span>
+
+    <span class="c1">//Step 5: Predict 👇</span>
+    <span class="kt">var</span> <span class="n">sentimentAnalyzeInput</span> <span class="p">=</span> <span class="k">new</span> <span class="n">SentimentAnalyzeInput</span>
+    <span class="p">{</span>
+        <span class="n">Message</span> <span class="p">=</span> <span class="n">text</span>
+    <span class="p">};</span>
+
+    <span class="kt">var</span> <span class="n">predictionEngine</span> <span class="p">=</span> <span class="n">mlContext</span><span class="p">.</span><span class="n">Model</span><span class="p">.</span><span class="n">CreatePredictionEngine</span><span class="p">&lt;</span><span class="n">SentimentAnalyzeInput</span><span class="p">,</span> <span class="n">SentimentAnalyzeResult</span><span class="p">&gt;(</span><span class="n">model</span><span class="p">);</span>
+    <span class="kt">var</span> <span class="n">result</span> <span class="p">=</span> <span class="n">predictionEngine</span><span class="p">.</span><span class="nf">Predict</span><span class="p">(</span><span class="n">sentimentAnalyzeInput</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nf">IsSpam</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
+    <span class="p">{</span>
+        <span class="k">throw</span> <span class="k">new</span> <span class="nf">UserFriendlyException</span><span class="p">(</span><span class="s">"Spam detected! Please update the message!"</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">private</span> <span class="k">static</span> <span class="kt">bool</span> <span class="nf">IsSpam</span><span class="p">(</span><span class="n">SentimentAnalyzeResult</span> <span class="n">result</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="c1">//1 -&gt; spam / 0 -&gt; ham (for 'Prediction' column)</span>
+    <span class="k">return</span> <span class="n">result</span> <span class="k">is</span> <span class="p">{</span> <span class="n">Prediction</span><span class="p">:</span> <span class="k">true</span><span class="p">,</span> <span class="n">Probability</span><span class="p">:</span> <span class="p">&gt;=</span> <span class="m">0.5f</span> <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Here, we have done the following things:</p>
+
+<ol>
+  <li><strong>Loaded the data.</strong></li>
+  <li><strong>Split the data as training and testing datasets.</strong> (So, we can evaluate our model’s accuracy later on)</li>
+  <li><strong>Made data transformations, converted the text-based data into numeric vectors, and then chose a training algorithm</strong> (<em>Binary Classification</em> with <em>SdcaLogicticRegression</em> algorithm)</li>
+  <li><strong>Trained the model.</strong></li>
+  <li><strong>Predicted a result with the sample data.</strong></li>
+</ol>
+
+<p>These steps are pretty common flows to build up a machine learning model and consume in applications. But, if you look closely at this flow and the spam detection service, you will notice, that each time we are loading the data, splitting the data as training and testing datasets, making data transformations and binary classification, training the model, and predicting.</p>
+
+<p>We can simplify this flow, reuse, and optimize our trained machine learning model. Let’s investigate how we can do this, in the next section.</p>
+
+<h2 id="how-to-reuse-trained-machine-learning-models">How to reuse trained machine learning models?</h2>
+
+<p>Once the model is trained and evaluated, we can save the trained model and use it directly for further use. In this way, you don’t have to retrain the model every time when you want to make predictions. Here is how you can save your trained model by using the <a href="https://dotnet.microsoft.com/en-us/apps/machinelearning-ai/ml-dotnet">ML.NET Framework</a>:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="c1">//👇 Save/persist the trained model to a .ZIP file. 👇</span>
+    <span class="kt">var</span> <span class="n">modelPath</span> <span class="p">=</span> <span class="n">Path</span><span class="p">.</span><span class="nf">Combine</span><span class="p">(</span><span class="n">Environment</span><span class="p">.</span><span class="n">CurrentDirectory</span><span class="p">,</span> <span class="s">"ML"</span><span class="p">,</span> <span class="s">"Data"</span><span class="p">,</span> <span class="s">"spam_data_model.zip"</span><span class="p">);</span>
+
+    <span class="n">mlContext</span><span class="p">.</span><span class="n">Model</span><span class="p">.</span><span class="nf">Save</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">trainingData</span><span class="p">.</span><span class="n">Schema</span><span class="p">,</span> <span class="n">modelPath</span><span class="p">);</span>
+</code></pre></div></div>
+
+<ul>
+  <li>This code snippet uses the <code class="language-plaintext highlighter-rouge">Save</code> method of the <strong>MLContext.Model</strong> property. This method is used to save the trained model into the specified zip file path.</li>
+  <li><code class="language-plaintext highlighter-rouge">trainingData.Schema</code> provides the schema of the data the model was trained on, ensuring compatibility when loading the model for predictions.</li>
+</ul>
+
+<p>You need to add the code above between the train and predict steps, so the final code should be as follows:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">async</span> <span class="n">Task</span> <span class="nf">CheckAsync</span><span class="p">(</span><span class="kt">string</span> <span class="n">text</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="kt">var</span> <span class="n">dataPath</span> <span class="p">=</span> <span class="n">Path</span><span class="p">.</span><span class="nf">Combine</span><span class="p">(</span><span class="n">Environment</span><span class="p">.</span><span class="n">CurrentDirectory</span><span class="p">,</span> <span class="s">"ML"</span><span class="p">,</span> <span class="s">"Data"</span><span class="p">,</span> <span class="s">"spam_data.csv"</span><span class="p">);</span>
+
+    <span class="kt">var</span> <span class="n">mlContext</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">MLContext</span><span class="p">();</span>
+
+    <span class="c1">//Step 1: Load Data 👇</span>
+    <span class="n">IDataView</span> <span class="n">dataView</span> <span class="p">=</span> <span class="n">mlContext</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">LoadFromTextFile</span><span class="p">&lt;</span><span class="n">SentimentAnalyzeInput</span><span class="p">&gt;(</span><span class="n">dataPath</span><span class="p">,</span> <span class="n">hasHeader</span><span class="p">:</span> <span class="k">true</span><span class="p">,</span> <span class="n">separatorChar</span><span class="p">:</span> <span class="sc">','</span><span class="p">);</span>
+
+    <span class="c1">//Step 2: Split data to train-test data 👇</span>
+    <span class="n">DataOperationsCatalog</span><span class="p">.</span><span class="n">TrainTestData</span> <span class="n">trainTestSplit</span> <span class="p">=</span> <span class="n">mlContext</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="nf">TrainTestSplit</span><span class="p">(</span><span class="n">dataView</span><span class="p">,</span> <span class="n">testFraction</span><span class="p">:</span> <span class="m">0.2</span><span class="p">);</span>
+    <span class="n">IDataView</span> <span class="n">trainingData</span> <span class="p">=</span> <span class="n">trainTestSplit</span><span class="p">.</span><span class="n">TrainSet</span><span class="p">;</span> <span class="c1">//80% of the data.</span>
+    <span class="n">IDataView</span> <span class="n">testData</span> <span class="p">=</span> <span class="n">trainTestSplit</span><span class="p">.</span><span class="n">TestSet</span><span class="p">;</span> <span class="c1">//20% of the data.</span>
+
+    <span class="c1">//Step 3: Common data process configuration with pipeline data transformations + choose and set the training algorithm 👇</span>
+    <span class="kt">var</span> <span class="n">estimator</span> <span class="p">=</span> <span class="n">mlContext</span><span class="p">.</span><span class="n">Transforms</span><span class="p">.</span><span class="n">Text</span><span class="p">.</span><span class="nf">FeaturizeText</span><span class="p">(</span><span class="n">outputColumnName</span><span class="p">:</span> <span class="s">"Features"</span><span class="p">,</span> <span class="n">inputColumnName</span><span class="p">:</span> <span class="k">nameof</span><span class="p">(</span><span class="n">SentimentAnalyzeInput</span><span class="p">.</span><span class="n">Message</span><span class="p">))</span>
+        <span class="p">.</span><span class="nf">Append</span><span class="p">(</span><span class="n">mlContext</span><span class="p">.</span><span class="n">BinaryClassification</span><span class="p">.</span><span class="n">Trainers</span><span class="p">.</span><span class="nf">SdcaLogisticRegression</span><span class="p">(</span><span class="n">labelColumnName</span><span class="p">:</span> <span class="s">"Label"</span><span class="p">,</span> <span class="n">featureColumnName</span><span class="p">:</span> <span class="s">"Features"</span><span class="p">));</span>
+
+    <span class="c1">//Step 4: Train the model 👇</span>
+    <span class="n">ITransformer</span> <span class="n">model</span> <span class="p">=</span> <span class="n">estimator</span><span class="p">.</span><span class="nf">Fit</span><span class="p">(</span><span class="n">trainingData</span><span class="p">);</span>
+
+    <span class="c1">//👇 Save/persist the trained model to a .ZIP file. 👇</span>
+    <span class="kt">var</span> <span class="n">modelPath</span> <span class="p">=</span> <span class="n">Path</span><span class="p">.</span><span class="nf">Combine</span><span class="p">(</span><span class="n">Environment</span><span class="p">.</span><span class="n">CurrentDirectory</span><span class="p">,</span> <span class="s">"ML"</span><span class="p">,</span> <span class="s">"Data"</span><span class="p">,</span> <span class="s">"spam_data_model.zip"</span><span class="p">);</span>
+
+    <span class="n">mlContext</span><span class="p">.</span><span class="n">Model</span><span class="p">.</span><span class="nf">Save</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">trainingData</span><span class="p">.</span><span class="n">Schema</span><span class="p">,</span> <span class="n">modelPath</span><span class="p">);</span>
+
+    <span class="c1">//Step 5: Predict 👇</span>
+    <span class="kt">var</span> <span class="n">sentimentAnalyzeInput</span> <span class="p">=</span> <span class="k">new</span> <span class="n">SentimentAnalyzeInput</span>
+    <span class="p">{</span>
+        <span class="n">Message</span> <span class="p">=</span> <span class="n">text</span>
+    <span class="p">};</span>
+
+    <span class="kt">var</span> <span class="n">predictionEngine</span> <span class="p">=</span> <span class="n">mlContext</span><span class="p">.</span><span class="n">Model</span><span class="p">.</span><span class="n">CreatePredictionEngine</span><span class="p">&lt;</span><span class="n">SentimentAnalyzeInput</span><span class="p">,</span> <span class="n">SentimentAnalyzeResult</span><span class="p">&gt;(</span><span class="n">model</span><span class="p">);</span>
+    <span class="kt">var</span> <span class="n">result</span> <span class="p">=</span> <span class="n">predictionEngine</span><span class="p">.</span><span class="nf">Predict</span><span class="p">(</span><span class="n">sentimentAnalyzeInput</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nf">IsSpam</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
+    <span class="p">{</span>
+        <span class="k">throw</span> <span class="k">new</span> <span class="nf">UserFriendlyException</span><span class="p">(</span><span class="s">"Spam detected! Please update the message!"</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p>When our <code class="language-plaintext highlighter-rouge">SpamDetector</code> service is executed once, then the model will be trained and saved into a .ZIP file. After saving the model, you can load it to make predictions on new data (input). This is especially useful for deploying the model and using it in a production environment, it’s more efficient and reusable.</p>
+</blockquote>
+
+<p>Before loading the data from the ZIP file, we can make a check to see if the file exists or not and if it exists, then we can load the data by using the <code class="language-plaintext highlighter-rouge">Load</code> method of the <strong>MLContext.Model</strong> property as follows:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code>        <span class="c1">//👇 Load the model from the .ZIP file 👇</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">File</span><span class="p">.</span><span class="nf">Exists</span><span class="p">(</span><span class="n">modelPath</span><span class="p">))</span>
+        <span class="p">{</span>
+            <span class="n">model</span> <span class="p">=</span> <span class="n">mlContext</span><span class="p">.</span><span class="n">Model</span><span class="p">.</span><span class="nf">Load</span><span class="p">(</span><span class="n">modelPath</span><span class="p">,</span> <span class="k">out</span> <span class="n">DataViewSchema</span> <span class="n">inputSchema</span><span class="p">);</span>
+        <span class="p">}</span>
+</code></pre></div></div>
+
+<p>Here is the final version of our <code class="language-plaintext highlighter-rouge">SpamDetector</code> service:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">async</span> <span class="n">Task</span> <span class="nf">CheckAsync</span><span class="p">(</span><span class="kt">string</span> <span class="n">text</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="kt">var</span> <span class="n">mlContext</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">MLContext</span><span class="p">();</span>
+
+    <span class="kt">var</span> <span class="n">modelPath</span> <span class="p">=</span> <span class="n">Path</span><span class="p">.</span><span class="nf">Combine</span><span class="p">(</span><span class="n">Environment</span><span class="p">.</span><span class="n">CurrentDirectory</span><span class="p">,</span> <span class="s">"ML"</span><span class="p">,</span> <span class="s">"Data"</span><span class="p">,</span> <span class="s">"spam_data_model.zip"</span><span class="p">);</span>
+    <span class="n">ITransformer</span> <span class="n">model</span><span class="p">;</span>
+
+    <span class="c1">//👇 Load the model from the .ZIP file, if the trained data is already saved into the ZIP file. 👇</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">File</span><span class="p">.</span><span class="nf">Exists</span><span class="p">(</span><span class="n">modelPath</span><span class="p">))</span>
+    <span class="p">{</span>
+        <span class="n">model</span> <span class="p">=</span> <span class="n">mlContext</span><span class="p">.</span><span class="n">Model</span><span class="p">.</span><span class="nf">Load</span><span class="p">(</span><span class="n">modelPath</span><span class="p">,</span> <span class="k">out</span> <span class="n">DataViewSchema</span> <span class="n">inputSchema</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="k">else</span>
+    <span class="p">{</span>
+        <span class="kt">var</span> <span class="n">dataPath</span> <span class="p">=</span> <span class="n">Path</span><span class="p">.</span><span class="nf">Combine</span><span class="p">(</span><span class="n">Environment</span><span class="p">.</span><span class="n">CurrentDirectory</span><span class="p">,</span> <span class="s">"ML"</span><span class="p">,</span> <span class="s">"Data"</span><span class="p">,</span> <span class="s">"spam_data.csv"</span><span class="p">);</span>
+
+        <span class="c1">//* Load Data 👇</span>
+        <span class="n">IDataView</span> <span class="n">dataView</span> <span class="p">=</span> <span class="n">mlContext</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="n">LoadFromTextFile</span><span class="p">&lt;</span><span class="n">SentimentAnalyzeInput</span><span class="p">&gt;(</span><span class="n">dataPath</span><span class="p">,</span> <span class="n">hasHeader</span><span class="p">:</span> <span class="k">true</span><span class="p">,</span> <span class="n">separatorChar</span><span class="p">:</span> <span class="sc">','</span><span class="p">);</span>
+
+        <span class="c1">//* Split data to train-test data 👇</span>
+        <span class="n">DataOperationsCatalog</span><span class="p">.</span><span class="n">TrainTestData</span> <span class="n">trainTestSplit</span> <span class="p">=</span> <span class="n">mlContext</span><span class="p">.</span><span class="n">Data</span><span class="p">.</span><span class="nf">TrainTestSplit</span><span class="p">(</span><span class="n">dataView</span><span class="p">,</span> <span class="n">testFraction</span><span class="p">:</span> <span class="m">0.2</span><span class="p">);</span>
+        <span class="n">IDataView</span> <span class="n">trainingData</span> <span class="p">=</span> <span class="n">trainTestSplit</span><span class="p">.</span><span class="n">TrainSet</span><span class="p">;</span> <span class="c1">//80% of the data.</span>
+        <span class="n">IDataView</span> <span class="n">testData</span> <span class="p">=</span> <span class="n">trainTestSplit</span><span class="p">.</span><span class="n">TestSet</span><span class="p">;</span> <span class="c1">//20% of the data.</span>
+
+        <span class="c1">//* Common data process configuration with pipeline data transformations + choose and set the training algorithm 👇</span>
+        <span class="kt">var</span> <span class="n">estimator</span> <span class="p">=</span> <span class="n">mlContext</span><span class="p">.</span><span class="n">Transforms</span><span class="p">.</span><span class="n">Text</span><span class="p">.</span><span class="nf">FeaturizeText</span><span class="p">(</span><span class="n">outputColumnName</span><span class="p">:</span> <span class="s">"Features"</span><span class="p">,</span> <span class="n">inputColumnName</span><span class="p">:</span> <span class="k">nameof</span><span class="p">(</span><span class="n">SentimentAnalyzeInput</span><span class="p">.</span><span class="n">Message</span><span class="p">))</span>
+            <span class="p">.</span><span class="nf">Append</span><span class="p">(</span><span class="n">mlContext</span><span class="p">.</span><span class="n">BinaryClassification</span><span class="p">.</span><span class="n">Trainers</span><span class="p">.</span><span class="nf">SdcaLogisticRegression</span><span class="p">(</span><span class="n">labelColumnName</span><span class="p">:</span> <span class="s">"Label"</span><span class="p">,</span> <span class="n">featureColumnName</span><span class="p">:</span> <span class="s">"Features"</span><span class="p">));</span>
+
+        <span class="c1">//* Train the model 👇</span>
+        <span class="n">model</span> <span class="p">=</span> <span class="n">estimator</span><span class="p">.</span><span class="nf">Fit</span><span class="p">(</span><span class="n">trainingData</span><span class="p">);</span>
+
+        <span class="c1">//* Save/persist the trained model to a .ZIP file. 👇</span>
+        <span class="n">mlContext</span><span class="p">.</span><span class="n">Model</span><span class="p">.</span><span class="nf">Save</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">trainingData</span><span class="p">.</span><span class="n">Schema</span><span class="p">,</span> <span class="n">modelPath</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="c1">//* Predict 👇</span>
+    <span class="kt">var</span> <span class="n">sentimentAnalyzeInput</span> <span class="p">=</span> <span class="k">new</span> <span class="n">SentimentAnalyzeInput</span>
+    <span class="p">{</span>
+        <span class="n">Message</span> <span class="p">=</span> <span class="n">text</span>
+    <span class="p">};</span>
+
+    <span class="kt">var</span> <span class="n">predictionEngine</span> <span class="p">=</span> <span class="n">mlContext</span><span class="p">.</span><span class="n">Model</span><span class="p">.</span><span class="n">CreatePredictionEngine</span><span class="p">&lt;</span><span class="n">SentimentAnalyzeInput</span><span class="p">,</span> <span class="n">SentimentAnalyzeResult</span><span class="p">&gt;(</span><span class="n">model</span><span class="p">);</span>
+    <span class="kt">var</span> <span class="n">result</span> <span class="p">=</span> <span class="n">predictionEngine</span><span class="p">.</span><span class="nf">Predict</span><span class="p">(</span><span class="n">sentimentAnalyzeInput</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nf">IsSpam</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
+    <span class="p">{</span>
+        <span class="k">throw</span> <span class="k">new</span> <span class="nf">UserFriendlyException</span><span class="p">(</span><span class="s">"Spam detected! Please update the message!"</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>First, check if the model is already trained once and saved into the specified .zip file and if it is, then directly load the trained model and make predictions.</li>
+  <li>Otherwise, it means that the model has not been trained and saved before, and we can train the model and then save it into a ZIP file and reuse it for further use.</li>
+</ul>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>In this article, I showed you how to reuse the trained machine learning models. It’s essential to save the trained model for future use and a must for the production-ready code.</p>
+
+<p>You can get the full source code of today’s example from <a href="https://github.com/EngincanV/SentimentAnalysisDemo/pull/1">here</a> and also read my previous article at <a href="https://community.abp.io/posts/sentiment-analysis-within-abpbased-application-lbsfkoxq">https://community.abp.io/posts/sentiment-analysis-within-abpbased-application-lbsfkoxq</a>.</p>
+
+<p>Thanks for reading and see you at the next one :)</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/machine-learning/sentiment-analysis/best-practises/2024/05/16/reusing-and-optimizing-machine-learning-models-in-dotnet.html';
+      this.page.identifier = 'https://engincanv.github.io/machine-learning/sentiment-analysis/best-practises/2024/05/16/reusing-and-optimizing-machine-learning-models-in-dotnet.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

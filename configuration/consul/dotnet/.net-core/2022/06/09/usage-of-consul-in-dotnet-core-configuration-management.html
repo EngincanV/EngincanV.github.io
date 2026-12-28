@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>Usage of Consul in .NET Core - Configuration Management</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Usage of Consul in .NET Core - Configuration Management | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Usage of Consul in .NET Core - Configuration Management" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this article, I would like to talk about the Consul tool, which enables us to change/manage our settings on the .NET Core side from a central point, via the UI. Firstly, let’s start by talking about what Consul is and what advantages does it provide for us." />
+<meta property="og:description" content="In this article, I would like to talk about the Consul tool, which enables us to change/manage our settings on the .NET Core side from a central point, via the UI. Firstly, let’s start by talking about what Consul is and what advantages does it provide for us." />
+<link rel="canonical" href="https://engincanv.github.io/configuration/consul/dotnet/.net-core/2022/06/09/usage-of-consul-in-dotnet-core-configuration-management.html" />
+<meta property="og:url" content="https://engincanv.github.io/configuration/consul/dotnet/.net-core/2022/06/09/usage-of-consul-in-dotnet-core-configuration-management.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/consul-article/consul.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2022-06-09T21:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/consul-article/consul.png" />
+<meta property="twitter:title" content="Usage of Consul in .NET Core - Configuration Management" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2022-06-09T21:00:00+00:00","datePublished":"2022-06-09T21:00:00+00:00","description":"In this article, I would like to talk about the Consul tool, which enables us to change/manage our settings on the .NET Core side from a central point, via the UI. Firstly, let’s start by talking about what Consul is and what advantages does it provide for us.","headline":"Usage of Consul in .NET Core - Configuration Management","image":"https://engincanv.github.io/assets/images/consul-article/consul.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/configuration/consul/dotnet/.net-core/2022/06/09/usage-of-consul-in-dotnet-core-configuration-management.html"},"url":"https://engincanv.github.io/configuration/consul/dotnet/.net-core/2022/06/09/usage-of-consul-in-dotnet-core-configuration-management.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/configuration/consul/dotnet/.net-core/2022/06/09/usage-of-consul-in-dotnet-core-configuration-management.html">
+    <h2 class="post-title">Usage of Consul in .NET Core - Configuration Management</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Jun 9, 2022</div><ul class="post-categories"><li>Configuration</li><li>Consul</li><li>Dotnet</li><li>.NET-Core</li></ul></div>
+  <div class="post">
+    <p>In this article, I would like to talk about the <strong>Consul</strong> tool, which enables us to change/manage our settings on the .NET Core side from a central point, via the UI. Firstly, let’s start by talking about what <strong>Consul</strong> is and what advantages does it provide for us.</p>
+
+<p><img src="/assets/images/consul-article/consul.png" alt="Consul" /></p>
+
+<h2 id="what-is-consul">What is Consul?</h2>
+
+<p>Before talking about what <strong>Consul</strong> is and the advantages/conveniences it provides for us, in an application; Let’s review the resources where we can keep our application-based settings.</p>
+
+<p>Let’s have a look at where we can store/keep application-based settings:</p>
+
+<p><strong>1-)</strong> In application settings (appsettings.json, appsettings.development.json, environment variables etc.),
+<strong>2-)</strong> In the database,
+<strong>3-)</strong> In a key-value store (Consul comes into play here)</p>
+
+<ul>
+  <li>
+    <p>Keeping our relevant data in a file like <strong>appsettings.json</strong> will not cause any performance disadvantage for us. By simply storing the relevant settings as key-values in the relevant file, we can then perform the operations on the basis of the relevant settings. However, if this is the case, we will not be able to simply manage these settings via the UI. In addition, each developer will have to commit this in the relevant setting change.</p>
+  </li>
+  <li>
+    <p>When we look at the database option, there is a loss of performance since the relevant setting will be fetched from the database each time and an action will be taken accordingly. Of course, at this point, this performance problem can be improved by using the <strong>cache mechanism</strong>, but we can say that the effort we spend will increase because if a setting is changed, the <strong>cache invalidation</strong> situation will come into play.</p>
+  </li>
+  <li>
+    <p>If we consider the option of keeping our settings in a <strong>key-value store</strong>, which is another method, we can use the pub/sub pattern to load the relevant changes in the application runtime, and in this way, we can dynamically access the relevant settings for each change without having to deal with <strong>cache invalidation</strong>.</p>
+  </li>
+</ul>
+
+<p>When we evaluate our options here, we can see that keeping our settings in the key-value store makes our work easier and allows us to provide a centralized settings management. At this point, we can use Consul as the key-value store option.</p>
+
+<blockquote>
+  <p><strong>Consul</strong> acts as a <strong>distributed key-value store</strong> for us, a choice where we can keep our application settings in a central place and use them easily within the application.</p>
+</blockquote>
+
+<h2 id="usage-of-consul-in-net-core-application">Usage of Consul in .NET Core Application</h2>
+
+<p>After talking about what Consul is and what advantages it provides for us, we can now create a simple .NET Core Web API project and move on to its use.</p>
+
+<blockquote>
+  <p>You can find the source code of the application at <a href="https://github.com/EngincanV/Asp.Net-Core-Consul-Demo">https://github.com/EngincanV/Asp.Net-Core-Consul-Demo</a>.</p>
+</blockquote>
+
+<p>Firstly, let’s run our Consul application on Docker. We can use the following command for this.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker run <span class="nt">-d</span> <span class="nt">-p</span> 8500:8500 <span class="nt">-p</span> 8600:8600/udp <span class="nt">--name</span><span class="o">=</span>my-consul consul agent <span class="nt">-server</span> <span class="nt">-ui</span> <span class="nt">-node</span><span class="o">=</span>server-1 <span class="nt">-bootstrap-expect</span><span class="o">=</span>1 <span class="nt">-client</span><span class="o">=</span>0.0.0.0
+</code></pre></div></div>
+
+<p>After running this command, if you navigate to <a href="http://localhost:8500">http://localhost:8500</a>, you should see an image similar to the photo below.</p>
+
+<p><img src="/assets/images/consul-article/consul-ui.png" alt="consul-ui" /></p>
+
+<p>Now that we are running our Consul application via Docker, we can create a simple Web API project. If you want to create it via CLI, you can create a Web API project with the following command.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dotnet new webapi <span class="nt">--name</span> Consul.Demo <span class="nt">--output</span> <span class="nb">.</span>
+</code></pre></div></div>
+
+<p>After creating our application, we need to install the Consul package on our application via Nuget. You can add the relevant package to the Web API project with the following command via the CLI.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dotnet add package Consul <span class="nt">--version</span> 1.6.10.3
+</code></pre></div></div>
+
+<p>After adding the relevant package, we now need to make the necessary configurations so that we can use the settings we defined on Consul (which we will define in the next step) in our application.</p>
+
+<p>Firstly, let’s create a folder named <strong>Extensions</strong> and add the following codes by creating a class named <strong>ServiceCollectionExtensions.cs</strong> in this folder.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">namespace</span> <span class="nn">Consul.Demo.Extensions</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <span class="nc">ServiceCollectionExtensions</span>
+    <span class="p">{</span>
+        <span class="k">public</span> <span class="k">static</span> <span class="n">IServiceCollection</span> <span class="nf">AddConsulConfig</span><span class="p">(</span><span class="k">this</span> <span class="n">IServiceCollection</span> <span class="n">services</span><span class="p">,</span> <span class="kt">string</span> <span class="n">configKey</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="k">if</span><span class="p">(</span><span class="n">services</span> <span class="p">==</span> <span class="k">null</span><span class="p">)</span>
+            <span class="p">{</span>
+                <span class="k">throw</span> <span class="k">new</span> <span class="nf">ArgumentNullException</span><span class="p">(</span><span class="k">nameof</span><span class="p">(</span><span class="n">services</span><span class="p">));</span>
+            <span class="p">}</span>
+
+            <span class="n">services</span><span class="p">.</span><span class="n">AddSingleton</span><span class="p">&lt;</span><span class="n">IConsulClient</span><span class="p">&gt;(</span><span class="n">consul</span> <span class="p">=&gt;</span> <span class="k">new</span> <span class="nf">ConsulClient</span><span class="p">(</span><span class="n">consulConfig</span> <span class="p">=&gt;</span>
+            <span class="p">{</span>
+                <span class="n">consulConfig</span><span class="p">.</span><span class="n">Address</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">Uri</span><span class="p">(</span><span class="n">configKey</span><span class="p">);</span>
+            <span class="p">}));</span>
+
+            <span class="k">return</span> <span class="n">services</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Then, <strong>Startup.cs</strong> or <strong>Program.cs</strong> (Since I created the project with .NET 6, there is no <strong>Startup.cs</strong> class and all settings are provided through this class, if you have created a .NET 6 project, you can add the following codes to this class), let’s open our file and provide the relevant configurations.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">Consul.Demo.Extensions</span><span class="p">;</span>
+
+<span class="kt">var</span> <span class="n">builder</span> <span class="p">=</span> <span class="n">WebApplication</span><span class="p">.</span><span class="nf">CreateBuilder</span><span class="p">(</span><span class="n">args</span><span class="p">);</span>
+
+<span class="kt">var</span> <span class="n">consulHost</span> <span class="p">=</span> <span class="s">"http://localhost:8500"</span><span class="p">;</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="nf">AddConsulConfig</span><span class="p">(</span><span class="n">configKey</span><span class="p">:</span> <span class="n">consulHost</span><span class="p">);</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="nf">AddControllers</span><span class="p">();</span>
+
+<span class="c1">//...</span>
+</code></pre></div></div>
+
+<p>After completing the relevant configuration, let’s create a simple provider class and write a method that returns the type of value we want according to the key value we passed to the method. For this, let’s create a folder named <strong>Helpers</strong>, add a class called <strong>ConsulKeyValueProvider</strong> and fill this class with the following codes.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">System.Text</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">System.Text.Json</span><span class="p">;</span>
+
+<span class="k">namespace</span> <span class="nn">Consul.Demo.Helpers</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <span class="nc">ConsulKeyValueProvider</span>
+    <span class="p">{</span>
+        <span class="k">public</span> <span class="k">static</span> <span class="k">async</span> <span class="n">Task</span><span class="p">&lt;</span><span class="n">T</span><span class="p">?&gt;</span> <span class="n">GetValueAsync</span><span class="p">&lt;</span><span class="n">T</span><span class="p">&gt;(</span><span class="kt">string</span> <span class="n">key</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="k">using</span> <span class="p">(</span><span class="kt">var</span> <span class="n">client</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">ConsulClient</span><span class="p">())</span>
+            <span class="p">{</span>
+                <span class="kt">var</span> <span class="n">getPair</span> <span class="p">=</span> <span class="k">await</span> <span class="n">client</span><span class="p">.</span><span class="n">KV</span><span class="p">.</span><span class="nf">Get</span><span class="p">(</span><span class="n">key</span><span class="p">);</span>
+
+                <span class="k">if</span> <span class="p">(</span><span class="n">getPair</span><span class="p">?.</span><span class="n">Response</span> <span class="p">==</span> <span class="k">null</span><span class="p">)</span>
+                <span class="p">{</span>
+                    <span class="k">return</span> <span class="k">default</span><span class="p">(</span><span class="n">T</span><span class="p">);</span>
+                <span class="p">}</span>
+
+                <span class="kt">var</span> <span class="k">value</span> <span class="p">=</span> <span class="n">Encoding</span><span class="p">.</span><span class="n">UTF8</span><span class="p">.</span><span class="nf">GetString</span><span class="p">(</span><span class="n">getPair</span><span class="p">.</span><span class="n">Response</span><span class="p">.</span><span class="n">Value</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="n">getPair</span><span class="p">.</span><span class="n">Response</span><span class="p">.</span><span class="n">Value</span><span class="p">.</span><span class="n">Length</span><span class="p">);</span>
+
+                <span class="k">return</span> <span class="n">JsonSerializer</span><span class="p">.</span><span class="n">Deserialize</span><span class="p">&lt;</span><span class="n">T</span><span class="p">&gt;(</span><span class="k">value</span><span class="p">);</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>
+    <p>Here, thanks to the <strong>ConsulClient</strong> class, we have created a simple method by communicating with the <strong>Consul</strong> (working at <a href="http://localhost:8500">http://localhost:8500</a>) where we can get the value we want according to the key.</p>
+  </li>
+  <li>
+    <p>Let’s navigate to <a href="http://localhost:8500">http://localhost:8500</a>, select the <strong>Key/Value</strong> section, and then create a key-value from there and test our method.</p>
+  </li>
+</ul>
+
+<p><img src="/assets/images/consul-article/consul-key-value.png" alt="Consul - Key/Value" /></p>
+
+<p><img src="/assets/images/consul-article/consul-key-value-2.png" alt="Consul - Key/Value - Edit" /></p>
+
+<p>Here I created a key named <strong>ConsulDemoKey</strong> and assigned several values (IsEnabled, ShowMessage and Message) as in the photo above. Now, in my .NET Core application, I need to be able to reach these values by giving the <strong>ConsulDemoKey</strong> key to the helper method that we’ve created in the previous step. To test this in practice, let’s open the <strong>WeatherForecastController</strong> class under the <strong>Controllers</strong> folder and update the <strong>Get</strong> method as follows.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">Consul.Demo.Helpers</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">Consul.Demo.Models</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">Microsoft.AspNetCore.Mvc</span><span class="p">;</span>
+
+<span class="k">namespace</span> <span class="nn">Consul.Demo.Controllers</span><span class="p">;</span>
+
+<span class="p">[</span><span class="n">ApiController</span><span class="p">]</span>
+<span class="p">[</span><span class="nf">Route</span><span class="p">(</span><span class="s">"[controller]"</span><span class="p">)]</span>
+<span class="k">public</span> <span class="k">class</span> <span class="nc">WeatherForecastController</span> <span class="p">:</span> <span class="n">ControllerBase</span>
+<span class="p">{</span>
+    <span class="p">[</span><span class="nf">HttpGet</span><span class="p">(</span><span class="n">Name</span> <span class="p">=</span> <span class="s">"GetWeatherForecast"</span><span class="p">)]</span>
+    <span class="k">public</span> <span class="k">async</span> <span class="n">Task</span><span class="p">&lt;</span><span class="n">ActionResult</span><span class="p">&gt;</span> <span class="nf">Get</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="kt">var</span> <span class="n">consulDemoKey</span> <span class="p">=</span> <span class="k">await</span> <span class="n">ConsulKeyValueProvider</span><span class="p">.</span><span class="n">GetValueAsync</span><span class="p">&lt;</span><span class="n">ConsulDemoKey</span><span class="p">&gt;(</span><span class="n">key</span><span class="p">:</span> <span class="s">"ConsulDemoKey"</span><span class="p">);</span>
+
+        <span class="k">if</span><span class="p">(</span><span class="n">consulDemoKey</span> <span class="p">!=</span> <span class="k">null</span> <span class="p">&amp;&amp;</span> <span class="n">consulDemoKey</span><span class="p">.</span><span class="n">IsEnabled</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="k">return</span> <span class="nf">Ok</span><span class="p">(</span><span class="n">consulDemoKey</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="nf">Ok</span><span class="p">(</span><span class="s">"ConsulDemoKey is null"</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>
+    <p>If we examine the code here, we can see that there is a class named <strong>ConsulDemoKey</strong>. While assigning a value in terms of key-value on the Consul, we can create a class to match (map) the relevant values, since we define value as json.</p>
+  </li>
+  <li>
+    <p>We can define the <strong>ConsulDemoKey</strong> class under the <strong>Models</strong> folder as follows.</p>
+  </li>
+</ul>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">namespace</span> <span class="nn">Consul.Demo.Models</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">class</span> <span class="nc">ConsulDemoKey</span>
+    <span class="p">{</span>
+        <span class="k">public</span> <span class="kt">bool</span> <span class="n">IsEnabled</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="k">set</span><span class="p">;</span> <span class="p">}</span>
+
+        <span class="k">public</span> <span class="kt">bool</span> <span class="n">ShowMessage</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="k">set</span><span class="p">;</span> <span class="p">}</span>
+
+        <span class="k">public</span> <span class="kt">string</span> <span class="n">Message</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="k">set</span><span class="p">;</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Now that we have completed everything we want to do, we can now run the application and see the result.</p>
+
+<p><img src="/assets/images/consul-article/result-1.png" alt="result" /></p>
+
+<p>When we run our application and send a request to the <strong>/WeatherForecast</strong> route, the relevant values are read from <strong>Consul</strong> and printed on the screen as we expected.</p>
+
+<p>Here, without closing our application, if we change a relevant value via <strong>Consul</strong> (For example: We can change the Message to “Dynamic Configuration with Consul”), we can see that the relevant change is reflected on the screen dynamically.</p>
+
+<p><img src="/assets/images/consul-article/result-2.png" alt="result 2" /></p>
+
+<hr />
+
+<p>Thank you for reading my article. See you in my next post.</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/configuration/consul/dotnet/.net-core/2022/06/09/usage-of-consul-in-dotnet-core-configuration-management.html';
+      this.page.identifier = 'https://engincanv.github.io/configuration/consul/dotnet/.net-core/2022/06/09/usage-of-consul-in-dotnet-core-configuration-management.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

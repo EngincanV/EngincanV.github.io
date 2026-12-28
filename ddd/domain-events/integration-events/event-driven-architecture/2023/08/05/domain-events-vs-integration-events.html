@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>Domain Events vs Integration Events</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Domain Events vs Integration Events | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Domain Events vs Integration Events" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this article, I will describe what domain events and integration events are, how they differ, and how to decide when to use each one." />
+<meta property="og:description" content="In this article, I will describe what domain events and integration events are, how they differ, and how to decide when to use each one." />
+<link rel="canonical" href="https://engincanv.github.io/ddd/domain-events/integration-events/event-driven-architecture/2023/08/05/domain-events-vs-integration-events.html" />
+<meta property="og:url" content="https://engincanv.github.io/ddd/domain-events/integration-events/event-driven-architecture/2023/08/05/domain-events-vs-integration-events.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/events/ordering-ms-domain-model.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-08-05T21:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/events/ordering-ms-domain-model.png" />
+<meta property="twitter:title" content="Domain Events vs Integration Events" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2023-08-05T21:00:00+00:00","datePublished":"2023-08-05T21:00:00+00:00","description":"In this article, I will describe what domain events and integration events are, how they differ, and how to decide when to use each one.","headline":"Domain Events vs Integration Events","image":"https://engincanv.github.io/assets/images/events/ordering-ms-domain-model.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/ddd/domain-events/integration-events/event-driven-architecture/2023/08/05/domain-events-vs-integration-events.html"},"url":"https://engincanv.github.io/ddd/domain-events/integration-events/event-driven-architecture/2023/08/05/domain-events-vs-integration-events.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/ddd/domain-events/integration-events/event-driven-architecture/2023/08/05/domain-events-vs-integration-events.html">
+    <h2 class="post-title">Domain Events vs Integration Events</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Aug 5, 2023</div><ul class="post-categories"><li>DDD</li><li>Domain-Events</li><li>Integration-Events</li><li>Event-Driven-Architecture</li></ul></div>
+  <div class="post">
+    <p>In this article, I will describe what <strong>domain events</strong> and <strong>integration events</strong> are, how they differ, and how to decide when to use each one.</p>
+
+<h2 id="domain-events">Domain Events</h2>
+
+<p>Domain Events represent something that happened in the past and the other parts of the same service boundary -same domain- need to react to these changes.</p>
+
+<p>It’s a technique that is used to achieve consistency between <strong>aggregates in the same domain</strong>.</p>
+
+<p>For example, let’s assume that we have an e-commerce application and in our <strong>Order Microservice</strong> we have a <strong>Buyer</strong> entity. Whenever an order is completed the related user becomes a buyer. Thus, we can say we need two aggregates for the <strong>Order Microservice</strong>: <em>Order Aggregate</em> and <em>Buyer Aggregate</em>.</p>
+
+<p><img src="/assets/images/events/ordering-ms-domain-model.png" alt="" /></p>
+
+<p>To achieve our domain rule (whenever an order is completed the related user becomes a buyer), we can publish a domain event. When the user initiates an order, the Order Aggregate publishes an <strong>OrderStartedDomainEvent</strong>. Then, this event can be handled by the <strong>Buyer Aggregate</strong> to create a new buyer in our ordering microservice, the <strong>OrderStartedDomainEvent</strong> can only provide the id of the user, and we can get the user’s information from a different microservice (identity microservice).</p>
+
+<p>With such use, we can build a <strong>loosely coupled</strong> system and achieve consistency between <strong>aggregates in the same domain</strong>. Because domain events help us to avoid direct dependencies between services. For example, if we would not use such an approach, we would need to inject the <code class="language-plaintext highlighter-rouge">IBuyerRepository</code> in the <strong>OrderAppService</strong> and create a buyer after the order completion (by using a method in the <code class="language-plaintext highlighter-rouge">IBuyerRepository</code> interface) and this would tightly couple our order service with the buyer repository.</p>
+
+<p>In summary, Domain events can help you build a <strong>loosely coupled</strong> system. Domain events can be used to implement domain behaviors and rules based on the state changes of the entities, such as validating an order, applying discounts, or sending notifications etc.</p>
+
+<p>A thumbs of rule from <a href="https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/domain-events-design-implementation#domain-events-as-a-preferred-way-to-trigger-side-effects-across-multiple-aggregates-within-the-same-domain">Microsoft’s Domain events: Design and implementation documentation</a>:</p>
+
+<blockquote>
+  <p>“If executing a command related to one aggregate instance requires additional domain rules to be run on one or more additional aggregates, you should design and implement those side effects to be triggered by domain events.”</p>
+</blockquote>
+
+<h2 id="integration-events">Integration Events</h2>
+
+<p>Integration events are used for bringing domain state in <strong>sync across multiple microservices, or external systems</strong>.</p>
+
+<p>The purpose of the integration events is to propagate committed transactions and updates to <strong>additional sub-systems</strong>, with different services (it can be <strong>microservices</strong>, <strong>bounded context</strong>, or <strong>external applications</strong>).</p>
+
+<p>Let’s assume again, we have an e-commerce application and have some services, such as <strong>Order MS</strong>, <strong>Catalog MS</strong>, <strong>Basket MS</strong>, and so on…</p>
+
+<p>What we should do when a product price is updated? How we can reflect this change to a basket with the product which its price updated?</p>
+
+<p><img src="/assets/images/events/basket-ms-domain-model.png" alt="" /></p>
+
+<p>If a product price is updated in the <em>Catalog Microservice</em>, we should check the existing basket items in the <em>Basket Microservice</em> and update the same product price - reflect the same change in the basket service - and this can be achieved by publishing an integration event in the <em>Catalog Microservice</em> and handling the event in the <em>Basket Microservice</em> asynchronously.</p>
+
+<p>By doing that, we can sync the domain state across multiple microservices.</p>
+
+<p>We can also have some local copies in different microservices, since we use microservices architecture and the sync communication should be avoided as much as possible. To synchronize data between the original source and the local copies, we can publish integration events and subscribes them to the related microservices, and updates the related data.</p>
+
+<p>Also, integration events can be used to send email confirmation upon order completion.</p>
+
+<p>There is so much use for integration events. The main purpose is something happened in the past and it has effects in our system’s different parts and we need to take action for it in our services.</p>
+
+<blockquote>
+  <p>Integration events are usually triggered by a domain event.</p>
+</blockquote>
+
+<h2 id="domain-events-vs-integration-events">Domain Events vs Integration Events</h2>
+
+<p>At the core, they are the same thing: <strong>“A representation of something that happened in the past”</strong>.</p>
+
+<blockquote>
+  <p>To differentiate the event types, it’s a good practice to name them accordingly such as <strong>OrderCompletedDomainEvent</strong> or <strong>PaymentCompletedIntegrationEvent</strong>.</p>
+</blockquote>
+
+<p>However, their purposes, use-cases, and implementation details are different:</p>
+
+<ul>
+  <li>Domain Events happen <strong>in-process</strong> and <strong>synchronously</strong>, on the other hand, the Integration Events should be <strong>asynchronously</strong>.</li>
+  <li>Domain Events published and consumed within a single domain. So you publish and subscribe to the event in the same application instance. On the other hand, integration events are consumed by other subsystems.</li>
+  <li>Domain events are sent using an in-memory message bus, and integration events are sent with a message broker over a queue.</li>
+</ul>
+
+<p>Domain events can be helpful if you need to achieve a domain rule between aggregates in the same domain in loosely coupled ways. Integration events can be helpful if you need to achieve domain rules the application-wide, globally, if it affects other sub-parts of your system.</p>
+
+<hr />
+
+<p>Thanks for reading the post. You can give a thumbs-up if you found the article helpful. See you in the next one…</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/ddd/domain-events/integration-events/event-driven-architecture/2023/08/05/domain-events-vs-integration-events.html';
+      this.page.identifier = 'https://engincanv.github.io/ddd/domain-events/integration-events/event-driven-architecture/2023/08/05/domain-events-vs-integration-events.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

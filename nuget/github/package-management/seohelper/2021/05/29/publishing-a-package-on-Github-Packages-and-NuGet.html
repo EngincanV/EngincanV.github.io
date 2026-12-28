@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>Publishing a Package on Github Packages & NuGet</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Publishing a Package on Github Packages &amp; NuGet | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Publishing a Package on Github Packages &amp; NuGet" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this article, I will talk about how we can publish a package that we have created, on both GitHub and NuGet." />
+<meta property="og:description" content="In this article, I will talk about how we can publish a package that we have created, on both GitHub and NuGet." />
+<link rel="canonical" href="https://engincanv.github.io/nuget/github/package-management/seohelper/2021/05/29/publishing-a-package-on-Github-Packages-and-NuGet.html" />
+<meta property="og:url" content="https://engincanv.github.io/nuget/github/package-management/seohelper/2021/05/29/publishing-a-package-on-Github-Packages-and-NuGet.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/publishing-package/cover-image.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2021-05-29T00:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/publishing-package/cover-image.png" />
+<meta property="twitter:title" content="Publishing a Package on Github Packages &amp; NuGet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2021-05-29T00:00:00+00:00","datePublished":"2021-05-29T00:00:00+00:00","description":"In this article, I will talk about how we can publish a package that we have created, on both GitHub and NuGet.","headline":"Publishing a Package on Github Packages &amp; NuGet","image":"https://engincanv.github.io/assets/images/publishing-package/cover-image.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/nuget/github/package-management/seohelper/2021/05/29/publishing-a-package-on-Github-Packages-and-NuGet.html"},"url":"https://engincanv.github.io/nuget/github/package-management/seohelper/2021/05/29/publishing-a-package-on-Github-Packages-and-NuGet.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/nuget/github/package-management/seohelper/2021/05/29/publishing-a-package-on-Github-Packages-and-NuGet.html">
+    <h2 class="post-title">Publishing a Package on Github Packages &amp; NuGet</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>May 29, 2021</div><ul class="post-categories"><li>NuGet</li><li>Github</li><li>Package-Management</li><li>SeoHelper</li></ul></div>
+  <div class="post">
+    <p>In this article, I will talk about how we can publish a package that we have created, on both GitHub and NuGet.</p>
+
+<p>I will try to explain the publishing process with a concrete example. We will publish a package named <a href="https://github.com/EngincanV/SeoHelper">SeoHelper</a> (both on NuGet and GitHub Packages), which I created this week.</p>
+
+<p><img src="/assets/images/publishing-package/cover-image.png" alt="" /></p>
+
+<h2 id="publishing-a-package-to-github-packages">Publishing a Package to Github Packages</h2>
+
+<p>I created a repository named <a href="https://github.com/EngincanV/SeoHelper">SeoHelper</a> a few days ago and intended to create a package that helps developers to add meta-tags, sitemap.xml and robots.txt into their project easily.</p>
+
+<blockquote>
+  <p>You can simply create <em>sitemap.xml</em> and <em>robots.txt</em> files according to the relevant definitions, adding the relevant <strong>meta-tags</strong> (including the <strong>open-graph</strong> and <strong>Twitter card tags</strong>) between the &lt;head&gt;…&lt;/head&gt; tags for applications by using <a href="https://github.com/EngincanV/SeoHelper">this package</a>.</p>
+</blockquote>
+
+<p>After the related development, I created a new project (razor-page project) to perform the tests, and then I tested the package I developed by giving local references to the project I had created. While performing these operations, I wondered if I could use the related package by defining it as private on Github, and I started researching on this subject.</p>
+
+<p>After a few articles I read, I was able to publish the relevant NuGet package as private on Github by determining the steps I need to perform. (Also, when I made the relevant repository public later, I was able to publish the relevant package publicly via NuGet.)</p>
+
+<p>1 - First, I started by making the definitions of the relevant package. For this, I defined a <code class="language-plaintext highlighter-rouge">&lt;PropertyGroup&gt;</code> in the SeoHelper.csproj file and defined the relevant package information as follows:</p>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;PropertyGroup&gt;</span>
+ <span class="nt">&lt;TargetFramework&gt;</span>net5.0<span class="nt">&lt;/TargetFramework&gt;</span>
+  <span class="nt">&lt;PackageId&gt;</span>SeoHelper<span class="nt">&lt;/PackageId&gt;</span>
+  <span class="nt">&lt;Version&gt;</span>1.0.0<span class="nt">&lt;/Version&gt;</span>
+  <span class="nt">&lt;Authors&gt;</span>Engincan Veske<span class="nt">&lt;/Authors&gt;</span>
+  <span class="nt">&lt;PackageDescription&gt;</span>SeoHelper helps you to add meta-tags, sitemap.xml and robots.txt into your project easily.<span class="nt">&lt;/PackageDescription&gt;</span>
+  <span class="nt">&lt;RepositoryUrl&gt;</span>https://github.com/EngincanV/SeoHelper<span class="nt">&lt;/RepositoryUrl&gt;</span>
+<span class="nt">&lt;/PropertyGroup&gt;</span>
+</code></pre></div></div>
+
+<p>2 - Then I ran the <code class="language-plaintext highlighter-rouge">dotnet pack --configuration Release</code> command via the terminal (in the directory where the <em>SeoHelper.csproj</em> file is located). In this way, the project was built and the NuGet package (with <code class="language-plaintext highlighter-rouge">.nupkg</code> extension) was created.</p>
+
+<p>Then, when we open the <strong>bin/Release</strong> folder, we can see that a file named <strong>SeoHelper.1.0.0.nupkg</strong> has been created. (We will later use this file to share the relevant package publicly on NuGet.)</p>
+
+<p><img src="/assets/images/publishing-package/seohelper-nupkg.png" alt="" /></p>
+
+<p>We have 2 steps left to publish this created NuGet package with the <code class="language-plaintext highlighter-rouge">.nupkg</code> extension on Github. First, create the <strong>NuGet.Config</strong> file, then create a <a href="https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token">PAT (Personal Access Token)</a> on Github and run it with the relevant command.</p>
+
+<p>3 - Let’s create the <strong>NuGet.Config</strong> file and update it as follows:</p>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span>
+<span class="nt">&lt;configuration&gt;</span>
+    <span class="nt">&lt;packageSources&gt;</span>
+        <span class="nt">&lt;clear</span> <span class="nt">/&gt;</span>
+        <span class="nt">&lt;add</span> <span class="na">key=</span><span class="s">"github"</span> <span class="na">value=</span><span class="s">"https://nuget.pkg.github.com/OWNER/index.json"</span> <span class="nt">/&gt;</span>
+    <span class="nt">&lt;/packageSources&gt;</span>
+    <span class="nt">&lt;packageSourceCredentials&gt;</span>
+        <span class="nt">&lt;github&gt;</span>
+            <span class="nt">&lt;add</span> <span class="na">key=</span><span class="s">"Username"</span> <span class="na">value=</span><span class="s">"GITHUB_USERNAME"</span> <span class="nt">/&gt;</span>
+            <span class="nt">&lt;add</span> <span class="na">key=</span><span class="s">"ClearTextPassword"</span> <span class="na">value=</span><span class="s">"GITHUT_PAT"</span> <span class="nt">/&gt;</span>
+        <span class="nt">&lt;/github&gt;</span>
+    <span class="nt">&lt;/packageSourceCredentials&gt;</span>
+<span class="nt">&lt;/configuration&gt;</span>
+</code></pre></div></div>
+
+<p>Here we need to enter our Github username and the <strong>Personal Access Token</strong>. (<em>Username</em> and <em>ClearTextPassword</em> fields.)</p>
+
+<p>4 - Then all we need to do is run the following command in the terminal:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dotnet nuget push “bin/Release/SeoHelper.1.0.0.nupkg” — <span class="nt">-api-key</span> YOUR_GITHUB_PAT <span class="nt">--source</span> “github”
+</code></pre></div></div>
+
+<blockquote>
+  <p>Here, instead of <strong>YOUR_GITHUB_PAT</strong>, we need to run the command by typing the <strong>Personal Access Token</strong> we created on Github. If we examine this command, we can see that we have specified <strong>“github”</strong> as the source. In this way, related transactions are automatically provided via our Github information (username and PAT) that we have defined in <strong>NuGet.Config</strong> file.</p>
+</blockquote>
+
+<p>After running this command, we should get an output similar to the one below:</p>
+
+<p><img src="/assets/images/publihsing-package/output.png" alt="" /></p>
+
+<p>Then, if we open our repository and look at the <strong>Packages</strong> section, we should be able to see the relevant package (https://github.com/EngincanV?tab=packages&amp;repo_name=SeoHelper):</p>
+
+<p><img src="/assets/images/publishing-package/packages.png" alt="" /></p>
+
+<h2 id="publishing-a-package-to-nuget">Publishing a Package to NuGet</h2>
+
+<blockquote>
+  <p>In this section, I will show you how to upload a <code class="language-plaintext highlighter-rouge">*.nupkg</code> package via NuGet’s Upload Package section. You can also use the dotnet CLI to publish a package to NuGet. You just need to use the <code class="language-plaintext highlighter-rouge">dotnet nuget push</code> command. See <a href="https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-nuget-push">this document</a> for more info.</p>
+</blockquote>
+
+<p>Publishing a package to NuGet is really straightforward process. After creating a <code class="language-plaintext highlighter-rouge">.nupkg</code> package (as we did in the previous section), we just need to upload this file (<strong>SeoHelper.1.0.0.nupkg</strong>) through <a href="https://www.nuget.org/">NuGet’s</a> Upload Package page:</p>
+
+<p><img src="/assets/images/publishing-package/upload-package.png" alt="" /></p>
+
+<p>After clicking on the relevant link, an upload form similar to the one below will appear. Here we need to load our <strong>SeoHelper.1.0.0.nupkg</strong> package into the form field and make the relevant package descriptions:</p>
+
+<p><img src="/assets/images/publishing-package/package-upload-form.png" alt="" /></p>
+
+<p>Here, after installing the package, our package is put on hold for verification, and after the relevant verification process is completed, the relevant package is now available to everyone via NuGet:</p>
+
+<p><img src="/assets/images/publishing-package/seohelper-package.png" alt="" /></p>
+
+<blockquote>
+  <p>You can check the SeoHelper package from: https://www.nuget.org/packages/SeoHelper</p>
+</blockquote>
+
+<hr />
+
+<p>Thanks for reading the article. I hope you find it useful. See you in the next one.</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/nuget/github/package-management/seohelper/2021/05/29/publishing-a-package-on-Github-Packages-and-NuGet.html';
+      this.page.identifier = 'https://engincanv.github.io/nuget/github/package-management/seohelper/2021/05/29/publishing-a-package-on-Github-Packages-and-NuGet.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

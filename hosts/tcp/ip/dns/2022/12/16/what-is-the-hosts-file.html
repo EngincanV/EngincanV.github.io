@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>What is the hosts file and how to block websites by using it?</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>What is the hosts file and how to block websites by using it? | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="What is the hosts file and how to block websites by using it?" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this article, we are going to cover what is the hosts file and why we might want to use it. Also, I will mention how to block a website by configuring this file." />
+<meta property="og:description" content="In this article, we are going to cover what is the hosts file and why we might want to use it. Also, I will mention how to block a website by configuring this file." />
+<link rel="canonical" href="https://engincanv.github.io/hosts/tcp/ip/dns/2022/12/16/what-is-the-hosts-file.html" />
+<meta property="og:url" content="https://engincanv.github.io/hosts/tcp/ip/dns/2022/12/16/what-is-the-hosts-file.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/hosts-article/github-connection-refused.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2022-12-16T21:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/hosts-article/github-connection-refused.png" />
+<meta property="twitter:title" content="What is the hosts file and how to block websites by using it?" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2022-12-16T21:00:00+00:00","datePublished":"2022-12-16T21:00:00+00:00","description":"In this article, we are going to cover what is the hosts file and why we might want to use it. Also, I will mention how to block a website by configuring this file.","headline":"What is the hosts file and how to block websites by using it?","image":"https://engincanv.github.io/assets/images/hosts-article/github-connection-refused.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/hosts/tcp/ip/dns/2022/12/16/what-is-the-hosts-file.html"},"url":"https://engincanv.github.io/hosts/tcp/ip/dns/2022/12/16/what-is-the-hosts-file.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/hosts/tcp/ip/dns/2022/12/16/what-is-the-hosts-file.html">
+    <h2 class="post-title">What is the hosts file and how to block websites by using it?</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Dec 16, 2022</div><ul class="post-categories"><li>hosts</li><li>tcp/ip</li><li>dns</li></ul></div>
+  <div class="post">
+    <p>In this article, we are going to cover what is the hosts file and why we might want to use it. Also, I will mention how to block a website by configuring this file.</p>
+
+<p>Let’s start with defining what the hosts file is.</p>
+
+<h2 id="what-is-the-hosts-file">What is the hosts file?</h2>
+
+<p>Wikipedia defines the <a href="https://en.wikipedia.org/wiki/Hosts_(file)">hosts</a> file as:</p>
+
+<blockquote>
+  <p>The computer file hosts is an operating system file that maps hostnames to IP addresses.</p>
+</blockquote>
+
+<p>The hosts files were used to resolve host names for a long time before the <a href="https://en.wikipedia.org/wiki/Domain_Name_System">DNS</a> was implemented. Since they were used to aid in network name resolution, hosts file grew to become a massive document. After the DNS is implemented, without configuring the mapping for IP addresses to hostnames in the hosts file, thanks to the DNS system now we are accessing pages through domain addresses dynamically.</p>
+
+<p>However, the hosts files used for decades before DNS system and still operating systems such as Windows, Mac and Linux have this file, in the following directories:</p>
+
+<ul>
+  <li>Windows -&gt; <code class="language-plaintext highlighter-rouge">%SystemRoot%\System32\drivers\etc\hosts</code></li>
+  <li>MAC &amp; Linux -&gt; <code class="language-plaintext highlighter-rouge">/etc/hosts</code></li>
+</ul>
+
+<p>You can see a sample hosts file content down below:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># Copyright (c) 1993-2009 Microsoft Corp.
+#
+# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.
+#
+# This file contains the mappings of IP addresses to host names. Each
+# entry should be kept on an individual line. The IP address should
+# be placed in the first column followed by the corresponding host name.
+# The IP address and the host name should be separated by at least one
+# space.
+#
+# Additionally, comments (such as these) may be inserted on individual
+# lines or following the machine name denoted by a '#' symbol.
+#
+# For example:
+#
+#      113.84.44.97     rhino.acme.com          # source server
+#       38.25.63.10     x.acme.com              # x client host
+# localhost name resolution is handled within DNS itself.
+#	127.0.0.1       localhost
+#	::1             localhost
+# End of section
+</code></pre></div></div>
+
+<p>The hosts file contains lines of text consisting of IP addresses in the first text field followed by one or more host names. The host names map to the IPs, not vice versa.</p>
+
+<p>The hosts file still uses before DNS came into play. When looking up an IP address, the computer first looks at the <strong>hosts</strong> file to resolve the hostname. If the hostname is not in the <strong>hosts</strong> file, the DNS system tries to resolve it and if also not found, the lookup fails.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>127.0.0.1  localhost loopback
+::1        localhost
+</code></pre></div></div>
+
+<p>The example illustrates that an IP address may have multiple hostnames (localhost and loopback) and that a host name may be mapped to both IPv4 and IPv6 IP addresses, as shown on the first and second lines respectively.</p>
+
+<p>When we try to access localhost, then the computer will look up this file first and use <code class="language-plaintext highlighter-rouge">127.0.0.1</code> as the IP address.</p>
+
+<blockquote>
+  <p>Actually, we don’t need to map localhost to our local IP address. Because localhost name resolution is handled within DNS itself. Therefore, we don’t need to specify it in the hosts file.</p>
+</blockquote>
+
+<p>Before involving the DNS system into play we can take some actions by configuring this file. Let’s talk about the usage of the hosts file and see why we might want to add new mapping entries to the file.</p>
+
+<h2 id="usage-of-the-hosts-file">Usage of the hosts file</h2>
+
+<p>You can see the following table, for the possible reasons why we might want to configure the <strong>hosts</strong> file:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Reason</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Privacy</strong></td>
+      <td>It can be configured to block advertisers or third-party websites to protect your privacy.</td>
+    </tr>
+    <tr>
+      <td><strong>Blocking</strong></td>
+      <td>We can block malicious websites.</td>
+    </tr>
+    <tr>
+      <td><strong>Development</strong></td>
+      <td>You can add a custom domain in the hosts file and test your applications through the domain you specified.</td>
+    </tr>
+    <tr>
+      <td><strong>Security</strong></td>
+      <td>It can be utilized as a firewall in a local system.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Especially, it can be helpful for developers to test their applications before going on live. For example, some payment gateways require a hostname rather than the localhost, for this purpose we can configure the hosts file and easily test our payment gateway work as expected.</p>
+
+<h2 id="blocking-websites">Blocking websites</h2>
+
+<p>A short time ago, while testing an application to see if it’s working, if an external server that it’s used by the application, Github in my case, I needed to mock the Github as going offline.</p>
+
+<p>I researched some possible solutions for this testing purpose. Then, I found the <strong>hosts</strong> file and see I can simply achieve this by configuring this file.</p>
+
+<p>Thus, I open the <strong>hosts</strong> file under <strong>\System32\drivers\etc\hosts</strong> and added a new line to the file:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>127.0.0.1 github.com
+</code></pre></div></div>
+
+<blockquote>
+  <p>After adding this line, save the file and run the “Windows Command Processor” to apply it for Windows. After you’ve saved the file, Windows automatically run the command processor so most of the time you don’t need to run the windows command processor manually.</p>
+</blockquote>
+
+<p>By doing that, I blocked GitHub. When I try to access github.com, the computer checks the hosts file and maps its IP address to my local IP address instead of mapping it to GitHub’s IP address through the DNS system.</p>
+
+<p><img src="/assets/images/hosts-article/github-connection-refused.png" alt="Github Connection Refused" /></p>
+
+<p>We can mock any website while testing our application with this kind of configuration.</p>
+
+<hr />
+
+<p>Thanks for reading. See you in the next one :)</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/hosts/tcp/ip/dns/2022/12/16/what-is-the-hosts-file.html';
+      this.page.identifier = 'https://engincanv.github.io/hosts/tcp/ip/dns/2022/12/16/what-is-the-hosts-file.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>

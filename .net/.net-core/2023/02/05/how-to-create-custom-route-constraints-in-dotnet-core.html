@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" type="application/atom+xml" title="Engincan Veske - Personal Blog" href="/feed.xml">
+<title>How to Create Custom Route Constraints in .NET Core? - IRouteConstraint</title>
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>How to Create Custom Route Constraints in .NET Core? - IRouteConstraint | Engincan Veske - Personal Blog</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="How to Create Custom Route Constraints in .NET Core? - IRouteConstraint" />
+<meta name="author" content="EngincanV" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In this article, I will introduce the IRouteConstraint interface, which allows us to determine whether a route contains a valid value for a specified constraint. Before, digging into the code and showing how we can create a custom route constraint, first I want to mention why we even need to use a route constraint." />
+<meta property="og:description" content="In this article, I will introduce the IRouteConstraint interface, which allows us to determine whether a route contains a valid value for a specified constraint. Before, digging into the code and showing how we can create a custom route constraint, first I want to mention why we even need to use a route constraint." />
+<link rel="canonical" href="https://engincanv.github.io/.net/.net-core/2023/02/05/how-to-create-custom-route-constraints-in-dotnet-core.html" />
+<meta property="og:url" content="https://engincanv.github.io/.net/.net-core/2023/02/05/how-to-create-custom-route-constraints-in-dotnet-core.html" />
+<meta property="og:site_name" content="Engincan Veske - Personal Blog" />
+<meta property="og:image" content="https://engincanv.github.io/assets/images/route-constraint/list.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-02-05T00:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://engincanv.github.io/assets/images/route-constraint/list.png" />
+<meta property="twitter:title" content="How to Create Custom Route Constraints in .NET Core? - IRouteConstraint" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"EngincanV"},"dateModified":"2023-02-05T00:00:00+00:00","datePublished":"2023-02-05T00:00:00+00:00","description":"In this article, I will introduce the IRouteConstraint interface, which allows us to determine whether a route contains a valid value for a specified constraint. Before, digging into the code and showing how we can create a custom route constraint, first I want to mention why we even need to use a route constraint.","headline":"How to Create Custom Route Constraints in .NET Core? - IRouteConstraint","image":"https://engincanv.github.io/assets/images/route-constraint/list.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://engincanv.github.io/.net/.net-core/2023/02/05/how-to-create-custom-route-constraints-in-dotnet-core.html"},"url":"https://engincanv.github.io/.net/.net-core/2023/02/05/how-to-create-custom-route-constraints-in-dotnet-core.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+<script type="text/javascript" src="/assets/js/darkmode.js"></script>
+</head><body>
+  <main class="container">
+    <section class="about">
+      <div class="about-header condensed">
+      <div class="about-title">
+      <a href="/">
+        
+        <img src="/assets/portfolio.png" alt="Engincan Veske" />
+        
+      </a>
+      <h2 id="title">
+        <a href="/">Engincan Veske</a>
+      </h2>
+      </div><p class="tagline">Software Engineer. Team member of ABP Framework.</p><a href="/about" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">About me</a>
+      <a href="https://github.com/EngincanV/presentations" class="tagline" style="margin-bottom: 1rem !important; color: #4da3ff !important;">My talks</a>
+      </div>
+      
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="post-container">
+  <a class="post-link" href="/.net/.net-core/2023/02/05/how-to-create-custom-route-constraints-in-dotnet-core.html">
+    <h2 class="post-title">How to Create Custom Route Constraints in .NET Core? - IRouteConstraint</h2>
+  </a>
+  <div class="post-meta">
+    <div class="post-date"><i class="icon-calendar"></i>Feb 5, 2023</div><ul class="post-categories"><li>.NET</li><li>.NET-Core</li></ul></div>
+  <div class="post">
+    <p>In this article, I will introduce the <code class="language-plaintext highlighter-rouge">IRouteConstraint</code> interface, which allows us to determine whether a route contains a valid value for a specified constraint. Before, digging into the code and showing how we can create a custom route constraint, first I want to mention why we even need to use a route constraint.</p>
+
+<h2 id="why-we-might-need-to-create-a-custom-route-constraint">Why we might need to create a custom route constraint?</h2>
+
+<p>Recently, I created a custom route constraint to achieve conventional route matching. You can check the related issue <a href="https://github.com/abpframework/abp/issues/15397">here</a>. The problem was, some irrelevant URLs were also handled by a razor page router handler that it should not suppose to be handled. For example, I had a route convention such as <code class="language-plaintext highlighter-rouge">/{blog-name}/{post-name}</code>. If you look at this convention, this is not an identical form of a route which means <code class="language-plaintext highlighter-rouge">/blog/my-post</code> and <code class="language-plaintext highlighter-rouge">/policies/privacy</code> endpoints would be handled by the same route handler. Because, the handler can not determine which URLs should be ignored.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">Configure</span><span class="p">&lt;</span><span class="n">RazorPagesOptions</span><span class="p">&gt;(</span><span class="n">options</span> <span class="p">=&gt;</span>
+<span class="p">{</span>
+	<span class="n">options</span><span class="p">.</span><span class="n">Conventions</span><span class="p">.</span><span class="nf">AddPageRoute</span><span class="p">(</span><span class="s">"/Blogs/Posts/Detail"</span><span class="p">,</span> <span class="s">"/{blogShortName}/{postUrl}"</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div></div>
+
+<p>As you can imagine, if the URL is like <code class="language-plaintext highlighter-rouge">/blog/my-post</code>, then we need to check the relevant blog and blog post, and retrieve its content if we found it from the database (these operations are performed in the <em>OnGet</em> method of the <code class="language-plaintext highlighter-rouge">/Blogs/Posts/Detail</code> page). But for other URLs, for example for the privacy policy page (<em>/policies/policy</em> in our example) we don’t need these controls and it should not be handled by the same route handler.</p>
+
+<p>In order to avoid handling URLs that we shouldn’t, we must somehow distinguish between them. In that point, we can create custom route constraints and attach them to our route mappings.</p>
+
+<blockquote>
+  <p>The better approach would be adding a route prefix to our route convention, such as <code class="language-plaintext highlighter-rouge">/blog/{blogShortName}/{postUrl}</code>. But this is not possible all the time, so in such cases, we can define custom route constraints and attach them to routes.</p>
+</blockquote>
+
+<h2 id="defining-custom-route-constraints">Defining custom route constraints</h2>
+
+<p>To create a route constraint, we can create a class that implements the <code class="language-plaintext highlighter-rouge">IRouteConstraint</code> interface. This interface has only one method and that is the <code class="language-plaintext highlighter-rouge">Match</code> method, which returns <em>true</em> or <em>false</em> according to our checks.</p>
+
+<blockquote>
+  <p>Route handlers proceed the request according to the result of this method.</p>
+</blockquote>
+
+<p>Let’s create a class named as <code class="language-plaintext highlighter-rouge">BloggingRouteConstraint</code> and implement the <em>Match</em> method as below:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">BloggingRouteConstraint</span> <span class="p">:</span> <span class="n">IRouteConstraint</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">virtual</span> <span class="kt">bool</span> <span class="nf">Match</span><span class="p">(</span><span class="n">HttpContext</span> <span class="n">httpContext</span><span class="p">,</span> <span class="n">IRouter</span> <span class="n">route</span><span class="p">,</span> <span class="kt">string</span> <span class="n">routeKey</span><span class="p">,</span> <span class="n">RouteValueDictionary</span> <span class="n">values</span><span class="p">,</span> <span class="n">RouteDirection</span> <span class="n">routeDirection</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="kt">var</span> <span class="n">ignoredPaths</span> <span class="p">=</span> <span class="k">new</span> <span class="n">List</span><span class="p">&lt;</span><span class="kt">string</span><span class="p">&gt;</span> <span class="p">{</span> <span class="s">"/policies/"</span><span class="p">,</span> <span class="s">"&lt;other-page-urls...&gt;"</span> <span class="p">};</span>
+        <span class="kt">var</span> <span class="n">displayUrl</span> <span class="p">=</span> <span class="n">httpContext</span><span class="p">.</span><span class="n">Request</span><span class="p">.</span><span class="nf">GetDisplayUrl</span><span class="p">();</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="n">ignoredPaths</span><span class="p">.</span><span class="nf">Any</span><span class="p">(</span><span class="n">path</span> <span class="p">=&gt;</span> <span class="n">displayUrl</span><span class="p">.</span><span class="nf">Contains</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">StringComparison</span><span class="p">.</span><span class="n">InvariantCultureIgnoreCase</span><span class="p">)))</span>
+        <span class="p">{</span>
+            <span class="k">return</span> <span class="k">false</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="k">true</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Here, we defined some paths that need to ignored, so from now on a route like <em>/policies/privacy</em> will not be handled by a route handler that applies this constraint.</li>
+  <li>You can check for headers, cookies, and all other things by using the parameters of this method.</li>
+</ul>
+
+<h3 id="configuring-the-routeoptions">Configuring the RouteOptions</h3>
+
+<p>After defining a custom route constraint, now we need to add it to the <em>ConstraintMap</em> dictionary of the <code class="language-plaintext highlighter-rouge">RouteOptions</code>.</p>
+
+<blockquote>
+  <p>By doing this, we simply say to the routing system, take my constraint into account and apply it when I defined it for a route.</p>
+</blockquote>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">Configure</span><span class="p">&lt;</span><span class="n">RouteOptions</span><span class="p">&gt;(</span><span class="n">options</span> <span class="p">=&gt;</span>
+<span class="p">{</span>
+    <span class="n">options</span><span class="p">.</span><span class="n">ConstraintMap</span><span class="p">.</span><span class="nf">Add</span><span class="p">(</span><span class="s">"blogNameConstraint"</span><span class="p">,</span> <span class="k">typeof</span><span class="p">(</span><span class="n">BloggingRouteConstraint</span><span class="p">));</span>
+<span class="p">});</span>
+</code></pre></div></div>
+
+<p>For the final step, we need to attach this route constraint to one of our routes. Let’s do it in the next section.</p>
+
+<h3 id="attaching-the-route-constraint-to-a-route">Attaching the route constraint to a route</h3>
+
+<p>Let’s change the route convention that we shown in the previous sections as below:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">Configure</span><span class="p">&lt;</span><span class="n">RazorPagesOptions</span><span class="p">&gt;(</span><span class="n">options</span> <span class="p">=&gt;</span>
+<span class="p">{</span>
+	<span class="n">options</span><span class="p">.</span><span class="n">Conventions</span><span class="p">.</span><span class="nf">AddPageRoute</span><span class="p">(</span><span class="s">"/Blogs/Posts/Detail"</span><span class="p">,</span> <span class="s">"/{blogShortName:blogNameConstraint}/{postUrl}"</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div></div>
+
+<ul>
+  <li>As you can see, we just added <em>:blogNameConstraint</em> text next to our route. Thus, whenever a request matches with this route, it will run the <code class="language-plaintext highlighter-rouge">Match</code> method of the <code class="language-plaintext highlighter-rouge">BloggingRouteConstraint</code> class and if it’s not matched with our constraint, it will not be handled by our razor page handler, which is the <strong>OnGet</strong> method of our <em>/Blogs/Posts/Detail</em> page.</li>
+  <li>For example, the <em>/policies/privacy</em> route will not be handled by our razor page handler anymore, so it will not make a blog and blog post check unnecessarily.</li>
+</ul>
+
+<h2 id="additional-notes">Additional Notes</h2>
+
+<ul>
+  <li>Most of the time, you would not need to create/define custom route constraints. Rather you (probably) need to reconsider your route convention.</li>
+  <li>You should not create route constraints frequently, it can be cumbersome your system and can be hard to remember to use it for new route conventions if you use it much. I personally only used it once.</li>
+  <li>There are some pre-defined route constraints, so before starting to create a custom one, it can be good to check the existing constraints. You can see the list of some constraints at https://www.c-sharpcorner.com/blogs/asp-net-core-route-constraints.</li>
+</ul>
+
+<p><img src="/assets/images/route-constraint/list.png" alt="" /></p>
+
+<hr />
+
+<p>Thanks for reading the article, I hope you liked it. See you in the next one…</p>
+
+  </div>
+  <a href="https://www.buymeacoffee.com/enginveske" target="_blank" style="display: flex !important;justify-content: center !important;margin-top: 50px !important;margin-bottom: 50px !important;">
+    <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=enginveske&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" />
+  </a><div id="disqus_thread" style="margin-top:25px"></div>
+  <script>
+    var disqus_config = function () {
+      this.page.url = 'https://engincanv.github.io/.net/.net-core/2023/02/05/how-to-create-custom-route-constraints-in-dotnet-core.html';
+      this.page.identifier = 'https://engincanv.github.io/.net/.net-core/2023/02/05/how-to-create-custom-route-constraints-in-dotnet-core.html';
+    };
+    (function () {
+      var d = document, s = d.createElement('script');
+      s.src = 'https://engincanv-github-io.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments
+      powered by Disqus.</a></noscript></div>
+
+    </section>
+    <footer class="condensed">
+      <ul class="social about-footer condensed"><a href="https://github.com/EngincanV" target="_blank">
+          <li>
+            <i class="icon-github-circled"></i>
+          </li>
+        </a><a href="https://www.linkedin.com/in/engincanv" target="_blank">
+          <li>
+            <i class="icon-linkedin-squared"></i>
+          </li>
+        </a><a href="https://twitter.com/EngincanVeske" target="_blank">
+          <li>
+            <i class="icon-twitter-squared"></i>
+          </li>
+        </a><a href="https://stackoverflow.com/users/10477283/engincan-veske" target="_blank">
+          <li>
+            <i class="icon-stack-overflow"></i>
+          </li>
+        </a><a href="/feed.xml" target="_blank">
+          <li>
+            <i class="icon-rss"></i>
+          </li>
+        </a>
+      </ul><p class="about-footer condensed">&copy;
+        2026</p><div class="about-footer condensed">
+        <p>Dark Mode
+          <i class="icon-moon"></i>
+          <label class="switch">
+            <input type="checkbox" class="dark-mode-toggle">
+            <span class="slider round" onclick="toggleDarkMode()"></span>
+          </label>
+        </p>
+      </div>
+    </footer>
+  </main>
+  
+  <script type="text/javascript" src="/assets/js/darkmode.js"></script>
+  
+  <script src="/assets/js/simple-jekyll-search.min.js"></script>
+  <script src="/assets/js/search.js"></script>
+  
+</body>
+
+</html>
