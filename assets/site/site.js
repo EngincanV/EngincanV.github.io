@@ -4,7 +4,11 @@
   const button = document.querySelector('.theme');
   const system = matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => (root.dataset.theme || (system.matches ? 'dark' : 'light')) === 'dark';
-  const label = () => { button.textContent = isDark() ? 'Light mode' : 'Dark mode'; };
+  const label = () => {
+    const next = isDark() ? 'Switch to light mode' : 'Switch to dark mode';
+    button.setAttribute('aria-label', next);
+    button.title = next;
+  };
   button.hidden = false;
   label();
   button.addEventListener('click', () => {
