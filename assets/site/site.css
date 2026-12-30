@@ -188,6 +188,7 @@ a.store:hover b{text-decoration:underline;text-underline-offset:.2em}
 /* Booking */
 .call{--glow:var(--glow-call);--x:50%;--y:0%}
 .sessions{display:grid;gap:var(--s5) var(--s6)}
+.sessions__col{display:grid;gap:var(--s5);align-content:start}
 .sessions h3{margin-bottom:var(--s2)}
 .sessions ul{border-top:1px solid var(--line)}
 .sessions a{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:3.375rem;padding-block:var(--s1);border-bottom:1px solid var(--line);text-decoration:none}
