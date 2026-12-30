@@ -23,9 +23,9 @@
 <link rel="icon" href="/assets/site/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/site/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site/site.css?v=7">
+<link rel="stylesheet" href="/assets/site/site.css?v=8">
 <script>try{const t=localStorage.getItem('site-theme');if(t)document.documentElement.dataset.theme=t;}catch{}</script>
-<script src="/assets/site/site.js?v=7" defer></script>
+<script src="/assets/site/site.js?v=8" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Engincan Veske","url":"https://engincanv.github.io/","jobTitle":"Forward Deployed Engineer and Software Engineer","worksFor":{"@type":"Organization","name":"Volosoft"},"sameAs":["https://linktr.ee/engincanveske","https://engincanveske.substack.com","https://x.com/EngincanVeske","https://www.linkedin.com/in/engincanv/","https://github.com/EngincanV","https://www.youtube.com/@engincanv"]}</script>
 </head>
 <body>
@@ -87,14 +87,16 @@
 <div class="in split">
 <div class="text">
 <h2 id="volobox-h">Where teams and AI agents work together</h2>
-<p class="lead">That is Volobox, the workspace we build at Volosoft. I built the layer behind its Coding Sessions, which runs agents like Claude Code, Codex, Grok Build (formerly Cursor) and Antigravity in isolation.</p>
-<p>As a Forward Deployed Engineer, I also work directly with companies: I set things up, help their teams adopt AI and develop what’s missing.</p>
+<p class="lead">That is Volobox, our workspace at Volosoft. I built the sandbox layer its coding agents run in.</p>
+<p>As a Forward Deployed Engineer, I also help companies set up and adopt AI.</p>
 <a class="go" href="https://engincanveske.substack.com/p/volobox-ai-agent-workspace">How we run our company on Volobox</a>
 </div>
 <div class="map">
-<p>Your side</p>
-<ul><li>Machines</li><li>Repos</li><li>Secrets</li></ul>
-<div class="map__box"><p>Isolated sandbox</p><ul><li><img src="/assets/site/img/agent-claude-code.svg" width="24" height="24" alt="">Claude Code</li><li><img src="/assets/site/img/agent-codex.svg" width="24" height="24" alt="">Codex</li><li><img src="/assets/site/img/agent-grok-build.svg" width="24" height="24" alt="">Grok Build (formerly Cursor)</li><li><img src="/assets/site/img/agent-antigravity.svg" width="24" height="24" alt="">Antigravity</li></ul></div>
+<div class="map__side"><p>Your side</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg>Machines</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M6 7.5v9M18 9.5c0 4-6 3.5-11 5"/></svg>Repos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4.5"/><path d="M12 12h10M18 12v4M22 12v3"/></svg>Secrets</li></ul></div>
+<ul class="map__flow"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>A task goes in</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6"/></svg>A pull request comes out for review</li></ul>
+<div class="map__box"><p>Isolated sandbox</p>
+<ul class="map__points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7zM3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg><div><b>Isolation</b><span>Every task starts in its own virtual machine.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 5.5v6c0 5-3.5 8.3-8 10-4.5-1.7-8-5-8-10v-6zM8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Security</b><span>Your machines and secrets stay outside.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4.5 4v-4H4zM8.5 10.5l2.3 2.3 4.7-4.6"/></svg><div><b>Approvals</b><span>Going past its permissions takes a yes from a person.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.5-4.7 6-7 10-7s7.5 2.3 10 7c-2.5 4.7-6 7-10 7s-7.5-2.3-10-7z"/><circle cx="12" cy="12" r="3"/></svg><div><b>Visibility</b><span>You see each step, and who approved it.</span></div></li></ul>
+<ul class="map__agents" aria-label="Agents it runs"><li><img src="/assets/site/img/agent-claude-code.svg" width="24" height="24" alt="">Claude Code</li><li><img src="/assets/site/img/agent-codex.svg" width="24" height="24" alt="">Codex</li><li><img src="/assets/site/img/agent-grok-build.svg" width="24" height="24" alt="">Grok Build</li><li><img src="/assets/site/img/agent-antigravity.svg" width="24" height="24" alt="">Antigravity</li></ul></div>
 </div>
 </div>
 </section>
